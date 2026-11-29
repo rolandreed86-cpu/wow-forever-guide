@@ -5,14 +5,14 @@
     "className": "Hunter",
     "classId": "hunter",
     "race": "Human",
-    "level": 39,
+    "level": 40,
     "faction": "alliance",
     "guild": null,
-    "itemLevel": 36,
+    "itemLevel": 39,
     "talents": {
       "Beast Mastery": 7,
       "Marksmanship": 10,
-      "Survival": 13
+      "Survival": 14
     },
     "equipment": [
       {
@@ -41,8 +41,8 @@
       },
       {
         "slot": "Chest",
-        "id": 273026,
-        "name": "Garb of Florid Feathers",
+        "id": 279881,
+        "name": "Intrepid Explorer's Chainmail",
         "quality": "rare"
       },
       {
@@ -53,33 +53,33 @@
       },
       {
         "slot": "Wrist",
-        "id": 19508,
-        "name": "Branded Leather Bracers",
+        "id": 10333,
+        "name": "Scarlet Wristguards",
         "quality": "rare"
       },
       {
         "slot": "Hands",
-        "id": 7756,
-        "name": "Dog Training Gloves",
+        "id": 7724,
+        "name": "Gauntlets of Divinity",
         "quality": "rare"
       },
       {
         "slot": "Waist",
-        "id": 273041,
-        "name": "Slitherwrap Girdle",
+        "id": 286658,
+        "name": "Umbral Scaled Belt",
         "quality": "rare"
       },
       {
         "slot": "Legs",
-        "id": 9624,
-        "name": "Triprunner Dungarees",
+        "id": 10330,
+        "name": "Scarlet Leggings",
         "quality": "rare"
       },
       {
         "slot": "Feet",
-        "id": 4055,
-        "name": "Insignia Boots",
-        "quality": "uncommon"
+        "id": 19509,
+        "name": "Dusty Mail Boots",
+        "quality": "rare"
       },
       {
         "slot": "Finger",
@@ -125,15 +125,15 @@
       },
       {
         "slot": "Ammo",
-        "id": 3033,
-        "name": "Solid Shot",
+        "id": 11284,
+        "name": "Accurate Slugs",
         "quality": "common"
       }
     ],
-    "lastSeen": "2026-11-26T19:40:31.588Z",
+    "lastSeen": "2026-11-28T20:40:14.822Z",
     "spec": {
       "name": "Survival",
-      "points": 30
+      "points": 31
     },
     "talentRanks": {
       "Deadly Aspects": 5,
@@ -143,24 +143,25 @@
       "Improved Tracking": 5,
       "Savage Strikes": 2,
       "Survivalist": 3,
-      "Surefooted": 3
+      "Surefooted": 3,
+      "Deterrence": 1
     },
     "sheet": {
-      "strength": 47,
-      "agility": 147,
-      "stamina": 120,
-      "intellect": 64,
-      "spirit": 69,
+      "strength": 66,
+      "agility": 117,
+      "stamina": 149,
+      "intellect": 62,
+      "spirit": 88,
       "base": {
-        "strength": 39,
-        "agility": 78,
-        "stamina": 60,
-        "intellect": 43,
-        "spirit": 48
+        "strength": 40,
+        "agility": 80,
+        "stamina": 62,
+        "intellect": 44,
+        "spirit": 49
       },
-      "health": 1763,
+      "health": 2096,
       "mana": 1755,
-      "meleeAp": 408,
+      "meleeAp": 411,
       "mainHand": {
         "min": 119,
         "max": 160,
@@ -171,20 +172,20 @@
         "max": 75,
         "speed": 2.2
       },
-      "meleeCrit": 10.99,
+      "meleeCrit": 9.93,
       "meleeHit": 3,
-      "rangedAp": 508,
+      "rangedAp": 462,
       "ranged": {
-        "min": 165,
-        "max": 202,
+        "min": 170,
+        "max": 207,
         "speed": null
       },
-      "rangedCrit": 10.95,
+      "rangedCrit": 9.93,
       "rangedHit": 3,
       "rangedHaste": 10,
-      "armor": 1022,
-      "dodge": 10.01,
-      "parry": 4.88
+      "armor": 1723,
+      "dodge": 8.01,
+      "parry": 4.92
     },
     "weapons": {
       "mainHand": {
@@ -209,7 +210,7 @@
         "speed": 2.8
       }
     },
-    "gearFrom": "2026-11-26T19:40:31.588Z",
+    "gearFrom": "2026-11-28T20:40:14.822Z",
     "region": "EU",
     "professions": {},
     "professionMax": {},
@@ -217,14 +218,14 @@
     "links": [
       {
         "label": "Raider.IO",
-        "url": "https://forever.raider.io/characters/eu/pvp/Kurt%20Barren"
+        "url": "https://forever.raiderio.com/characters/eu/pvp/Kurt%20Barren"
       },
       {
         "label": "BattlePost",
         "url": "https://battlepost.net/en/eu/armory/kurt-barren"
       }
     ],
-    "syncedAt": "2026-11-27T03:40:31.588Z"
+    "syncedAt": "2026-11-29T03:40:14.822Z"
   },
   "history": [
     {
@@ -250,6 +251,11 @@
     {
       "date": "2026-11-27",
       "level": 39,
+      "professions": {}
+    },
+    {
+      "date": "2026-11-29",
+      "level": 40,
       "professions": {}
     }
   ]
