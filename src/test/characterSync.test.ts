@@ -223,3 +223,25 @@ describe("BattlePost markup without item levels (26 Nov 2026)", () => {
     expect(c.gearFrom).toBe(previous.gearFrom);
   });
 });
+
+describe("BattlePost showing stored data while the Armory is down (30 Nov 2026)", () => {
+  const stored = `<title>Kurt Barren - Lv 40 Human Survival Hunter</title><p>Lv 40 Human Survival Hunter</p>
+<p>Checked 1d ago · last seen 1d ago</p><p>The Blizzard Armory is not responding. Showing stored data; try again shortly.</p>`;
+  const now = new Date("2026-11-30T03:40:00Z");
+  const base = buildCharacter({ raiderIo: { ...rio, level: 40 }, region: "eu", now });
+  const weapons = { ranged: { id: 1, name: "Gun", min: 41, max: 78, speed: 2.8 } };
+  const previous = { ...base, talentRanks: { "Lethal Attacks": 5 }, weapons, sheet: { agility: 117 } as never };
+
+  it("keeps the last talent ranks, sheet and weapon stats instead of blanking them", () => {
+    const c = buildCharacter({ raiderIo: { ...rio, level: 40 }, battlePost: { html: stored, url: "bp" }, region: "eu", previous, now });
+    expect(c.talentRanks).toEqual({ "Lethal Attacks": 5 });
+    expect(c.weapons).toEqual(weapons);
+    expect(c.sheet).toEqual({ agility: 117 });
+  });
+  it("drops them once the talent split has changed", () => {
+    const moved = { ...previous, talents: { "Beast Mastery": 99 } };
+    const c = buildCharacter({ raiderIo: { ...rio, level: 40 }, battlePost: { html: stored, url: "bp" }, region: "eu", previous: moved, now });
+    expect(c.talentRanks).toBeNull();
+    expect(c.sheet).toBeNull();
+  });
+});

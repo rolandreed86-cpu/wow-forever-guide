@@ -372,17 +372,23 @@ export function buildCharacter({ raiderIo, battlePost, foreverDb, weapons, regio
   void _url;
   // When BattlePost has no gear this time, the last sync's gear is still newer than Raider.IO's if it was read later.
   const keep = !bpGear.length && previous?.gearFrom && r.lastSeen && previous.gearFrom > r.lastSeen ? previous : null;
+  const talents = bpTalents && Object.keys(bpTalents.trees).length ? bpTalents.trees : keep?.talents ?? r.talents;
+  // When BattlePost shows only stored data (the Armory is down), keep the last talent ranks, sheet and weapon stats
+  // rather than blanking them, as long as the talent split and the gear are the ones they were read with.
+  const sameBuild = !!previous && JSON.stringify(previous.talents) === JSON.stringify(talents);
+  const equipment = bpGear.length ? bpGear : keep?.equipment ?? r.equipment;
+  const sameGear = !!previous && JSON.stringify(previous.equipment.map((e) => e.id)) === JSON.stringify(equipment.map((e) => e.id));
   return {
     ...rest,
     level: live?.level ?? r.level,
     itemLevel: live?.itemLevel ?? keep?.itemLevel ?? (bpGear.length && previous?.itemLevel ? previous.itemLevel : r.itemLevel),
     lastSeen: live?.lastSeen ?? r.lastSeen,
     spec: live?.spec ?? null,
-    equipment: bpGear.length ? bpGear : keep?.equipment ?? r.equipment,
-    talents: bpTalents && Object.keys(bpTalents.trees).length ? bpTalents.trees : keep?.talents ?? r.talents,
-    talentRanks: bpTalents && Object.keys(bpTalents.ranks).length ? bpTalents.ranks : null,
-    sheet,
-    weapons: weapons ?? null,
+    equipment,
+    talents,
+    talentRanks: bpTalents && Object.keys(bpTalents.ranks).length ? bpTalents.ranks : sameBuild ? previous?.talentRanks ?? null : null,
+    sheet: sheet ?? (sameBuild && sameGear ? previous?.sheet ?? null : null),
+    weapons: weapons ?? (sameGear ? previous?.weapons ?? null : null),
     gearFrom: bpGear.length ? live?.lastSeen ?? r.lastSeen : keep?.gearFrom ?? r.lastSeen,
     region: region.toUpperCase(),
     professions: haveProfs ? prof.professions : previous?.professions ?? {},
