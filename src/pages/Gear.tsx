@@ -3,21 +3,20 @@ import { CLASSES } from "@/data/classes";
 import { SYNCED, useCharacter } from "@/lib/character";
 import { ROUTE_LABEL, buildRouteIndex, routeText, type RouteKind } from "@/lib/acquire";
 import {
-  SOURCE_LABEL, bestInSlot, craftInfo, dungeonsWorthRunning, levellingBis, plannerSlot, scoreItem, upgradePath,
-  type BisResult, type Pick, type Upgrade,
+  GEAR_ROUTES, SOURCE_LABEL, bestInSlot, craftInfo, dungeonsWorthRunning, equippedPicks, levellingBis, upgradePath, wornSlots,
+  type BisResult, type Pick, type Upgrade, type WornSlot,
 } from "@/lib/gear";
+import type { KbItem } from "@/lib/kb";
 import { useDungeonDetails, useKb, useQuests } from "@/lib/queries";
 import { ItemName } from "@/components/ItemTooltip";
 import { Loading, LoadError, PageTitle } from "@/components/States";
 
 type Mode = "levelling" | "all";
+// Reputation rewards are left out entirely: they take too long to earn while levelling.
 const EXTRA_ROUTES: { kind: RouteKind; label: string }[] = [
   { kind: "crafted", label: "Crafted" },
-  { kind: "reputation", label: "Reputation rewards" },
   { kind: "vendor", label: "Vendor gear" },
-  { kind: "world", label: "Rare world drops" },
 ];
-const PATH_SPAN = 10;
 
 export default function Gear() {
   const { character } = useCharacter();
@@ -29,6 +28,7 @@ export default function Gear() {
   const [level, setLevel] = useState(character.level);
   const [extras, setExtras] = useState<RouteKind[]>([]);
   const [trash, setTrash] = useState(false);
+  const [worldDrops, setWorldDrops] = useState(true);
   const [world, setWorld] = useState(false);
   const [raid, setRaid] = useState(false);
   const [crafted, setCrafted] = useState(true);
@@ -36,35 +36,52 @@ export default function Gear() {
 
   const index = useMemo(() => (details.data ? buildRouteIndex(details.data, quests.data) : null), [details.data, quests.data]);
   const planOpts = useMemo(
-    () => ({ routes: ["quest", "dungeon", ...extras] as RouteKind[], faction: character.faction, minQuality, includeTrash: trash }),
-    [extras, character.faction, minQuality, trash],
+    () => ({
+      routes: [...GEAR_ROUTES.filter((k) => worldDrops || k !== "world"), ...extras] as RouteKind[],
+      faction: character.faction, minQuality, includeTrash: trash,
+    }),
+    [extras, worldDrops, character.faction, minQuality, trash],
   );
 
   const bis = useMemo(() => {
     if (!kb.data) return null;
     if (mode === "levelling") return index ? levellingBis(kb.data.items, cls, level, index, planOpts) : null;
-    return bestInSlot(kb.data.items, cls, level, { includeWorldDrops: world, includeRaid: raid, includeCrafted: crafted, minQuality, faction: character.faction });
+    return bestInSlot(kb.data.items, cls, level, { includeWorldDrops: world, includeRaid: raid, includeCrafted: crafted, excludeReputation: true, minQuality, faction: character.faction });
   }, [kb.data, index, mode, cls, level, planOpts, world, raid, crafted, minQuality, character.faction]);
 
-  const path = useMemo(
-    () => (kb.data && index && mode === "levelling" && level < 60 ? upgradePath(kb.data.items, cls, level, Math.min(60, level + PATH_SPAN), index, planOpts) : []),
-    [kb.data, index, mode, cls, level, planOpts],
-  );
+  // What you're wearing now, from the last character sync. New Forever items the item database lacks come with
+  // their tooltip stats from the sync, so they can be compared too.
+  const synced = SYNCED.character && character.syncedAt === SYNCED.character.syncedAt ? SYNCED.character : null;
+  const byId = useMemo(() => {
+    if (!kb.data) return null;
+    const extra = (synced?.itemData ?? []) as unknown as KbItem[];
+    return extra.length ? new Map([...kb.data.byId, ...extra.filter((i) => !kb.data!.byId.has(i.id)).map((i) => [i.id, i] as const)]) : kb.data.byId;
+  }, [kb.data, synced]);
+  const worn = useMemo(() => (byId && synced ? wornSlots(synced.equipment, byId, cls) : []), [byId, synced, cls]);
+  const baseline = useMemo(() => (byId && synced ? equippedPicks(synced.equipment, byId, cls) : null), [byId, synced, cls]);
+  const equipped = useMemo(() => new Map(worn.filter((w) => w.pick).map((w) => [w.key, { name: w.worn.name, score: w.pick!.score }])), [worn]);
 
-  // What you're wearing now, from the last character sync: slot → lowest score there (the one to replace first).
-  const equipped = useMemo(() => {
-    const map = new Map<string, { name: string; score: number }>();
-    if (!kb.data || !SYNCED.character || character.syncedAt !== SYNCED.character.syncedAt) return map;
-    for (const e of SYNCED.character.equipment) {
-      const it = kb.data.byId.get(e.id);
-      const slot = it && plannerSlot(it);
-      if (!it || !slot) continue;
-      const score = scoreItem(it, cls);
-      const prev = map.get(slot);
-      if (!prev || score < prev.score) map.set(slot, { name: it.name, score });
-    }
-    return map;
-  }, [kb.data, cls, character.syncedAt]);
+  // Level by level to 60. From your own level it starts at what you wear, so every step is an upgrade for you.
+  const fromWorn = level === character.level && baseline !== null && baseline.size > 0;
+  const path = useMemo(
+    () => (kb.data && index && mode === "levelling" && level <= 60
+      ? upgradePath(kb.data.items, cls, level, 60, index, planOpts, fromWorn ? baseline! : undefined) : []),
+    [kb.data, index, mode, cls, level, planOpts, fromWorn, baseline],
+  );
+  const nowUps = useMemo(() => {
+    const m = new Map<string, Upgrade>();
+    if (fromWorn) for (const u of path) if (u.level === level) m.set(u.key, u);
+    return m;
+  }, [path, level, fromWorn]);
+  const laterPath = fromWorn ? path.filter((u) => u.level > level) : path;
+  // When the best piece now is a world drop, also show the best you can get for sure from a quest or dungeon.
+  const nowSure = useMemo(() => {
+    const m = new Map<string, Upgrade>();
+    if (!kb.data || !index || !fromWorn || mode !== "levelling") return m;
+    const sure = { ...planOpts, routes: planOpts.routes.filter((k) => k !== "world") };
+    for (const u of upgradePath(kb.data.items, cls, level, level, index, sure, baseline!)) m.set(u.key, u);
+    return m;
+  }, [kb.data, index, fromWorn, mode, planOpts, cls, level, baseline]);
 
   const vsEquipped = (slot: string, p: Pick) => {
     const e = equipped.get(slot);
@@ -90,9 +107,14 @@ export default function Gear() {
     <section className="flex flex-col gap-5">
       <PageTitle eyebrow="Gear planner" title={`${levelling ? "Levelling gear" : "Best in slot"} for a level ${level} ${cls.name.toLowerCase()}`}>
         {levelling
-          ? "The strongest quest rewards and dungeon boss drops you can get at this level, which are the quickest upgrades while levelling. Crafted, reputation and vendor gear are off unless you add them."
-          : `Every source, including crafted, vendor and reputation gear, ranked with rough ${cls.name.toLowerCase()} stat weights.`}
+          ? "The strongest quest rewards, dungeon drops, world drops and (at 60) raid loot you can get at this level. Reputation rewards are left out, and crafted and vendor gear are off unless you add them."
+          : `Every source except reputation rewards, including crafted and vendor gear, ranked with rough ${cls.name.toLowerCase()} stat weights.`}
       </PageTitle>
+
+      {synced && worn.length > 0 && (
+        <WornGear worn={worn} ups={nowUps} sure={nowSure} level={character.level} syncedAt={synced.gearFrom ?? synced.syncedAt}
+          ready={fromWorn && mode === "levelling"} onShow={() => { setMode("levelling"); setLevel(character.level); }} />
+      )}
 
       <div className="frame p-5 flex flex-col gap-4">
         <div className="flex gap-2 flex-wrap" role="group" aria-label="Which gear">
@@ -112,6 +134,7 @@ export default function Gear() {
         <div className="flex gap-x-6 gap-y-2 flex-wrap text-[15px]">
           {levelling ? (
             <>
+              <Toggle checked={worldDrops} onChange={setWorldDrops} label="World drops (Auction House or luck)" />
               <Toggle checked={trash} onChange={setTrash} label="Random dungeon trash drops" />
               {EXTRA_ROUTES.map((r) => (
                 <Toggle key={r.kind} checked={extras.includes(r.kind)} label={r.label}
@@ -170,7 +193,7 @@ export default function Gear() {
         </div>
       )}
 
-      {levelling && path.length > 0 && <UpgradePath path={path} from={level} />}
+      {levelling && laterPath.length > 0 && <UpgradePath path={laterPath} from={level} mine={fromWorn} />}
     </section>
   );
 }
@@ -199,13 +222,76 @@ function DungeonsToRun({ bis, level }: { bis: BisResult; level: number }) {
   );
 }
 
-function UpgradePath({ path, from }: { path: Upgrade[]; from: number }) {
+function WornGear({ worn, ups, sure, level, syncedAt, ready, onShow }: {
+  worn: WornSlot[]; ups: Map<string, Upgrade>; sure: Map<string, Upgrade>; level: number; syncedAt: string | null; ready: boolean; onShow: () => void;
+}) {
+  const date = syncedAt ? new Date(syncedAt).toLocaleDateString(undefined, { day: "numeric", month: "short" }) : null;
+  const count = ups.size;
+  return (
+    <div className="frame p-5 flex flex-col gap-3">
+      <div className="flex justify-between items-baseline gap-3 flex-wrap">
+        <h2 className="heading text-xl m-0">Equipped now</h2>
+        <span className="text-sm text-muted">Level {level}{date ? ` · gear as of ${date}` : ""}</span>
+      </div>
+      {ready ? (
+        <p className="m-0 text-[15px] text-muted">
+          {count ? `${count} ${count === 1 ? "slot has" : "slots have"} something better you can get at level ${level}.` : `Nothing better to get at level ${level} with these filters.`}
+        </p>
+      ) : (
+        <p className="m-0 text-[15px] text-muted">
+          Upgrades show against your gear on the Quests and dungeons view at your level.{" "}
+          <button type="button" className="tab" onClick={onShow}>Show my upgrades</button>
+        </p>
+      )}
+      <ul className="list-none m-0 p-0 grid gap-2 lg:grid-cols-2">
+        {worn.map((w) => {
+          const up = ready ? ups.get(w.key) : undefined;
+          const alt = up?.pick.route?.kind === "world" ? sure.get(w.key) : undefined;
+          return (
+            <li key={w.key} className={`row !min-h-0 flex-col !items-start gap-1 ${up ? "on" : ""}`}>
+              <span className="flex justify-between w-full gap-2 items-baseline">
+                <span className="min-w-0">
+                  <span className="text-muted text-sm mr-2">{w.key.replace(/ \d$/, "")}</span>
+                  <ItemName item={w.pick?.item} fallback={w.worn.name} quality={(w.worn as { quality?: string }).quality} />
+                </span>
+                <span className="text-sm text-[#d9c79a] shrink-0">{w.pick ? `score ${w.pick.score}` : "no stats"}</span>
+              </span>
+              {up && <Better u={up} worn={w} />}
+              {ready && !up && <span className="text-sm text-muted">Nothing better at level {level} yet</span>}
+              {alt && <Better u={alt} worn={w} label="Or for sure from a" />}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+function Better({ u, worn, label = "Better" }: { u: Upgrade; worn: WornSlot; label?: string }) {
+  const gain = worn.pick ? Math.round((u.pick.score - worn.pick.score) * 10) / 10 : null;
+  const kind = u.pick.route ? ROUTE_LABEL[u.pick.route.kind] : "";
+  return (
+    <span className="text-sm flex flex-col">
+      <span>
+        <span className="text-[#4fd34f]">{label === "Better" ? "Better: " : `${label} ${kind.toLowerCase()}: `}</span><ItemName item={u.pick.item} />
+        <span className="text-[#4fd34f]">{gain !== null && gain > 0 ? ` +${gain}` : worn.pick ? "" : " (your item's stats aren't known)"}</span>
+      </span>
+      <span className="text-muted">{u.pick.route ? `${label === "Better" ? `${kind}: ` : ""}${routeText(u.pick.route)}` : ""}</span>
+    </span>
+  );
+}
+
+function UpgradePath({ path, from, mine }: { path: Upgrade[]; from: number; mine: boolean }) {
   const byLevel = new Map<number, Upgrade[]>();
   for (const u of path) byLevel.set(u.level, [...(byLevel.get(u.level) ?? []), u]);
   return (
     <div className="frame p-5 flex flex-col gap-4">
-      <h2 className="heading text-xl m-0">Upgrade path from {from} to {Math.min(60, from + PATH_SPAN)}</h2>
-      <p className="m-0 text-[15px] text-muted">The levels where a quest or dungeon gives you something better than the best piece before it.</p>
+      <h2 className="heading text-xl m-0">Better in slot, level by level from {from} to 60</h2>
+      <p className="m-0 text-[15px] text-muted">
+        {mine
+          ? "Each level where a quest, dungeon, world drop or raid gives you something better than what you wear now, or than the upgrade before it."
+          : "Each level where a quest, dungeon, world drop or raid gives something better than the best piece before it."}
+      </p>
       <ol className="list-none m-0 p-0 flex flex-col gap-4">
         {[...byLevel.entries()].map(([level, ups]) => (
           <li key={level} className="flex gap-4">

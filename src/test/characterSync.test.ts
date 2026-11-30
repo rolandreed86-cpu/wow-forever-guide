@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  appendHistory, averageItemLevel, battlePostUrl, buildCharacter, parseBattlePost, parseBattlePostGear, parseBattlePostSheet, parseBattlePostTalents, parseWeaponTooltip, describeChanges, fingerprint, foreverDbLinks, parseForeverDbProfessions,
+  appendHistory, averageItemLevel, battlePostUrl, buildCharacter, parseBattlePost, parseBattlePostGear, parseBattlePostSheet, parseBattlePostTalents, parseItemTooltip, parseWeaponTooltip, describeChanges, fingerprint, foreverDbLinks, parseForeverDbProfessions,
   parseRaiderIo, pickForeverDbLink, raiderIoUrl, type SyncedCharacter,
 } from "@/lib/characterSync";
 import { applySync, DEFAULT_CHARACTER } from "@/lib/character";
@@ -243,5 +243,27 @@ describe("BattlePost showing stored data while the Armory is down (30 Nov 2026)"
     const c = buildCharacter({ raiderIo: { ...rio, level: 40 }, battlePost: { html: stored, url: "bp" }, region: "eu", previous: moved, now });
     expect(c.talentRanks).toBeNull();
     expect(c.sheet).toBeNull();
+  });
+});
+
+describe("item tooltips for gear the item database lacks", () => {
+  // Trimmed from Wowhead's Forever tooltip service.
+  const gun = { name: "Frosty Blunderbuss", quality: 3, tooltip: `<table><tr><td><b class="q3">Frosty Blunderbuss</b><span class="q"><br>Item Level <!--ilvl-->40</span><br>Binds when picked up<table width="100%"><tr><td>Ranged</td><th><!--scstart2:3--><span class="q1">Gun</span><!--scend--></th></tr></table><table width="100%"><tr>
+    <td><span><!--dmg-->41 - 78 Damage</span></td>
+    <th>Speed <!--spd-->2.80</th>
+</tr></table><!--dps-->(21.25 damage per second)<br><span><!--stat7-->+4 Stamina</span><br>Durability 75 / 75</td></tr></table><table><tr><td>Requires Level <!--rlvl-->35<br><span class="q2">Equip: +<!--rtg38-->10 Attack Power.</span></td></tr></table>` };
+  const shoulders = { name: "Rune-Etched Epaulets", quality: 3, tooltip: `<table><tr><td><b class="q3">Rune-Etched Epaulets</b><span class="q"><br>Item Level <!--ilvl-->41</span><table width="100%"><tr><td>Shoulder</td><th><!--scstart4:2--><span class="q1">Leather</span><!--scend--></th></tr></table><span><!--amr-->93 Armor</span><br><span><!--stat3-->+11 Agility</span><br><span><!--stat7-->+12 Stamina</span></td></tr></table><table><tr><td><span class="q2">Equip: Increased Defense +<!--rtg12-->4.</span></td></tr></table>` };
+
+  it("reads a weapon's slot, damage, stats and equip bonuses", () => {
+    expect(parseItemTooltip(274604, gun)).toMatchObject({
+      name: "Frosty Blunderbuss", quality: "rare", itemLevel: 40, req: 35, itemClass: "Weapon", slot: "Ranged", subclass: "Gun",
+      minDmg: 41, maxDmg: 78, speed: 2.8, dps: 21.25, stats: { stamina: 4, attack_power: 10 }, effects: "Equip: +10 Attack Power.",
+    });
+  });
+  it("reads armour, and uses the item level when no level is required", () => {
+    expect(parseItemTooltip(279879, shoulders)).toMatchObject({
+      itemClass: "Armor", slot: "Shoulder", subclass: "Leather", armor: 93, req: 41, stats: { agility: 11, stamina: 12, defense: 4 },
+    });
+    expect(parseItemTooltip(1, {})).toBeNull();
   });
 });

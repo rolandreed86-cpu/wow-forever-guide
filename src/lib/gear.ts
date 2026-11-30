@@ -47,6 +47,8 @@ export interface GearOptions {
   includeWorldDrops?: boolean;
   includeRaid?: boolean;
   includeCrafted?: boolean;
+  /** Leave out gear bought with reputation. */
+  excludeReputation?: boolean;
   minQuality?: number;
   /** Hide quest rewards and drops that the source text marks as the other faction's. */
   faction?: "alliance" | "horde";
@@ -120,6 +122,7 @@ function allowed(p: Pick, o: GearOptions): boolean {
   if (p.source === "raid" && !o.includeRaid) return false;
   if (p.source === "crafted" && o.includeCrafted === false) return false;
   if (p.source === "other") return false;
+  if (o.excludeReputation && p.item.rep) return false;
   if (!factionOk(p.item.source, o.faction)) return false;
   if ((QUALITY_RANK[p.item.quality] ?? 0) < (o.minQuality ?? 2)) return false;
   return true;
@@ -169,6 +172,12 @@ export function bisFromPool(pool: Pick[], cls: ClassInfo, level: number, depth =
   return { slots, weapons, altWeapons: altWeapons.picks.length ? altWeapons : null };
 }
 
+/**
+ * Routes the gear page uses by default: quests, dungeons, raids and world drops.
+ * Reputation rewards are left out (too slow to earn while levelling), and crafted and vendor gear are opt-in.
+ */
+export const GEAR_ROUTES: RouteKind[] = ["quest", "dungeon", "raid", "world"];
+
 export interface PlanOptions {
   /** Which routes count. Defaults to quests and dungeons, the fast ones while levelling. */
   routes?: RouteKind[];
@@ -201,15 +210,23 @@ export function levellingBis(items: KbItem[], cls: ClassInfo, level: number, ind
 export interface Upgrade {
   level: number;
   slot: string;
+  /** The slot key with its position for rings and trinkets ("Finger 2"), as `wornSlots` keys them. */
+  key: string;
   pick: Pick;
   /** The previous best for this slot, if any. */
   replaces: Pick | null;
 }
 
-/** The levels where your best quest or dungeon piece for a slot changes, from one level to another. */
-export function upgradePath(items: KbItem[], cls: ClassInfo, from: number, to: number, index: RouteIndex, o: PlanOptions = {}): Upgrade[] {
-  const best = new Map<string, Pick>();
-  const owned = new Set<number>();
+/**
+ * The levels where your best piece for a slot changes, from one level to another.
+ * With `baseline` (what you wear now, keyed like `equippedPicks`), only pieces better than that count,
+ * starting at `from` itself.
+ */
+export function upgradePath(
+  items: KbItem[], cls: ClassInfo, from: number, to: number, index: RouteIndex, o: PlanOptions = {}, baseline?: Map<string, Pick>,
+): Upgrade[] {
+  const best = new Map<string, Pick>(baseline ?? []);
+  const owned = new Set<number>([...(baseline?.values() ?? [])].map((p) => p.item.id));
   const out: Upgrade[] = [];
   for (let level = from; level <= to; level++) {
     const bis = levellingBis(items, cls, level, index, o, 2);
@@ -221,16 +238,19 @@ export function upgradePath(items: KbItem[], cls: ClassInfo, from: number, to: n
     for (const [slot, pick] of tops) {
       if (!pick) continue;
       const prev = best.get(slot) ?? null;
-      if (prev?.item.id === pick.item.id) continue;
+      if (prev?.item.id === pick.item.id || (prev && pick.score <= prev.score)) continue;
       best.set(slot, pick);
       // A ring or trinket moving from the first to the second place is something you already have.
-      if (owned.has(pick.item.id) || (prev && pick.score <= prev.score)) continue;
+      if (owned.has(pick.item.id)) continue;
       owned.add(pick.item.id);
-      if (level > from) out.push({ level, slot: slot.replace(/ \d$/, ""), pick, replaces: prev });
+      if (level > from || baseline) out.push({ level, slot: slot.replace(/ \d$/, ""), key: slot, pick, replaces: prev });
     }
   }
   return out;
 }
+
+/** Equipped item as the character sync records it. */
+export interface WornItem { slot: string; id: number; name: string }
 
 export interface DungeonValue {
   dungeonId: string;
@@ -254,6 +274,45 @@ export function dungeonsWorthRunning(bis: BisResult): DungeonValue[] {
     map.set(name, v);
   }
   return [...map.values()].sort((a, b) => b.picks.length - a.picks.length || a.minLevel - b.minLevel);
+}
+
+/** Planner slot keys for the paper doll, in the order the gear page lists them. */
+export const WORN_KEYS = [
+  "Head", "Neck", "Shoulder", "Back", "Chest", "Wrist", "Hands", "Waist", "Legs", "Feet",
+  "Finger 1", "Finger 2", "Trinket 1", "Trinket 2", "Weapon", "Off hand", "Ranged",
+] as const;
+
+export interface WornSlot {
+  key: string;
+  worn: WornItem;
+  /** Null when the item database has no stats for it. */
+  pick: Pick | null;
+}
+
+/**
+ * What you wear, keyed like `upgradePath`'s slots: "Head", "Finger 1", "Finger 2", "Weapon", "Off hand"…
+ * Rings and trinkets are ordered best first; shirts, tabards and ammo are left out.
+ */
+export function wornSlots(worn: WornItem[], byId: Map<number, KbItem>, cls: ClassInfo): WornSlot[] {
+  const out: WornSlot[] = [];
+  const pairs: Record<string, WornSlot[]> = { Finger: [], Trinket: [] };
+  for (const w of worn) {
+    const item = byId.get(w.id);
+    const pick: Pick | null = item ? { item, score: scoreItem(item, cls), source: classifySource(item.source, item.sourceTypes) } : null;
+    if (w.slot === "Finger" || w.slot === "Trinket") pairs[w.slot].push({ key: w.slot, worn: w, pick });
+    else if (w.slot === "Main hand") out.push({ key: "Weapon", worn: w, pick });
+    else if (w.slot === "Off hand") out.push({ key: "Off hand", worn: w, pick });
+    else if ((WORN_KEYS as readonly string[]).includes(w.slot)) out.push({ key: w.slot, worn: w, pick });
+  }
+  for (const [slot, ws] of Object.entries(pairs)) {
+    ws.sort((a, b) => (b.pick?.score ?? -1) - (a.pick?.score ?? -1)).forEach((w, i) => out.push({ ...w, key: `${slot} ${i + 1}` }));
+  }
+  return out.sort((a, b) => WORN_KEYS.indexOf(a.key as never) - WORN_KEYS.indexOf(b.key as never));
+}
+
+/** What you wear as planner picks, for `upgradePath`'s baseline. Items without stats are left out. */
+export function equippedPicks(worn: WornItem[], byId: Map<number, KbItem>, cls: ClassInfo): Map<string, Pick> {
+  return new Map(wornSlots(worn, byId, cls).filter((w) => w.pick).map((w) => [w.key, w.pick!]));
 }
 
 /** Map an equipped item to the planner's slot names. */

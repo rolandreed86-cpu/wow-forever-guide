@@ -5,7 +5,7 @@
  *
  *   Raider.IO  class, faction, guild, gear and talent points (crawled from the Armory every few days)
  *   BattlePost level, item level, gear, talent ranks and character sheet, read live from the Armory (optional)
- *   Wowhead    damage and speed of the equipped weapons (tooltip service), for the DPS estimate (optional)
+ *   Wowhead    damage and speed of the equipped weapons, and stats of new Forever items the item database lacks (tooltips, optional)
  *   ForeverDB  profession skills, when you upload with the ForeverDB addon (optional)
  *
  * The character comes from sync.config.json: region (eu or us), realm (the ruleset: normal, pvp, rp or pvp-rp)
@@ -15,7 +15,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import {
   appendHistory, averageItemLevel, battlePostUrl, buildCharacter, parseBattlePost, describeChanges, fingerprint, foreverDbLinks, parseBattlePostGear,
-  parseForeverDbProfessions, parseWeaponTooltip, pickForeverDbLink, raiderIoUrl, type CharacterFile, type SyncedCharacter,
+  parseForeverDbProfessions, parseItemTooltip, parseWeaponTooltip, pickForeverDbLink, raiderIoUrl, type CharacterFile, type SyncedCharacter, type TooltipItem,
 } from "../src/lib/characterSync.ts";
 
 const OUT = "src/data/character.json";
@@ -83,6 +83,26 @@ if (battlePost) {
   }
 }
 
+// Stats for equipped items the bundled item database doesn't have yet (new Forever items), so the gear page can compare them.
+const itemData: TooltipItem[] = [];
+let kbRows: { fields: string[]; items: unknown[][] } | null = null;
+try { kbRows = JSON.parse(readFileSync("public/data/items.json", "utf8")); } catch { /* no snapshot here */ }
+if (battlePost && kbRows) {
+  const idCol = kbRows.fields.indexOf("id");
+  const known = new Set(kbRows.items.map((r) => Number(r[idCol])));
+  for (const item of parseBattlePostGear(battlePost.html)) {
+    if (known.has(item.id) || item.slot === "Shirt" || item.slot === "Tabard" || item.slot === "Ammo") continue;
+    try {
+      const tip = await getText(`https://nether.wowhead.com/forever/tooltip/item/${item.id}`, 2);
+      const parsed = tip.status === 200 ? parseItemTooltip(item.id, JSON.parse(tip.body)) : null;
+      if (parsed) itemData.push(parsed);
+    } catch (e) {
+      console.warn(`Couldn't read ${item.name}'s tooltip (${(e as Error).message})`);
+    }
+    await sleep(300);
+  }
+}
+
 // ForeverDB: optional, for professions.
 let foreverDb: { html: string; url: string } | null = null;
 try {
@@ -100,15 +120,16 @@ if (!foreverDb) console.warn("ForeverDB has no page for this character yet, so p
 else if (!Object.keys(parseForeverDbProfessions(foreverDb.html).professions).length) console.warn("ForeverDB lists the character but no professions.");
 
 const file = JSON.parse(readFileSync(OUT, "utf8")) as CharacterFile;
-const next = buildCharacter({ raiderIo, battlePost, foreverDb, weapons, region, previous: file.character });
+const next = buildCharacter({ raiderIo, battlePost, foreverDb, weapons, itemData, region, previous: file.character });
 
 // BattlePost sometimes shows no average item level ("-"). Work it out from the gear and the bundled item data instead.
 const bpLive = battlePost ? parseBattlePost(battlePost.html) : null;
 if (bpLive && bpLive.level >= next.level && bpLive.itemLevel === null && parseBattlePostGear(battlePost!.html).length) {
   try {
-    const kb = JSON.parse(readFileSync("public/data/items.json", "utf8")) as { fields: string[]; items: unknown[][] };
+    const kb = kbRows!;
     const id = kb.fields.indexOf("id"), ilvl = kb.fields.indexOf("ilvl");
     const levels = new Map(kb.items.map((r) => [Number(r[id]), Number(r[ilvl])]));
+    for (const it of next.itemData ?? []) levels.set(it.id, it.itemLevel);
     const avg = averageItemLevel(next.equipment, levels);
     if (avg !== null) next.itemLevel = avg;
   } catch {
