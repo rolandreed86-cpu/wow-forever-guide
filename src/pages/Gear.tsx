@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { CLASSES } from "@/data/classes";
 import { SYNCED, useCharacter } from "@/lib/character";
-import { ROUTE_LABEL, buildRouteIndex, routeText, type RouteKind } from "@/lib/acquire";
+import { ROUTE_LABEL, buildRouteIndex, howToGet, routeText, type Route, type RouteKind } from "@/lib/acquire";
 import {
   GEAR_ROUTES, SOURCE_LABEL, WORLD_DROP_WEIGHT, bestInSlot, craftInfo, dungeonsWorthRunning, equippedPicks, levellingBis, upgradePath, wornSlots,
   type BisResult, type Pick, type Upgrade, type WornSlot,
@@ -29,6 +29,10 @@ export default function Gear() {
   const [extras, setExtras] = useState<RouteKind[]>([]);
   const [trash, setTrash] = useState(false);
   const [worldDrops, setWorldDrops] = useState(false);
+  // Roland dual wields and prefers a gun: two-handers are left out, and bows and crossbows are opt-in.
+  const [bows, setBows] = useState(false);
+  const rangedTypes = useMemo(() => (cls.id === "hunter" && !bows ? ["Gun"] : undefined), [cls.id, bows]);
+  const noTwoHand = cls.canDualWield !== null;
   const [world, setWorld] = useState(false);
   const [raid, setRaid] = useState(false);
   const [crafted, setCrafted] = useState(true);
@@ -41,16 +45,19 @@ export default function Gear() {
   const planOpts = useMemo(
     () => ({
       routes: [...GEAR_ROUTES, ...(worldDrops ? ["world" as const] : []), ...extras] as RouteKind[],
-      faction: character.faction, minQuality, includeTrash: trash, worldWeight: WORLD_DROP_WEIGHT,
+      faction: character.faction, minQuality, includeTrash: trash, worldWeight: WORLD_DROP_WEIGHT, noTwoHand, rangedTypes,
     }),
-    [extras, worldDrops, character.faction, minQuality, trash],
+    [extras, worldDrops, character.faction, minQuality, trash, noTwoHand, rangedTypes],
   );
 
   const bis = useMemo(() => {
     if (!kb.data) return null;
     if (mode === "levelling") return index ? levellingBis(kb.data.items, cls, level, index, planOpts) : null;
-    return bestInSlot(kb.data.items, cls, level, { includeWorldDrops: world, includeRaid: raid, includeCrafted: crafted, excludeReputation: true, minQuality, faction: character.faction });
-  }, [kb.data, index, mode, cls, level, planOpts, world, raid, crafted, minQuality, character.faction]);
+    return bestInSlot(kb.data.items, cls, level, {
+      includeWorldDrops: world, includeRaid: raid, includeCrafted: crafted, excludeReputation: true, minQuality, faction: character.faction,
+      noTwoHand, rangedTypes,
+    });
+  }, [kb.data, index, mode, cls, level, planOpts, world, raid, crafted, minQuality, character.faction, noTwoHand, rangedTypes]);
 
   // What you're wearing now, from the last character sync. New Forever items the item database lacks come with
   // their tooltip stats from the sync, so they can be compared too.
@@ -138,6 +145,7 @@ export default function Gear() {
           {levelling ? (
             <>
               <Toggle checked={worldDrops} onChange={setWorldDrops} label="Auction House (world drops, ranked lower)" />
+              {cls.id === "hunter" && <Toggle checked={bows} onChange={setBows} label="Bows and crossbows too (guns only by default)" />}
               <Toggle checked={trash} onChange={setTrash} label="Random dungeon trash drops" />
               {EXTRA_ROUTES.map((r) => (
                 <Toggle key={r.kind} checked={extras.includes(r.kind)} label={r.label}
@@ -147,6 +155,7 @@ export default function Gear() {
           ) : (
             <>
               <Toggle checked={crafted} onChange={setCrafted} label="Crafted items" />
+              {cls.id === "hunter" && <Toggle checked={bows} onChange={setBows} label="Bows and crossbows too" />}
               <Toggle checked={world} onChange={setWorld} label="Rare world drops" />
               <Toggle checked={raid} onChange={setRaid} label="Raid loot (not open yet)" />
             </>
@@ -273,13 +282,14 @@ function WornGear({ worn, ups, sure, level, syncedAt, ready, onShow }: {
 function Better({ u, worn, label = "Better" }: { u: Upgrade; worn: WornSlot; label?: string }) {
   const gain = worn.pick ? Math.round((u.pick.score - worn.pick.score) * 10) / 10 : null;
   const kind = u.pick.route ? ROUTE_LABEL[u.pick.route.kind] : "";
+  const how = u.pick.route ? howToGet(u.pick.route, u.pick.item) : [];
   return (
     <span className="text-sm flex flex-col">
       <span>
-        <span className="text-[#4fd34f]">{label === "Better" ? "Better: " : `${label} ${kind.toLowerCase()}: `}</span><ItemName item={u.pick.item} />
+        <span className="text-[#4fd34f]">{label === "Better" ? "Better: " : `${label} ${kind.toLowerCase()}: `}</span><ItemName item={u.pick.item} how={how} />
         <span className="text-[#4fd34f]">{gain !== null && gain > 0 ? ` +${gain}` : worn.pick ? "" : " (your item's stats aren't known)"}</span>
       </span>
-      <span className="text-muted">{u.pick.route ? `${label === "Better" ? `${kind}: ` : ""}${routeText(u.pick.route)}` : ""}</span>
+      {how.length ? <HowToGet route={u.pick.route!} lines={how} /> : null}
     </span>
   );
 }
@@ -305,11 +315,12 @@ function UpgradePath({ path, from, mine }: { path: Upgrade[]; from: number; mine
             <ul className="list-none m-0 p-0 flex flex-col gap-2 flex-1 border-l-2 border-[#4f3814] pl-4 min-w-0">
               {ups.map((u) => (
                 <li key={`${u.slot}:${u.pick.item.id}`} className="flex flex-col">
-                  <span><span className="text-muted text-sm mr-2">{u.slot}</span><ItemName item={u.pick.item} /></span>
-                  <span className="text-sm text-muted">
-                    {u.pick.route ? `${ROUTE_LABEL[u.pick.route.kind]}: ${routeText(u.pick.route)}` : ""}
-                    {u.replaces ? ` · replaces ${u.replaces.item.name}` : ""}
+                  <span>
+                    <span className="text-muted text-sm mr-2">{u.slot}</span>
+                    <ItemName item={u.pick.item} how={u.pick.route ? howToGet(u.pick.route, u.pick.item) : undefined} />
+                    {u.replaces ? <span className="text-sm text-muted"> · replaces {u.replaces.item.name}</span> : null}
                   </span>
+                  {u.pick.route && <HowToGet route={u.pick.route} lines={howToGet(u.pick.route, u.pick.item)} />}
                 </li>
               ))}
             </ul>
@@ -324,19 +335,35 @@ function PickRow({ p, note, gain, top }: { p: Pick; note?: string; gain?: string
   const where = p.route
     ? `${ROUTE_LABEL[p.route.kind]}: ${routeText(p.route)}`
     : `${SOURCE_LABEL[p.source]}${p.item.source ? `: ${p.item.source.split(/[;|]/)[0].replace(/^(Drop|Quest|Vendor|Crafted): /, "")}` : ""}`;
-  const dungeonId = p.route?.kind === "dungeon" ? p.route.dungeonId : null;
+  const how = p.route ? howToGet(p.route, p.item) : [];
   return (
     <div className={`row !min-h-0 flex-wrap ${top ? "on" : ""}`}>
       <span className="flex-1 min-w-0 flex flex-col">
-        <ItemName item={p.item} note={note} />
-        <span className="text-sm text-muted">
-          {dungeonId ? <a href={`#dungeon-${dungeonId}`} className="text-muted">{where}</a> : where}
-        </span>
+        <span><ItemName item={p.item} note={note} how={how} /> <span className="text-sm text-muted">{itemKind(p)}</span></span>
+        {how.length ? <HowToGet route={p.route!} lines={how} /> : <span className="text-sm text-muted">{where}</span>}
         {note && <span className="text-sm text-[#b9f09a]">{note}</span>}
         {gain && <span className="text-sm text-[#4fd34f]">{gain}</span>}
       </span>
       <span className="text-sm text-[#d9c79a] text-right">req {p.item.req}<br />score {p.score}</span>
     </div>
+  );
+}
+
+/** "One-hand axe", "Gun", "Mail" — what kind of item it is, at a glance. */
+function itemKind(p: Pick): string {
+  const { subclass, itemClass } = p.item;
+  if (itemClass === "Weapon") return subclass;
+  return subclass && subclass !== "Miscellaneous" ? subclass : "";
+}
+
+/** How to get an item, as short lines, with links to the dungeon page or the quest on Wowhead. */
+function HowToGet({ route, lines }: { route: Route; lines: string[] }) {
+  return (
+    <span className="text-sm text-muted flex flex-col">
+      {lines.map((l, i) => <span key={i}>{l}</span>)}
+      {route.kind === "dungeon" && <a href={`#dungeon-${route.dungeonId}`} className="text-muted underline">Open the {route.dungeon} guide</a>}
+      {route.kind === "quest" && route.url && <a href={route.url} target="_blank" rel="noreferrer" className="text-muted underline">Quest on Wowhead</a>}
+    </span>
   );
 }
 
