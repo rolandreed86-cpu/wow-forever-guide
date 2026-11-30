@@ -261,10 +261,20 @@ const num = (s: string | undefined) => {
   return m ? Number(m[0]) : NaN;
 };
 
+/** Average item level of equipped gear, leaving out shirts and tabards, rounded like the Armory shows it. Null if no item is known. */
+export function averageItemLevel(equipment: SyncedItem[], levels: Map<number, number>): number | null {
+  const known = equipment
+    .filter((e) => !/shirt|tabard/i.test(e.slot))
+    .map((e) => levels.get(e.id))
+    .filter((v): v is number => typeof v === "number" && v > 0);
+  return known.length ? Math.round(known.reduce((a, b) => a + b, 0) / known.length) : null;
+}
+
 /** Equipped gear from a BattlePost page: slot, item id, name and quality, in page order. */
 export function parseBattlePostGear(html: string): SyncedItem[] {
   const out: SyncedItem[] = [];
-  const re = /href="[^"]*item=(\d+)[^"]*"[^>]*>[\s\S]*?<b class="q(\d)">([^<]+)<\/b><small>([^<·]+)·/g;
+  // The slot label is "Head" or, on older pages, "Head · 37" with the item level after it.
+  const re = /href="[^"]*item=(\d+)[^"]*"[^>]*>[\s\S]*?<b class="q(\d)">([^<]+)<\/b><small>([^<·]+?)\s*(?:·[^<]*)?<\/small>/g;
   for (const m of html.matchAll(re)) {
     out.push({ slot: decode(m[4]), id: Number(m[1]), name: decode(m[3]), quality: QUALITY_BY_CLASS[Number(m[2])] ?? "common" });
   }
@@ -360,18 +370,26 @@ export function buildCharacter({ raiderIo, battlePost, foreverDb, weapons, regio
   if (foreverDb) links.push({ label: "ForeverDB", url: foreverDb.url });
   const { url: _url, ...rest } = r;
   void _url;
+  // When BattlePost has no gear this time, the last sync's gear is still newer than Raider.IO's if it was read later.
+  const keep = !bpGear.length && previous?.gearFrom && r.lastSeen && previous.gearFrom > r.lastSeen ? previous : null;
+  const talents = bpTalents && Object.keys(bpTalents.trees).length ? bpTalents.trees : keep?.talents ?? r.talents;
+  // When BattlePost shows only stored data (the Armory is down), keep the last talent ranks, sheet and weapon stats
+  // rather than blanking them, as long as the talent split and the gear are the ones they were read with.
+  const sameBuild = !!previous && JSON.stringify(previous.talents) === JSON.stringify(talents);
+  const equipment = bpGear.length ? bpGear : keep?.equipment ?? r.equipment;
+  const sameGear = !!previous && JSON.stringify(previous.equipment.map((e) => e.id)) === JSON.stringify(equipment.map((e) => e.id));
   return {
     ...rest,
     level: live?.level ?? r.level,
-    itemLevel: live?.itemLevel ?? r.itemLevel,
+    itemLevel: live?.itemLevel ?? keep?.itemLevel ?? (bpGear.length && previous?.itemLevel ? previous.itemLevel : r.itemLevel),
     lastSeen: live?.lastSeen ?? r.lastSeen,
     spec: live?.spec ?? null,
-    equipment: bpGear.length ? bpGear : r.equipment,
-    talents: bpTalents && Object.keys(bpTalents.trees).length ? bpTalents.trees : r.talents,
-    talentRanks: bpTalents && Object.keys(bpTalents.ranks).length ? bpTalents.ranks : null,
-    sheet,
-    weapons: weapons ?? null,
-    gearFrom: bpGear.length ? live?.lastSeen ?? r.lastSeen : r.lastSeen,
+    equipment,
+    talents,
+    talentRanks: bpTalents && Object.keys(bpTalents.ranks).length ? bpTalents.ranks : sameBuild ? previous?.talentRanks ?? null : null,
+    sheet: sheet ?? (sameBuild && sameGear ? previous?.sheet ?? null : null),
+    weapons: weapons ?? (sameGear ? previous?.weapons ?? null : null),
+    gearFrom: bpGear.length ? live?.lastSeen ?? r.lastSeen : keep?.gearFrom ?? r.lastSeen,
     region: region.toUpperCase(),
     professions: haveProfs ? prof.professions : previous?.professions ?? {},
     professionMax: haveProfs ? prof.professionMax : previous?.professionMax ?? {},
