@@ -49,6 +49,10 @@ export interface GearOptions {
   includeCrafted?: boolean;
   /** Leave out gear bought with reputation. */
   excludeReputation?: boolean;
+  /** Dual wield: leave two-handed weapons out. */
+  noTwoHand?: boolean;
+  /** Only these ranged weapon types (e.g. ["Gun"]). */
+  rangedTypes?: string[];
   minQuality?: number;
   /** Hide quest rewards and drops that the source text marks as the other faction's. */
   faction?: "alliance" | "horde";
@@ -123,8 +127,15 @@ function allowed(p: Pick, o: GearOptions): boolean {
   if (p.source === "crafted" && o.includeCrafted === false) return false;
   if (p.source === "other") return false;
   if (o.excludeReputation && p.item.rep) return false;
+  if (!weaponAllowed(p.item, o)) return false;
   if (!factionOk(p.item.source, o.faction)) return false;
   if ((QUALITY_RANK[p.item.quality] ?? 0) < (o.minQuality ?? 2)) return false;
+  return true;
+}
+
+function weaponAllowed(item: KbItem, o: { noTwoHand?: boolean; rangedTypes?: string[] }): boolean {
+  if (o.noTwoHand && item.slot === "Two-Hand") return false;
+  if (o.rangedTypes?.length && (item.slot === "Ranged" || item.slot === "Thrown") && item.itemClass === "Weapon") return o.rangedTypes.includes(item.subclass);
   return true;
 }
 
@@ -190,6 +201,10 @@ export interface PlanOptions {
   includeTrash?: boolean;
   /** Rank world drops as if their score were multiplied by this (default 1). */
   worldWeight?: number;
+  /** Dual wield: leave two-handed weapons out. */
+  noTwoHand?: boolean;
+  /** Only these ranged weapon types (e.g. ["Gun"]). */
+  rangedTypes?: string[];
 }
 
 /** Usable items you can reach at this level by the chosen routes, best first. */
@@ -198,7 +213,7 @@ export function planCandidates(items: KbItem[], cls: ClassInfo, level: number, i
   const out: Pick[] = [];
   for (const item of items) {
     if ((QUALITY_RANK[item.quality] ?? 0) < (o.minQuality ?? 2)) continue;
-    if (!canUse(item, cls, level)) continue;
+    if (!canUse(item, cls, level) || !weaponAllowed(item, o)) continue;
     const route = index.get(item);
     if (!routes.includes(route.kind) || !reachable(route, level, o.faction, o.includeTrash)) continue;
     // Another class's quest reward isn't yours to get.

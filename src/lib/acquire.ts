@@ -12,8 +12,17 @@ import type { KbItem, KbQuest } from "./kb";
 import type { DungeonDetail, Quest } from "./types";
 
 export type Route =
-  | { kind: "dungeon"; dungeon: string; dungeonId: string; boss: string; minLevel: number; maxLevel: number; access: string; trash: boolean }
-  | { kind: "quest"; quest: string; level: number; minLevel: number; zone: string | null; faction: string | null; dungeon: string | null; classes?: string[] | null }
+  | {
+    kind: "dungeon"; dungeon: string; dungeonId: string; boss: string; minLevel: number; maxLevel: number; access: string; trash: boolean;
+    /** Zone and entrance, to say where to go. */
+    zone?: string | null; entrance?: string | null;
+  }
+  | {
+    kind: "quest"; quest: string; level: number; minLevel: number; zone: string | null; faction: string | null; dungeon: string | null;
+    classes?: string[] | null;
+    /** Who starts it and where, what it asks, and the quests before it in its chain. */
+    giver?: string | null; location?: string | null; objective?: string | null; chain?: string[] | null; url?: string | null;
+  }
   | { kind: "crafted"; profession: string; skill: number }
   | { kind: "reputation"; rep: string }
   | { kind: "vendor" }
@@ -73,7 +82,10 @@ export function buildRouteIndex(
   for (const d of Object.values(details ?? {})) {
     for (const l of d.loot ?? []) {
       if (!map.has(l.itemId)) {
-        map.set(l.itemId, { kind: "dungeon", dungeon: d.name, dungeonId: d.id, boss: l.source, minLevel: d.minLevel, maxLevel: d.maxLevel, access: d.access ?? "both", trash: /trash/i.test(l.source ?? "") });
+        map.set(l.itemId, {
+          kind: "dungeon", dungeon: d.name, dungeonId: d.id, boss: l.source, minLevel: d.minLevel, maxLevel: d.maxLevel,
+          access: d.access ?? "both", trash: /trash/i.test(l.source ?? ""), zone: d.zone || null, entrance: d.entrance || null,
+        });
       }
     }
   }
@@ -86,6 +98,9 @@ export function buildRouteIndex(
       map.set(it.id, {
         kind: "quest", quest: q.name, level: q.level, minLevel: q.minLevel, zone: q.zone ?? q.location ?? null,
         faction: q.faction, dungeon: q.dungeon?.name ?? null, classes: q.classes?.map((c) => c.toLowerCase()) ?? null,
+        giver: q.giver, location: q.location, objective: q.objective,
+        chain: q.prerequisites?.length ? q.prerequisites.map((alts) => alts.map((a) => a.name).join(" or ")) : null,
+        url: q.wowhead || null,
       });
     }
   }
@@ -102,10 +117,18 @@ export function buildRouteIndex(
       map.set(id, {
         kind: "quest", quest: q.name, level: q.level, minLevel: q.req || Math.max(1, q.level - 5), zone,
         faction: faction === "alliance" || faction === "horde" ? faction : null, dungeon: null, classes: q.classes.map((c) => c.toLowerCase()),
+        giver: q.from, location: null, objective: null, chain: null, url: `https://www.wowhead.com/forever/quest=${q.id}`,
       });
     }
   }
-  return { get: (item) => map.get(item.id) ?? fromKb(item) };
+  return {
+    get: (item) => {
+      const r = map.get(item.id);
+      // A few loot tables list gear the item database only knows as crafted (the Leatherworking helms); trust the database there.
+      if (r?.kind === "dungeon" && item.sourceTypes.includes("crafted") && !/\bDrop\b/.test(item.source ?? "")) return fromKb(item);
+      return r ?? fromKb(item);
+    },
+  };
 }
 
 /**
@@ -139,5 +162,39 @@ export function routeText(route: Route): string {
     case "reputation": return route.rep;
     case "world": return "Auction House (binds when equipped) or a lucky drop";
     default: return ROUTE_LABEL[route.kind];
+  }
+}
+
+/** Step-by-step "how to get it" lines for an item, from its route and the item database's source text. */
+export function howToGet(route: Route, item: KbItem): string[] {
+  const src = (item.source ?? "").split("|")[0].trim();
+  switch (route.kind) {
+    case "dungeon": {
+      const where = [route.zone, route.entrance && route.entrance !== route.zone ? route.entrance : null].filter(Boolean).join(", ");
+      return [
+        route.trash ? `Random drop from trash mobs in ${route.dungeon}.` : `Drops from ${route.boss.split(" / ").join(", or ")} in ${route.dungeon}.`,
+        `Dungeon for levels ${route.minLevel}–${route.maxLevel}${where ? `; the entrance is in ${where}` : ""}${route.access && route.access !== "both" ? ` (${route.access} only)` : ""}.`,
+      ];
+    }
+    case "quest": {
+      const who = route.classes?.length === 1 ? `${route.classes[0][0].toUpperCase()}${route.classes[0].slice(1)} class quest` : "Quest";
+      const lines = [`${who} reward: ${route.quest} (level ${route.level}, can start at ${route.minLevel}).`];
+      const where = route.location ?? route.dungeon ?? route.zone;
+      if (route.giver) lines.push(`Starts with ${route.giver}${where ? ` in ${where}` : ""}.`);
+      else if (where) lines.push(`Starts in ${where}.`);
+      if (route.chain?.length) lines.push(`Do first: ${route.chain.join(", then ")}.`);
+      if (route.objective) lines.push(route.objective);
+      return lines;
+    }
+    case "world":
+      return [
+        `${item.bind === "Binds when equipped" ? "Binds when equipped, so look for it on the Auction House." : "World drop."}`,
+        ...(src ? [`Drops from: ${src.replace(/^Drop: /, "")}`] : []),
+      ];
+    case "crafted": return [`Crafted with ${route.profession} ${route.skill}${item.bind === "Binds when equipped" ? ", or bought on the Auction House" : ""}.`];
+    case "vendor": return [src ? src.replace(/^Vendor: /, "Sold by ") : "Sold by a vendor."];
+    case "reputation": return [`Reputation reward: ${route.rep}.`];
+    case "raid": return [src ? `Raid: ${src.replace(/^(Drop|Quest): /, "")}` : "Raid loot."];
+    default: return src ? [src] : [];
   }
 }

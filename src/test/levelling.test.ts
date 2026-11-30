@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { CLASSES } from "@/data/classes";
-import { buildRouteIndex, parseQuestSource, reachable, routeText } from "@/lib/acquire";
+import { buildRouteIndex, howToGet, parseQuestSource, reachable, routeText } from "@/lib/acquire";
 import { GEAR_ROUTES, dungeonsWorthRunning, equippedPicks, levellingBis, upgradePath, wornSlots } from "@/lib/gear";
 import type { KbItem } from "@/lib/kb";
 import type { DungeonDetail, Quest } from "@/lib/types";
@@ -162,5 +162,37 @@ describe("dungeons, quests and hunter quests first", () => {
     // 20 beats the quest helm's 18 on paper, but at 0.7 it ranks below it; the soulbound one is never offered.
     expect(head({ routes: [...GEAR_ROUTES, "world"], worldWeight: 0.7 })).toEqual(["Quest Helm", "BoE World Helm", "Boss Helm"]);
     expect(head({ routes: [...GEAR_ROUTES, "world"] })[0]).toBe("BoE World Helm");
+  });
+});
+
+describe("how to get it, dual wield and guns", () => {
+  it("spells out the boss and dungeon, or the quest, giver and chain", () => {
+    const d = { ...details.ul, zone: "Badlands", entrance: "Badlands" } as typeof details.ul;
+    const q = { ...quests[0], giver: "Warug", location: "Desolace", prerequisites: [[{ questId: 1, name: "The Kolkar" }]], wowhead: "https://w/q" };
+    const ix = buildRouteIndex({ ul: d }, [q]);
+    expect(howToGet(ix.get(items[2]), items[2])).toEqual([
+      "Drops from Archaedas in Uldaman.", "Dungeon for levels 41–51; the entrance is in Badlands.",
+    ]);
+    expect(howToGet(ix.get(items[3]), items[3])).toEqual([
+      "Quest reward: Khan Hratha (level 34, can start at 29).", "Starts with Warug in Desolace.", "Do first: The Kolkar.",
+    ]);
+  });
+
+  it("trusts the item database when a loot table lists a crafted-only item", () => {
+    const craftedHelm = item({ id: 70, name: "Brawler's Leather Helm", source: "Crafted: Leatherworking 130", sourceTypes: ["crafted"] });
+    const ix = buildRouteIndex({ x: dungeon("bfd", "Blackfathom Deeps", 24, 32, [[70, "Aku'mai"]]) }, []);
+    expect(ix.get(craftedHelm).kind).toBe("crafted");
+  });
+
+  it("leaves two-handers out and keeps guns only when asked", () => {
+    const ix = buildRouteIndex({ ul: dungeon("ul", "Uldaman", 41, 51, [[80, "A"], [81, "B"], [82, "C"], [83, "D"], [84, "E"]]) }, []);
+    const w = (id: number, slot: string, subclass: string, dps: number) =>
+      item({ id, name: `${subclass} ${id}`, slot, subclass, itemClass: "Weapon", req: 40, dps, stats: {}, armor: null });
+    const pool = [w(80, "Two-Hand", "Polearm", 40), w(81, "One-Hand", "One-Handed Axe", 25), w(82, "One-Hand", "One-Handed Sword", 24), w(83, "Ranged", "Bow", 30), w(84, "Ranged", "Gun", 28)];
+    const bis = levellingBis(pool, hunter, 42, ix, { faction: "alliance", noTwoHand: true, rangedTypes: ["Gun"] });
+    expect(bis.weapons.label).toBe("Dual wield");
+    expect(bis.weapons.picks.map((p) => p.item.name)).toEqual(["One-Handed Axe 81", "One-Handed Sword 82"]);
+    expect(bis.altWeapons).toBeNull();
+    expect(bis.slots.find((s) => s.slot === "Ranged")!.picks.map((p) => p.item.name)).toEqual(["Gun 84"]);
   });
 });
