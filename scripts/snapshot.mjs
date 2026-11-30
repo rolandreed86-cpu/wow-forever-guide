@@ -94,7 +94,11 @@ async function itemDatabase() {
     return typeof src === "string" && src.startsWith("Crafted:");
   });
   console.log(`  kept ${keep.length} of ${raw.items.length} items`);
-  await save("items.json", { ...raw, items: keep, quests: [], snapshotAt: new Date().toISOString() });
+  // Class quests only (hunter quest rewards and the like), for the gear planner. Other quests come from Forever Companion.
+  const qf = Object.fromEntries(raw.questFields.map((n, i) => [n, i]));
+  const quests = raw.quests.filter((q) => typeof q[qf.classes] === "string" && q[qf.classes] && (q[qf.rewards] ?? []).length);
+  console.log(`  kept ${quests.length} class quests`);
+  await save("items.json", { ...raw, items: keep, quests, snapshotAt: new Date().toISOString() });
 }
 
 /** Decode Astro's serialized island props: [0, value] plain, [1, [...]] arrays, [0] alone = undefined. */

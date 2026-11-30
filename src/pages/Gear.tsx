@@ -3,7 +3,7 @@ import { CLASSES } from "@/data/classes";
 import { SYNCED, useCharacter } from "@/lib/character";
 import { ROUTE_LABEL, buildRouteIndex, routeText, type RouteKind } from "@/lib/acquire";
 import {
-  GEAR_ROUTES, SOURCE_LABEL, bestInSlot, craftInfo, dungeonsWorthRunning, equippedPicks, levellingBis, upgradePath, wornSlots,
+  GEAR_ROUTES, SOURCE_LABEL, WORLD_DROP_WEIGHT, bestInSlot, craftInfo, dungeonsWorthRunning, equippedPicks, levellingBis, upgradePath, wornSlots,
   type BisResult, type Pick, type Upgrade, type WornSlot,
 } from "@/lib/gear";
 import type { KbItem } from "@/lib/kb";
@@ -28,17 +28,20 @@ export default function Gear() {
   const [level, setLevel] = useState(character.level);
   const [extras, setExtras] = useState<RouteKind[]>([]);
   const [trash, setTrash] = useState(false);
-  const [worldDrops, setWorldDrops] = useState(true);
+  const [worldDrops, setWorldDrops] = useState(false);
   const [world, setWorld] = useState(false);
   const [raid, setRaid] = useState(false);
   const [crafted, setCrafted] = useState(true);
   const [minQuality, setMinQuality] = useState(2);
 
-  const index = useMemo(() => (details.data ? buildRouteIndex(details.data, quests.data) : null), [details.data, quests.data]);
+  const index = useMemo(
+    () => (details.data ? buildRouteIndex(details.data, quests.data, kb.data?.quests) : null),
+    [details.data, quests.data, kb.data],
+  );
   const planOpts = useMemo(
     () => ({
-      routes: [...GEAR_ROUTES.filter((k) => worldDrops || k !== "world"), ...extras] as RouteKind[],
-      faction: character.faction, minQuality, includeTrash: trash,
+      routes: [...GEAR_ROUTES, ...(worldDrops ? ["world" as const] : []), ...extras] as RouteKind[],
+      faction: character.faction, minQuality, includeTrash: trash, worldWeight: WORLD_DROP_WEIGHT,
     }),
     [extras, worldDrops, character.faction, minQuality, trash],
   );
@@ -107,7 +110,7 @@ export default function Gear() {
     <section className="flex flex-col gap-5">
       <PageTitle eyebrow="Gear planner" title={`${levelling ? "Levelling gear" : "Best in slot"} for a level ${level} ${cls.name.toLowerCase()}`}>
         {levelling
-          ? "The strongest quest rewards, dungeon drops, world drops and (at 60) raid loot you can get at this level. Reputation rewards are left out, and crafted and vendor gear are off unless you add them."
+          ? "The strongest dungeon drops, quest rewards and hunter quest items you can get at this level, plus raid loot at 60. Reputation rewards are left out. Auction House world drops, crafted and vendor gear are off unless you add them."
           : `Every source except reputation rewards, including crafted and vendor gear, ranked with rough ${cls.name.toLowerCase()} stat weights.`}
       </PageTitle>
 
@@ -134,7 +137,7 @@ export default function Gear() {
         <div className="flex gap-x-6 gap-y-2 flex-wrap text-[15px]">
           {levelling ? (
             <>
-              <Toggle checked={worldDrops} onChange={setWorldDrops} label="World drops (Auction House or luck)" />
+              <Toggle checked={worldDrops} onChange={setWorldDrops} label="Auction House (world drops, ranked lower)" />
               <Toggle checked={trash} onChange={setTrash} label="Random dungeon trash drops" />
               {EXTRA_ROUTES.map((r) => (
                 <Toggle key={r.kind} checked={extras.includes(r.kind)} label={r.label}
@@ -289,8 +292,8 @@ function UpgradePath({ path, from, mine }: { path: Upgrade[]; from: number; mine
       <h2 className="heading text-xl m-0">Better in slot, level by level from {from} to 60</h2>
       <p className="m-0 text-[15px] text-muted">
         {mine
-          ? "Each level where a quest, dungeon, world drop or raid gives you something better than what you wear now, or than the upgrade before it."
-          : "Each level where a quest, dungeon, world drop or raid gives something better than the best piece before it."}
+          ? "Each level where a dungeon, quest or raid gives you something better than what you wear now, or than the upgrade before it."
+          : "Each level where a dungeon, quest or raid gives something better than the best piece before it."}
       </p>
       <ol className="list-none m-0 p-0 flex flex-col gap-4">
         {[...byLevel.entries()].map(([level, ups]) => (

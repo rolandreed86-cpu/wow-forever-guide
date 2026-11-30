@@ -123,7 +123,8 @@ export function parseKb(raw: RawKb): KbData {
     level: num(r[qf.qlvl]) ?? 0,
     req: num(r[qf.req]) ?? 0,
     faction: str(r[qf.faction]),
-    classes: (r[qf.classes] as string[] | null) ?? null,
+    classes: Array.isArray(r[qf.classes]) ? (r[qf.classes] as string[])
+      : typeof r[qf.classes] === "string" ? (r[qf.classes] as string).split(",").map((c) => c.trim()).filter(Boolean) : null,
     zone: str(r[qf.zone]),
     from: str(r[qf.from]),
     to: str(r[qf.to]),
