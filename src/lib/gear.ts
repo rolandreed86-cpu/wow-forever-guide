@@ -173,10 +173,13 @@ export function bisFromPool(pool: Pick[], cls: ClassInfo, level: number, depth =
 }
 
 /**
- * Routes the gear page uses by default: quests, dungeons, raids and world drops.
- * Reputation rewards are left out (too slow to earn while levelling), and crafted and vendor gear are opt-in.
+ * Routes the gear page uses by default: dungeons, quests (class quests included) and raids from 60.
+ * Reputation rewards are left out (too slow to earn), world drops (Auction House), crafted and vendor gear are opt-in.
  */
-export const GEAR_ROUTES: RouteKind[] = ["quest", "dungeon", "raid", "world"];
+export const GEAR_ROUTES: RouteKind[] = ["quest", "dungeon", "raid"];
+
+/** World drops are too rare to plan on, so when they're switched on they rank as if this much weaker. */
+export const WORLD_DROP_WEIGHT = 0.7;
 
 export interface PlanOptions {
   /** Which routes count. Defaults to quests and dungeons, the fast ones while levelling. */
@@ -185,6 +188,8 @@ export interface PlanOptions {
   minQuality?: number;
   /** Count random drops from dungeon trash mobs too. */
   includeTrash?: boolean;
+  /** Rank world drops as if their score were multiplied by this (default 1). */
+  worldWeight?: number;
 }
 
 /** Usable items you can reach at this level by the chosen routes, best first. */
@@ -196,10 +201,16 @@ export function planCandidates(items: KbItem[], cls: ClassInfo, level: number, i
     if (!canUse(item, cls, level)) continue;
     const route = index.get(item);
     if (!routes.includes(route.kind) || !reachable(route, level, o.faction, o.includeTrash)) continue;
+    // Another class's quest reward isn't yours to get.
+    if (route.kind === "quest" && route.classes?.length && !route.classes.includes(cls.id)) continue;
+    // A world drop you can only get by looting it yourself is too rare to plan on; ones that bind when equipped can be bought.
+    if (route.kind === "world" && item.bind === "Binds when picked up") continue;
     if (route.kind !== "quest" && route.kind !== "dungeon" && !factionOk(item.source, o.faction)) continue;
     out.push({ item, score: scoreItem(item, cls), source: classifySource(item.source, item.sourceTypes), route });
   }
-  return out.sort((a, b) => b.score - a.score);
+  const w = o.worldWeight ?? 1;
+  const rank = (p: Pick) => (p.route?.kind === "world" ? p.score * w : p.score);
+  return out.sort((a, b) => rank(b) - rank(a));
 }
 
 /** Levelling best in slot: the strongest quest and dungeon gear you can get at this level. */

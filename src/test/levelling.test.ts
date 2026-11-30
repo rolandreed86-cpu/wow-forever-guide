@@ -131,3 +131,36 @@ describe("gear page: what you wear and what beats it", () => {
     expect(reachable({ kind: "raid" }, 60)).toBe(true);
   });
 });
+
+describe("dungeons, quests and hunter quests first", () => {
+  const classQuests = [
+    { id: 1, name: "The Green Drake", level: 52, req: 50, faction: null, classes: ["Hunter"], zone: "Hunter", from: null, to: null, rewards: [50] },
+    { id: 2, name: "Paladin Thing", level: 30, req: 30, faction: null, classes: ["Paladin"], zone: "Paladin", from: null, to: null, rewards: [51] },
+    { id: 3, name: "Cryptstalker Tunic", level: 60, req: 60, faction: null, classes: ["Hunter"], zone: "Naxxramas", from: null, to: null, rewards: [52] },
+  ];
+  const ix = buildRouteIndex(details, quests, classQuests);
+  const pool = [
+    ...items,
+    item({ id: 50, name: "Devilsaur Eye", slot: "Trinket", req: 50, stats: { attack_power: 28 } }),
+    item({ id: 51, name: "Paladin Helm", slot: "Head", req: 30, stats: { agility: 99 } }),
+    item({ id: 52, name: "Cryptstalker Tunic", slot: "Chest", req: 60, stats: { agility: 99 } }),
+    item({ id: 60, name: "BoE World Helm", slot: "Head", req: 30, stats: { agility: 20 }, source: "Drop: Random mob (1%)", sourceTypes: ["drop"], bind: "Binds when equipped" }),
+    item({ id: 61, name: "BoP World Helm", slot: "Head", req: 30, stats: { agility: 90 }, source: "Drop: Random mob (1%)", sourceTypes: ["drop"], bind: "Binds when picked up" }),
+  ];
+
+  it("labels hunter quests, skips other classes' quests and treats raid tier quests as raid loot", () => {
+    const r = ix.get(pool.find((i) => i.id === 50)!);
+    expect(routeText(r)).toBe("Hunter quest: The Green Drake (level 52)");
+    expect(ix.get(pool.find((i) => i.id === 52)!).kind).toBe("raid");
+    const heads = levellingBis(pool, hunter, 33, ix, { faction: "alliance", routes: GEAR_ROUTES }).slots.find((s) => s.slot === "Head")!.picks;
+    expect(heads.map((p) => p.item.name)).not.toContain("Paladin Helm");
+  });
+
+  it("leaves world drops out by default, and ranks bought ones lower when switched on", () => {
+    const head = (o: object) => levellingBis(pool, hunter, 33, ix, { faction: "alliance", ...o }).slots.find((s) => s.slot === "Head")!.picks.map((p) => p.item.name);
+    expect(head({ routes: GEAR_ROUTES })).toEqual(["Quest Helm", "Boss Helm"]);
+    // 20 beats the quest helm's 18 on paper, but at 0.7 it ranks below it; the soulbound one is never offered.
+    expect(head({ routes: [...GEAR_ROUTES, "world"], worldWeight: 0.7 })).toEqual(["Quest Helm", "BoE World Helm", "Boss Helm"]);
+    expect(head({ routes: [...GEAR_ROUTES, "world"] })[0]).toBe("BoE World Helm");
+  });
+});

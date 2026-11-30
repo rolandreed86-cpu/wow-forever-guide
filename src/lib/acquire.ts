@@ -8,12 +8,12 @@
  * Verified Forever data comes first (Forever Companion dungeon loot tables and quest rewards),
  * then the item database's own source text ("Quest: Name (lvl 30, Zone, Alliance; from ...)").
  */
-import type { KbItem } from "./kb";
+import type { KbItem, KbQuest } from "./kb";
 import type { DungeonDetail, Quest } from "./types";
 
 export type Route =
   | { kind: "dungeon"; dungeon: string; dungeonId: string; boss: string; minLevel: number; maxLevel: number; access: string; trash: boolean }
-  | { kind: "quest"; quest: string; level: number; minLevel: number; zone: string | null; faction: string | null; dungeon: string | null }
+  | { kind: "quest"; quest: string; level: number; minLevel: number; zone: string | null; faction: string | null; dungeon: string | null; classes?: string[] | null }
   | { kind: "crafted"; profession: string; skill: number }
   | { kind: "reputation"; rep: string }
   | { kind: "vendor" }
@@ -62,8 +62,13 @@ function fromKb(item: KbItem): Route {
   return { kind: "other" };
 }
 
-/** Build the lookup from Forever Companion's dungeon details (loot and quests) plus its quest list. */
-export function buildRouteIndex(details: Record<string, DungeonDetail> | undefined, quests: Quest[] | undefined): RouteIndex {
+/**
+ * Build the lookup from Forever Companion's dungeon details (loot and quests) plus its quest list,
+ * and the item database's class quests (hunter quest rewards and the like).
+ */
+export function buildRouteIndex(
+  details: Record<string, DungeonDetail> | undefined, quests: Quest[] | undefined, classQuests: KbQuest[] = [],
+): RouteIndex {
   const map = new Map<number, Route>();
   for (const d of Object.values(details ?? {})) {
     for (const l of d.loot ?? []) {
@@ -80,7 +85,23 @@ export function buildRouteIndex(details: Record<string, DungeonDetail> | undefin
       if (prev && (prev.kind === "dungeon" || (prev.kind === "quest" && prev.level <= q.level))) continue;
       map.set(it.id, {
         kind: "quest", quest: q.name, level: q.level, minLevel: q.minLevel, zone: q.zone ?? q.location ?? null,
-        faction: q.faction, dungeon: q.dungeon?.name ?? null,
+        faction: q.faction, dungeon: q.dungeon?.name ?? null, classes: q.classes?.map((c) => c.toLowerCase()) ?? null,
+      });
+    }
+  }
+  for (const q of classQuests) {
+    if (!q.classes?.length) continue;
+    for (const id of q.rewards) {
+      const prev = map.get(id);
+      if (prev && (prev.kind === "dungeon" || (prev.kind === "quest" && prev.level <= q.level))) continue;
+      const faction = q.faction?.toLowerCase() ?? null;
+      // Tier tokens from a raid (Naxxramas and the like) are raid loot, whatever quest hands them in.
+      if (q.zone && RAID_NAMES.some((r) => q.zone!.includes(r))) { map.set(id, { kind: "raid" }); continue; }
+      // Class quests are often filed under the class ("Hunter") instead of a zone.
+      const zone = q.zone && !q.classes.some((c) => c.toLowerCase() === q.zone!.toLowerCase()) ? q.zone : null;
+      map.set(id, {
+        kind: "quest", quest: q.name, level: q.level, minLevel: q.req || Math.max(1, q.level - 5), zone,
+        faction: faction === "alliance" || faction === "horde" ? faction : null, dungeon: null, classes: q.classes.map((c) => c.toLowerCase()),
       });
     }
   }
@@ -110,10 +131,13 @@ export function reachable(route: Route, level: number, faction?: "alliance" | "h
 export function routeText(route: Route): string {
   switch (route.kind) {
     case "dungeon": return `${route.trash ? "Random trash drop" : route.boss}, ${route.dungeon} (${route.minLevel}–${route.maxLevel})`;
-    case "quest": return `${route.quest} (level ${route.level}${route.dungeon ? `, ${route.dungeon}` : route.zone ? `, ${route.zone}` : ""})`;
+    case "quest": {
+      const cls = route.classes?.length === 1 ? `${route.classes[0][0].toUpperCase()}${route.classes[0].slice(1)} quest: ` : "";
+      return `${cls}${route.quest} (level ${route.level}${route.dungeon ? `, ${route.dungeon}` : route.zone ? `, ${route.zone}` : ""})`;
+    }
     case "crafted": return `${route.profession} ${route.skill}`;
     case "reputation": return route.rep;
-    case "world": return "random drop, often on the Auction House";
+    case "world": return "Auction House (binds when equipped) or a lucky drop";
     default: return ROUTE_LABEL[route.kind];
   }
 }
