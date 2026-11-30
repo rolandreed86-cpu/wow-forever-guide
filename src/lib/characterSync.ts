@@ -92,6 +92,8 @@ export interface SyncedCharacter {
   talentRanks?: Record<string, number> | null;
   /** Equipped weapons' own damage and speed, from their item tooltips. */
   weapons?: { mainHand?: WeaponInfo; offHand?: WeaponInfo; ranged?: WeaponInfo } | null;
+  /** Stats of equipped items the bundled item database doesn't have (new Forever items), read from their tooltips. */
+  itemData?: TooltipItem[] | null;
   /** When the gear and talent split were read (Raider.IO's last crawl, or BattlePost when it is live; ISO). */
   gearFrom?: string | null;
   /** When the professions were last read, if ever (ISO). */
@@ -338,12 +340,60 @@ export function parseWeaponTooltip(id: number, name: string, tooltipHtml: string
   return m ? { id, name, min: Number(m[1]), max: Number(m[2]), speed: Number(m[3]) } : null;
 }
 
+const TOOLTIP_QUALITY = ["poor", "common", "uncommon", "rare", "epic", "legendary", "artifact", "heirloom"] as const;
+const TOOLTIP_STATS: [RegExp, string][] = [
+  [/\+\s*(\d+) Agility/, "agility"], [/\+\s*(\d+) Strength/, "strength"], [/\+\s*(\d+) Stamina/, "stamina"],
+  [/\+\s*(\d+) Intellect/, "intellect"], [/\+\s*(\d+) Spirit/, "spirit"],
+  [/Equip: \+\s*(\d+) ranged Attack Power/i, "ranged_attack_power"], [/Equip: \+\s*(\d+) Attack Power(?! in Cat)/, "attack_power"],
+  [/chance to hit by\s*(\d+)%/, "hit"], [/critical strike by\s*(\d+)%/, "crit"], [/Increased Defense \+\s*(\d+)/, "defense"],
+  [/Restores\s*(\d+) mana per 5 sec/, "mp5"],
+];
+
+/**
+ * An item the way the app's item database describes it, read from a Wowhead tooltip.
+ * Same shape as the item database's entries, so the gear planner can score it.
+ */
+export interface TooltipItem {
+  id: number; name: string; quality: (typeof TOOLTIP_QUALITY)[number]; itemLevel: number; req: number;
+  itemClass: "Armor" | "Weapon"; subclass: string; slot: string; classMask: number; bind: string; unique: boolean;
+  speed: number | null; minDmg: number | null; maxDmg: number | null; dps: number | null; armor: number | null;
+  stats: Partial<Record<string, number>>; effects: string | null; set: null; description: null; sellPrice: null;
+  source: null; sourceTypes: string[]; rep: null; startsQuest: null;
+}
+
+/** Wowhead's Forever tooltip JSON ({ name, quality, tooltip }) → an item the planner can score. */
+export function parseItemTooltip(id: number, json: { name?: string; quality?: number; tooltip?: string }): TooltipItem | null {
+  const html = json.tooltip ?? "";
+  const text = decode(html.replace(/<br\s*\/?>/g, "\n").replace(/<[^>]+>/g, " ")).replace(/[ \t]+/g, " ");
+  const slotM = html.match(/<td>([A-Za-z -]+)<\/td><th>(?:<!--[^>]*-->)?(?:<span[^>]*>)?([A-Za-z -]+)?/);
+  if (!json.name || !slotM) return null;
+  const dmg = text.match(/(\d+)\s*-\s*(\d+)\s+Damage\s+Speed\s+([\d.]+)/);
+  const stats: Record<string, number> = {};
+  for (const [re, key] of TOOLTIP_STATS) {
+    const m = text.match(re);
+    if (m) stats[key] = Number(m[1]);
+  }
+  const num = (re: RegExp) => { const m = text.match(re); return m ? Number(m[1]) : null; };
+  const effects = [...text.matchAll(/(?:Equip|Use|Chance on hit): [^\n]+/g)].map((m) => m[0].trim().replace(/\+ (\d)/g, "+$1")).join(" ") || null;
+  const ilvl = num(/Item Level (\d+)/) ?? 0;
+  return {
+    id, name: decode(json.name), quality: TOOLTIP_QUALITY[json.quality ?? 1] ?? "common", itemLevel: ilvl,
+    req: num(/Requires Level (\d+)/) ?? ilvl, itemClass: dmg ? "Weapon" : "Armor", subclass: (slotM[2] ?? "").trim(),
+    slot: slotM[1].trim(), classMask: 0, bind: /Binds when picked up/.test(text) ? "BoP" : /Binds when equipped/.test(text) ? "BoE" : "",
+    unique: /\bUnique\b/.test(text), speed: dmg ? Number(dmg[3]) : null, minDmg: dmg ? Number(dmg[1]) : null, maxDmg: dmg ? Number(dmg[2]) : null,
+    dps: num(/\(([\d.]+) damage per second\)/), armor: num(/(\d+) Armor/), stats, effects,
+    set: null, description: null, sellPrice: null, source: null, sourceTypes: [], rep: null, startsQuest: null,
+  };
+}
+
 export interface SyncInputs {
   raiderIo: Json;
   /** BattlePost character page, if it answered. */
   battlePost?: { html: string; url: string } | null;
   /** Equipped weapons' damage and speed, if their tooltips were read. */
   weapons?: SyncedCharacter["weapons"];
+  /** Equipped items missing from the item database, read from their tooltips. */
+  itemData?: TooltipItem[];
   /** ForeverDB character page, if it was found. */
   foreverDb?: { html: string; url: string } | null;
   region: string;
@@ -352,7 +402,7 @@ export interface SyncInputs {
   now?: Date;
 }
 
-export function buildCharacter({ raiderIo, battlePost, foreverDb, weapons, region, previous, now = new Date() }: SyncInputs): SyncedCharacter {
+export function buildCharacter({ raiderIo, battlePost, foreverDb, weapons, itemData, region, previous, now = new Date() }: SyncInputs): SyncedCharacter {
   const r = parseRaiderIo(raiderIo);
   const links: { label: string; url: string }[] = [];
   if (r.url) links.push({ label: "Raider.IO", url: r.url });
@@ -389,6 +439,13 @@ export function buildCharacter({ raiderIo, battlePost, foreverDb, weapons, regio
     talentRanks: bpTalents && Object.keys(bpTalents.ranks).length ? bpTalents.ranks : sameBuild ? previous?.talentRanks ?? null : null,
     sheet: sheet ?? (sameBuild && sameGear ? previous?.sheet ?? null : null),
     weapons: weapons ?? (sameGear ? previous?.weapons ?? null : null),
+    // Only for what is equipped now; items whose tooltip couldn't be read this time keep the last reading.
+    itemData: (() => {
+      const ids = new Set(equipment.map((e) => e.id));
+      const byId = new Map([...(previous?.itemData ?? []), ...(itemData ?? [])].map((i) => [i.id, i]));
+      const list = [...byId.values()].filter((i) => ids.has(i.id)).sort((a, b) => a.id - b.id);
+      return list.length ? list : null;
+    })(),
     gearFrom: bpGear.length ? live?.lastSeen ?? r.lastSeen : keep?.gearFrom ?? r.lastSeen,
     region: region.toUpperCase(),
     professions: haveProfs ? prof.professions : previous?.professions ?? {},

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { CLASSES } from "@/data/classes";
 import { buildRouteIndex, parseQuestSource, reachable, routeText } from "@/lib/acquire";
-import { dungeonsWorthRunning, levellingBis, upgradePath } from "@/lib/gear";
+import { GEAR_ROUTES, dungeonsWorthRunning, equippedPicks, levellingBis, upgradePath, wornSlots } from "@/lib/gear";
 import type { KbItem } from "@/lib/kb";
 import type { DungeonDetail, Quest } from "@/lib/types";
 
@@ -90,5 +90,44 @@ describe("levelling best in slot", () => {
       [33, "Quest Helm", "Boss Helm"],
       [40, "Uldaman Helm", "Quest Helm"],
     ]);
+  });
+});
+
+describe("gear page: what you wear and what beats it", () => {
+  const worn = [
+    { slot: "Head", id: 10, name: "Boss Helm" },
+    { slot: "Finger", id: 40, name: "Weak Ring" },
+    { slot: "Finger", id: 41, name: "Good Ring" },
+    { slot: "Back", id: 999, name: "Unknown Cloak" },
+    { slot: "Shirt", id: 42, name: "Shirt" },
+  ];
+  const rings = [
+    item({ id: 40, name: "Weak Ring", slot: "Finger", stats: { agility: 2 } }),
+    item({ id: 41, name: "Good Ring", slot: "Finger", stats: { agility: 8 } }),
+  ];
+  const byId = new Map([...items, ...rings].map((i) => [i.id, i]));
+
+  it("keys worn gear like the planner, best ring first, and keeps items without stats", () => {
+    const slots = wornSlots(worn, byId, hunter);
+    expect(slots.map((s) => [s.key, s.worn.name, s.pick ? "stats" : "none"])).toEqual([
+      ["Head", "Boss Helm", "stats"], ["Back", "Unknown Cloak", "none"], ["Finger 1", "Good Ring", "stats"], ["Finger 2", "Weak Ring", "stats"],
+    ]);
+    expect([...equippedPicks(worn, byId, hunter).keys()]).toEqual(["Head", "Finger 1", "Finger 2"]);
+  });
+
+  it("starts the path at what you wear, so only real upgrades show, from your own level on", () => {
+    const base = equippedPicks([{ slot: "Head", id: 20, name: "Quest Helm" }], byId, hunter);
+    const path = upgradePath(items, hunter, 34, 41, index, { faction: "alliance" }, base).filter((u) => u.slot === "Head");
+    expect(path.map((u) => [u.level, u.pick.item.name, u.replaces?.item.name])).toEqual([[40, "Uldaman Helm", "Quest Helm"]]);
+    const fresh = upgradePath(items, hunter, 33, 33, index, { faction: "alliance" }, equippedPicks([worn[0]], byId, hunter));
+    expect(fresh.find((u) => u.key === "Head")).toMatchObject({ level: 33, pick: { item: { name: "Quest Helm" } } });
+  });
+
+  it("leaves reputation rewards out and holds raid loot for level 60", () => {
+    expect(GEAR_ROUTES).not.toContain("reputation");
+    const bis = levellingBis(items, hunter, 33, index, { faction: "alliance", routes: GEAR_ROUTES });
+    expect(bis.slots.find((s) => s.slot === "Head")!.picks.map((p) => p.item.name)).not.toContain("Rep Helm");
+    expect(reachable({ kind: "raid" }, 59)).toBe(false);
+    expect(reachable({ kind: "raid" }, 60)).toBe(true);
   });
 });

@@ -89,7 +89,7 @@ export function buildRouteIndex(details: Record<string, DungeonDetail> | undefin
 
 /**
  * Can you reasonably get this at this level? Quests up to 2 levels above you; dungeons once you're within 2 of their minimum.
- * Random drops from dungeon trash are left out unless asked for, since you can't count on them.
+ * Random drops from dungeon trash are left out unless asked for, since you can't count on them. Raid loot waits for level 60.
  */
 export function reachable(route: Route, level: number, faction?: "alliance" | "horde", includeTrash = false): boolean {
   if (route.kind === "quest") {
@@ -101,6 +101,8 @@ export function reachable(route: Route, level: number, faction?: "alliance" | "h
     if (faction && route.access && route.access !== "both" && route.access !== faction) return false;
     return route.minLevel <= level + 2;
   }
+  // Raids are level 60 content (and Forever's open on 9 Dec 2026).
+  if (route.kind === "raid") return level >= 60;
   return true;
 }
 
@@ -111,6 +113,7 @@ export function routeText(route: Route): string {
     case "quest": return `${route.quest} (level ${route.level}${route.dungeon ? `, ${route.dungeon}` : route.zone ? `, ${route.zone}` : ""})`;
     case "crafted": return `${route.profession} ${route.skill}`;
     case "reputation": return route.rep;
+    case "world": return "random drop, often on the Auction House";
     default: return ROUTE_LABEL[route.kind];
   }
 }
