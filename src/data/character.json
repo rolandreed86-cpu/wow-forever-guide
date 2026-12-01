@@ -119,8 +119,8 @@
       },
       {
         "slot": "Ranged",
-        "id": 274604,
-        "name": "Frosty Blunderbuss",
+        "id": 9412,
+        "name": "Galgann's Fireblaster",
         "quality": "rare"
       },
       {
@@ -130,7 +130,7 @@
         "quality": "common"
       }
     ],
-    "lastSeen": "2026-11-29T16:23:40.883Z",
+    "lastSeen": "2026-11-30T18:40:35.062Z",
     "spec": {
       "name": "Survival",
       "points": 33
@@ -151,7 +151,7 @@
     "sheet": {
       "strength": 78,
       "agility": 127,
-      "stamina": 148,
+      "stamina": 144,
       "intellect": 64,
       "spirit": 84,
       "base": {
@@ -161,33 +161,33 @@
         "intellect": 46,
         "spirit": 51
       },
-      "health": 2160,
+      "health": 2118,
       "mana": 1860,
-      "meleeAp": 375,
+      "meleeAp": 365,
       "mainHand": {
-        "min": 105,
-        "max": 145,
+        "min": 103,
+        "max": 143,
         "speed": 2.2
       },
       "offHand": {
-        "min": 85,
-        "max": 115,
+        "min": 83,
+        "max": 114,
         "speed": 2.5
       },
-      "meleeCrit": 10.06,
+      "meleeCrit": 10.1,
       "meleeHit": 3,
-      "rangedAp": 424,
+      "rangedAp": 414,
       "ranged": {
-        "min": 163,
-        "max": 200,
+        "min": 154,
+        "max": 195,
         "speed": null
       },
       "rangedCrit": 9.9,
       "rangedHit": 3,
       "rangedHaste": 10,
       "armor": 1854,
-      "dodge": 8.1,
-      "parry": 4.8
+      "dodge": 8.14,
+      "parry": 4.84
     },
     "weapons": {
       "mainHand": {
@@ -205,11 +205,11 @@
         "speed": 2.5
       },
       "ranged": {
-        "id": 274604,
-        "name": "Frosty Blunderbuss",
-        "min": 41,
-        "max": 78,
-        "speed": 2.8
+        "id": 9412,
+        "name": "Galgann's Fireblaster",
+        "min": 44,
+        "max": 84,
+        "speed": 2.6
       }
     },
     "itemData": [
@@ -271,36 +271,6 @@
         "startsQuest": null
       },
       {
-        "id": 274604,
-        "name": "Frosty Blunderbuss",
-        "quality": "rare",
-        "itemLevel": 40,
-        "req": 35,
-        "itemClass": "Weapon",
-        "subclass": "Gun",
-        "slot": "Ranged",
-        "classMask": 0,
-        "bind": "BoP",
-        "unique": false,
-        "speed": 2.8,
-        "minDmg": 41,
-        "maxDmg": 78,
-        "dps": 21.25,
-        "armor": null,
-        "stats": {
-          "stamina": 4,
-          "attack_power": 10
-        },
-        "effects": "Equip: + 10 Attack Power.",
-        "set": null,
-        "description": null,
-        "sellPrice": null,
-        "source": null,
-        "sourceTypes": [],
-        "rep": null,
-        "startsQuest": null
-      },
-      {
         "id": 279879,
         "name": "Rune-Etched Epaulets",
         "quality": "rare",
@@ -322,7 +292,7 @@
           "stamina": 12,
           "defense": 4
         },
-        "effects": "Equip: Increased Defense + 4.",
+        "effects": "Equip: Increased Defense +4.",
         "set": null,
         "description": null,
         "sellPrice": null,
@@ -383,7 +353,7 @@
           "intellect": 12,
           "attack_power": 14
         },
-        "effects": "Equip: + 14 Attack Power. Equip: + 17 Attack Power against Elementals.",
+        "effects": "Equip: +14 Attack Power. Equip: +17 Attack Power against Elementals.",
         "set": null,
         "description": null,
         "sellPrice": null,
@@ -393,7 +363,7 @@
         "startsQuest": null
       }
     ],
-    "gearFrom": "2026-11-29T16:23:40.883Z",
+    "gearFrom": "2026-11-30T18:40:35.062Z",
     "region": "EU",
     "professions": {},
     "professionMax": {},
@@ -408,7 +378,7 @@
         "url": "https://battlepost.net/en/eu/armory/kurt-barren"
       }
     ],
-    "syncedAt": "2026-11-30T12:23:40.883Z"
+    "syncedAt": "2026-12-01T03:40:35.062Z"
   },
   "history": [
     {
