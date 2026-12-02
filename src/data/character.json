@@ -8,7 +8,7 @@
     "level": 42,
     "faction": "alliance",
     "guild": null,
-    "itemLevel": 40,
+    "itemLevel": 41,
     "talents": {
       "Beast Mastery": 7,
       "Marksmanship": 5,
@@ -17,15 +17,15 @@
     "equipment": [
       {
         "slot": "Head",
-        "id": 6422,
-        "name": "Glyphed Helm",
+        "id": 274959,
+        "name": "Farholde Horns",
         "quality": "uncommon"
       },
       {
         "slot": "Neck",
-        "id": 12040,
-        "name": "Forest Pendant of Eluding",
-        "quality": "uncommon"
+        "id": 275004,
+        "name": "Chain of the Corruptor",
+        "quality": "rare"
       },
       {
         "slot": "Shoulder",
@@ -130,7 +130,7 @@
         "quality": "common"
       }
     ],
-    "lastSeen": "2026-11-30T18:40:35.062Z",
+    "lastSeen": "2026-12-01T18:40:03.371Z",
     "spec": {
       "name": "Survival",
       "points": 33
@@ -150,10 +150,10 @@
     },
     "sheet": {
       "strength": 78,
-      "agility": 127,
-      "stamina": 144,
-      "intellect": 64,
-      "spirit": 84,
+      "agility": 122,
+      "stamina": 169,
+      "intellect": 58,
+      "spirit": 78,
       "base": {
         "strength": 41,
         "agility": 83,
@@ -161,33 +161,33 @@
         "intellect": 46,
         "spirit": 51
       },
-      "health": 2118,
-      "mana": 1860,
-      "meleeAp": 365,
+      "health": 2383,
+      "mana": 1770,
+      "meleeAp": 372,
       "mainHand": {
-        "min": 103,
-        "max": 143,
+        "min": 104,
+        "max": 144,
         "speed": 2.2
       },
       "offHand": {
-        "min": 83,
-        "max": 114,
+        "min": 84,
+        "max": 115,
         "speed": 2.5
       },
-      "meleeCrit": 10.1,
+      "meleeCrit": 10,
       "meleeHit": 3,
-      "rangedAp": 414,
+      "rangedAp": 416,
       "ranged": {
-        "min": 154,
-        "max": 195,
+        "min": 155,
+        "max": 196,
         "speed": null
       },
-      "rangedCrit": 9.9,
+      "rangedCrit": 9.84,
       "rangedHit": 3,
       "rangedHaste": 10,
-      "armor": 1854,
-      "dodge": 8.14,
-      "parry": 4.84
+      "armor": 1940,
+      "dodge": 7.06,
+      "parry": 5.04
     },
     "weapons": {
       "mainHand": {
@@ -262,6 +262,66 @@
           "stamina": 5
         },
         "effects": null,
+        "set": null,
+        "description": null,
+        "sellPrice": null,
+        "source": null,
+        "sourceTypes": [],
+        "rep": null,
+        "startsQuest": null
+      },
+      {
+        "id": 274959,
+        "name": "Farholde Horns",
+        "quality": "uncommon",
+        "itemLevel": 39,
+        "req": 39,
+        "itemClass": "Armor",
+        "subclass": "Mail",
+        "slot": "Head",
+        "classMask": 0,
+        "bind": "BoP",
+        "unique": false,
+        "speed": null,
+        "minDmg": null,
+        "maxDmg": null,
+        "dps": null,
+        "armor": 184,
+        "stats": {
+          "stamina": 13,
+          "attack_power": 12
+        },
+        "effects": "Equip: +12 Attack Power.",
+        "set": null,
+        "description": null,
+        "sellPrice": null,
+        "source": null,
+        "sourceTypes": [],
+        "rep": null,
+        "startsQuest": null
+      },
+      {
+        "id": 275004,
+        "name": "Chain of the Corruptor",
+        "quality": "rare",
+        "itemLevel": 46,
+        "req": 41,
+        "itemClass": "Armor",
+        "subclass": "",
+        "slot": "Neck",
+        "classMask": 0,
+        "bind": "BoP",
+        "unique": false,
+        "speed": null,
+        "minDmg": null,
+        "maxDmg": null,
+        "dps": null,
+        "armor": null,
+        "stats": {
+          "agility": 4,
+          "stamina": 12
+        },
+        "effects": "Equip: Increases damage and healing done by magical spells and effects by up to 5 .",
         "set": null,
         "description": null,
         "sellPrice": null,
@@ -363,7 +423,7 @@
         "startsQuest": null
       }
     ],
-    "gearFrom": "2026-11-30T18:40:35.062Z",
+    "gearFrom": "2026-12-01T18:40:03.371Z",
     "region": "EU",
     "professions": {},
     "professionMax": {},
@@ -378,7 +438,7 @@
         "url": "https://battlepost.net/en/eu/armory/kurt-barren"
       }
     ],
-    "syncedAt": "2026-12-01T03:40:35.062Z"
+    "syncedAt": "2026-12-02T03:40:03.371Z"
   },
   "history": [
     {
