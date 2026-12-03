@@ -5,14 +5,14 @@
     "className": "Hunter",
     "classId": "hunter",
     "race": "Human",
-    "level": 42,
+    "level": 43,
     "faction": "alliance",
     "guild": null,
     "itemLevel": 41,
     "talents": {
       "Beast Mastery": 7,
       "Marksmanship": 5,
-      "Survival": 21
+      "Survival": 22
     },
     "equipment": [
       {
@@ -130,10 +130,10 @@
         "quality": "common"
       }
     ],
-    "lastSeen": "2026-12-01T18:40:03.371Z",
+    "lastSeen": "2026-12-02T17:39:59.296Z",
     "spec": {
       "name": "Survival",
-      "points": 33
+      "points": 34
     },
     "talentRanks": {
       "Deadly Aspects": 5,
@@ -146,48 +146,48 @@
       "Surefooted": 3,
       "Deterrence": 1,
       "Predator's Edge": 5,
-      "Expose Prey": 1
+      "Expose Prey": 2
     },
     "sheet": {
-      "strength": 78,
-      "agility": 122,
-      "stamina": 169,
+      "strength": 79,
+      "agility": 124,
+      "stamina": 171,
       "intellect": 58,
-      "spirit": 78,
+      "spirit": 79,
       "base": {
-        "strength": 41,
-        "agility": 83,
-        "stamina": 64,
+        "strength": 42,
+        "agility": 85,
+        "stamina": 66,
         "intellect": 46,
-        "spirit": 51
+        "spirit": 52
       },
-      "health": 2383,
-      "mana": 1770,
-      "meleeAp": 372,
+      "health": 3244,
+      "mana": 1800,
+      "meleeAp": 377,
       "mainHand": {
-        "min": 104,
-        "max": 144,
+        "min": 105,
+        "max": 145,
         "speed": 2.2
       },
       "offHand": {
-        "min": 84,
-        "max": 115,
+        "min": 85,
+        "max": 116,
         "speed": 2.5
       },
-      "meleeCrit": 10,
+      "meleeCrit": 9.92,
       "meleeHit": 3,
-      "rangedAp": 416,
+      "rangedAp": 422,
       "ranged": {
-        "min": 155,
-        "max": 196,
+        "min": 156,
+        "max": 197,
         "speed": null
       },
       "rangedCrit": 9.84,
       "rangedHit": 3,
       "rangedHaste": 10,
-      "armor": 1940,
-      "dodge": 7.06,
-      "parry": 5.04
+      "armor": 1944,
+      "dodge": 6.89,
+      "parry": 4.96
     },
     "weapons": {
       "mainHand": {
@@ -423,7 +423,7 @@
         "startsQuest": null
       }
     ],
-    "gearFrom": "2026-12-01T18:40:03.371Z",
+    "gearFrom": "2026-12-02T17:39:59.296Z",
     "region": "EU",
     "professions": {},
     "professionMax": {},
@@ -438,7 +438,7 @@
         "url": "https://battlepost.net/en/eu/armory/kurt-barren"
       }
     ],
-    "syncedAt": "2026-12-02T03:40:03.371Z"
+    "syncedAt": "2026-12-03T03:39:59.296Z"
   },
   "history": [
     {
@@ -474,6 +474,11 @@
     {
       "date": "2026-11-30",
       "level": 42,
+      "professions": {}
+    },
+    {
+      "date": "2026-12-03",
+      "level": 43,
       "professions": {}
     }
   ]
