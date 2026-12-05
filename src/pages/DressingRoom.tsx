@@ -42,7 +42,8 @@ export default function DressingRoom() {
   const [vendor, setVendor] = useState(false);
   const [world, setWorld] = useState(false);
   const [bows, setBows] = useState(false);
-  const [style, setStyle] = useState<Playstyle | "auto">("auto");
+  // Roland plays full melee with a pet.
+  const [style, setStyle] = useState<Playstyle | "auto">("melee");
   const [picking, setPicking] = useState<DollSlot | null>(null);
 
   const worn = useMemo(() => (live ? loadoutFromEquipment(live.equipment) : {}), [live]);
@@ -131,7 +132,7 @@ export default function DressingRoom() {
     <section className="flex flex-col gap-5">
       <PageTitle eyebrow="Dressing room" title={`Try gear on ${live.name}`}>
         Your character as the Armory renders it, in the gear you wear now. Put on a recommended set or any single piece and see what it does to your stats and estimated DPS.
-        Two-handers are never offered, guns come first and reputation rewards are left out.
+        Everything is ranked for a full-melee hunter with a pet: two one-handers, melee stats first. Two-handers are never offered, the gun is judged by its stats, and reputation rewards are left out.
       </PageTitle>
 
       <div className="frame p-5 flex flex-col gap-4">
