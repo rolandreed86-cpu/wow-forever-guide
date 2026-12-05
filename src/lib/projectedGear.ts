@@ -67,7 +67,16 @@ export function wornGear(bis: BisResult): { slot: string; item: KbItem }[] {
 }
 
 export function projectSheet(bis: BisResult, level: number, anchor = DEFAULT_ANCHOR): Projection {
-  const gear = wornGear(bis);
+  return { level, gear: wornGear(bis), ...sheetFromGear(wornGear(bis), level, anchor) };
+}
+
+/**
+ * A character sheet for any set of worn items at a level: base stats from the anchor, plus the items, through
+ * Classic's hunter formulas. Slots "Main hand" (or "Two-hand"), "Off hand" and "Ranged" are the weapons;
+ * `offHandMult` is the off hand's damage share as the sheet shows it (0.5, more with Predator's Edge).
+ */
+export function sheetFromGear(gear: { slot: string; item: KbItem }[], level: number, anchor = DEFAULT_ANCHOR, offHandMult = 0.5)
+  : { sheet: CharacterSheet; weapons: Projection["weapons"] } {
   const sum = (k: string) => gear.reduce((n, g) => n + ((g.item.stats as Record<string, number | undefined>)[k] ?? 0), 0);
   const base = baseStats(level, anchor);
   const strength = base.strength + sum("strength");
@@ -84,19 +93,29 @@ export function projectSheet(bis: BisResult, level: number, anchor = DEFAULT_ANC
   const oh = gear.find((g) => g.slot === "Off hand")?.item;
   const rg = gear.find((g) => g.slot === "Ranged")?.item;
   const weapons = { mainHand: mh && weaponInfo(mh), offHand: oh && weaponInfo(oh), ranged: rg && weaponInfo(rg) };
-  // The sheet shows damage with attack power in, and the off hand at half damage.
-  const sheetWeapon = (w: WeaponInfo | undefined, ap: number, mult = 1, extra = 0) =>
-    w ? { min: (w.min + extra + (ap / 14) * w.speed) * mult, max: (w.max + extra + (ap / 14) * w.speed) * mult, speed: w.speed } : null;
   const ammo = 0.2 * level * (weapons.ranged?.speed ?? 2.8);
 
   const sheet: CharacterSheet = {
     strength, agility, stamina: base.stamina + sum("stamina"), intellect, spirit: base.spirit + sum("spirit"),
     health: null, mana: null,
-    meleeAp, mainHand: sheetWeapon(weapons.mainHand, meleeAp), offHand: sheetWeapon(weapons.offHand, meleeAp, 0.5),
+    meleeAp, mainHand: null, offHand: null,
     meleeCrit: agility / agiPerCrit + critGear, meleeHit: hit,
-    rangedAp, ranged: sheetWeapon(weapons.ranged, rangedAp, 1, ammo),
+    rangedAp, ranged: null,
     rangedCrit: agility / agiPerCrit + critGear, rangedHit: hit, rangedHaste: quiver(level),
     armor: null, dodge: null, parry: null,
   };
-  return { level, sheet, weapons, gear };
+  return { sheet: withWeapons(sheet, weapons, level, offHandMult, ammo), weapons };
+}
+
+/** The sheet's weapon lines (damage with attack power in, off hand at its share) for these weapons and the sheet's attack power. */
+export function withWeapons(sheet: CharacterSheet, weapons: Projection["weapons"], level: number, offHandMult = 0.5, ammo?: number): CharacterSheet {
+  const extra = ammo ?? 0.2 * level * (weapons.ranged?.speed ?? 2.8);
+  const line = (w: WeaponInfo | undefined, ap: number, mult = 1, add = 0) =>
+    w ? { min: (w.min + add + (ap / 14) * w.speed) * mult, max: (w.max + add + (ap / 14) * w.speed) * mult, speed: w.speed } : null;
+  return {
+    ...sheet,
+    mainHand: line(weapons.mainHand, sheet.meleeAp),
+    offHand: line(weapons.offHand, sheet.meleeAp, offHandMult),
+    ranged: line(weapons.ranged, sheet.rangedAp, 1, extra),
+  };
 }

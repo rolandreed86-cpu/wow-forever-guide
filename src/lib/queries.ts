@@ -30,3 +30,30 @@ export const useTalents = (classId: string) =>
     },
     staleTime: Infinity,
   });
+
+import type { WowheadSnapshot } from "./dressingRoom";
+/** Wowhead's WoW Forever tooltips for the gear sets and what you wear (bundled snapshot). */
+export const useWowhead = () =>
+  useQuery({
+    queryKey: ["wowhead"],
+    queryFn: async () => {
+      const res = await fetch(`${DATA_BASE}wowhead.json`);
+      if (!res.ok) throw new Error(`Couldn't load item details (${res.status})`);
+      return (await res.json()) as WowheadSnapshot;
+    },
+    staleTime: Infinity,
+  });
+
+export interface RenderInfo { source: string; fetchedAt: string; width: number; height: number }
+/** When the Armory render of the character (public/character/render.png) was last fetched. */
+export const useRenderInfo = () =>
+  useQuery({
+    queryKey: ["render-info"],
+    queryFn: async () => {
+      const res = await fetch("character/render.json");
+      if (!res.ok) return null;
+      return (await res.json()) as RenderInfo;
+    },
+    staleTime: Infinity,
+    retry: false,
+  });

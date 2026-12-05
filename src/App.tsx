@@ -5,6 +5,7 @@ import { Layout } from "@/components/Layout";
 import Guidance from "@/pages/Guidance";
 import { DungeonDetail, DungeonList } from "@/pages/Dungeons";
 import Gear from "@/pages/Gear";
+import DressingRoom from "@/pages/DressingRoom";
 import Quests from "@/pages/Quests";
 import Talents from "@/pages/Talents";
 import Professions from "@/pages/Professions";
@@ -25,6 +26,7 @@ function View() {
     case "dungeons": page = <DungeonList />; break;
     case "dungeon": page = <DungeonDetail key={param} id={param ?? ""} />; break;
     case "gear": page = <Gear />; break;
+    case "dressing-room": page = <DressingRoom />; break;
     case "quests": page = <Quests />; break;
     case "professions": page = <Professions />; break;
     case "pets": page = <Pets />; break;

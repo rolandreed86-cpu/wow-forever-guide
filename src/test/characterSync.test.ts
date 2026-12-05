@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  appendHistory, averageItemLevel, battlePostUrl, buildCharacter, parseBattlePost, parseBattlePostGear, parseBattlePostSheet, parseBattlePostTalents, parseItemTooltip, parseWeaponTooltip, describeChanges, fingerprint, foreverDbLinks, parseForeverDbProfessions,
+  appendHistory, armoryRenderUrl, averageItemLevel, battlePostUrl, buildCharacter, parseBattlePost, parseBattlePostGear, parseBattlePostSheet, parseBattlePostTalents, parseItemTooltip, parseWeaponTooltip, describeChanges, fingerprint, foreverDbLinks, parseForeverDbProfessions,
   parseRaiderIo, pickForeverDbLink, raiderIoUrl, type SyncedCharacter,
 } from "@/lib/characterSync";
 import { applySync, DEFAULT_CHARACTER } from "@/lib/character";
@@ -265,5 +265,33 @@ describe("item tooltips for gear the item database lacks", () => {
       itemClass: "Armor", slot: "Shoulder", subclass: "Leather", armor: 93, req: 41, stats: { agility: 11, stamina: 12, defense: 4 },
     });
     expect(parseItemTooltip(1, {})).toBeNull();
+  });
+});
+
+describe("Wowhead Forever tooltips: ratings, drops and the Armory render", () => {
+  const rifle = { name: "Deep Jungle Rifle", quality: 3, icon: "inv_weapon_rifle_04", tooltip: `<table><tr><td><b class="q3">Deep Jungle Rifle</b><span class="q"><br>Item Level <!--ilvl-->63</span><br>Binds when picked up<table width="100%"><tr><td>Ranged</td><th><!--scstart2:3--><span class="q1">Gun</span><!--scend--></th></tr></table><table width="100%"><tr>
+    <td><span><!--dmg-->70 - 130 Damage</span></td>
+    <th>Speed <!--spd-->3.10</th>
+</tr></table><!--dps-->(32.26 damage per second)<br><span><!--stat7-->+5 Stamina</span></td></tr></table><table><tr><td>Requires Level <!--rlvl-->58<br><span class="q2">Equip: Improves your chance to hit by 0.5%.</span><br><span class="q2">Equip: +<!--rtg38-->14 Attack Power.</span><div class="whtt-extra whtt-droppedby">Dropped by: Thunderhoof</div><div class="whtt-extra whtt-dropchance">Drop Chance: 29.63%</div></td></tr></table>` };
+  const cape = { name: "Cape of the Black Baron", quality: 3, tooltip: `<table><tr><td><b class="q3">Cape of the Black Baron</b><span class="q"><br>Item Level <!--ilvl-->63</span><br>Binds when picked up<table width="100%"><tr><td>Back</td></tr></table><span><!--amr-->45 Armor</span><br><span><!--stat3-->+15 Agility</span></td></tr></table><table><tr><td>Requires Level <!--rlvl-->58<br><span class="q2">Equip: +<!--rtg38-->20 Attack Power.</span></td></tr></table>` };
+  const breadth = { name: "Blackhand's Breadth", quality: 3, tooltip: `<table><tr><td><b class="q3">Blackhand's Breadth</b><span class="q"><br>Item Level <!--ilvl-->63</span><table width="100%"><tr><td>Trinket</td><th><span class="q1"></span></th></tr></table></td></tr></table><table><tr><td><span class="q2">Equip: Improves your chance to get a Critical Strike with Melee and Ranged attacks by 1.0%.</span><br><span class="q2">Use: Marks your target.</span></td></tr></table>` };
+
+  it("keeps hit and crit as item-database ratings (10 and 14 per 1%)", () => {
+    expect(parseItemTooltip(280020, rifle)).toMatchObject({ stats: { stamina: 5, attack_power: 14, hit: 5 }, minDmg: 70, maxDmg: 130, speed: 3.1, req: 58, icon: "inv_weapon_rifle_04" });
+    expect(parseItemTooltip(13965, breadth)?.stats).toEqual({ crit: 14 });
+  });
+  it("reads who drops it and how often", () => {
+    expect(parseItemTooltip(280020, rifle)).toMatchObject({ droppedBy: "Thunderhoof", dropChance: 29.63, source: "Drop: Thunderhoof (29.63%)", sourceTypes: ["drop"] });
+  });
+  it("reads slots that have no subtype, like cloaks", () => {
+    expect(parseItemTooltip(13340, cape)).toMatchObject({ slot: "Back", armor: 45, stats: { agility: 15, attack_power: 20 } });
+  });
+  it("caps the missing required level at 60", () => {
+    expect(parseItemTooltip(13965, breadth)?.req).toBe(60);
+  });
+  it("finds the Armory's full-body render from the avatar BattlePost shows", () => {
+    const html = `<img src="https://render.worldofwarcraft.com/forever-eu/character/6938/212/6120916-avatar.jpg">`;
+    expect(armoryRenderUrl(html)).toBe("https://render.worldofwarcraft.com/forever-eu/character/6938/212/6120916-main-raw.png");
+    expect(armoryRenderUrl("<p>no avatar</p>")).toBeNull();
   });
 });
