@@ -5,27 +5,27 @@
     "className": "Hunter",
     "classId": "hunter",
     "race": "Human",
-    "level": 42,
+    "level": 44,
     "faction": "alliance",
     "guild": null,
-    "itemLevel": 40,
+    "itemLevel": 42,
     "talents": {
       "Beast Mastery": 7,
       "Marksmanship": 5,
-      "Survival": 21
+      "Survival": 23
     },
     "equipment": [
       {
         "slot": "Head",
-        "id": 6422,
-        "name": "Glyphed Helm",
+        "id": 274959,
+        "name": "Farholde Horns",
         "quality": "uncommon"
       },
       {
         "slot": "Neck",
-        "id": 12040,
-        "name": "Forest Pendant of Eluding",
-        "quality": "uncommon"
+        "id": 275004,
+        "name": "Chain of the Corruptor",
+        "quality": "rare"
       },
       {
         "slot": "Shoulder",
@@ -41,8 +41,8 @@
       },
       {
         "slot": "Chest",
-        "id": 279881,
-        "name": "Intrepid Explorer's Chainmail",
+        "id": 274639,
+        "name": "Sacrificial Chain Vest",
         "quality": "rare"
       },
       {
@@ -83,9 +83,9 @@
       },
       {
         "slot": "Finger",
-        "id": 11970,
-        "name": "Spinel Ring of Power",
-        "quality": "uncommon"
+        "id": 9533,
+        "name": "Masons Fraternity Ring",
+        "quality": "rare"
       },
       {
         "slot": "Finger",
@@ -119,8 +119,8 @@
       },
       {
         "slot": "Ranged",
-        "id": 274604,
-        "name": "Frosty Blunderbuss",
+        "id": 9412,
+        "name": "Galgann's Fireblaster",
         "quality": "rare"
       },
       {
@@ -130,10 +130,10 @@
         "quality": "common"
       }
     ],
-    "lastSeen": "2026-11-29T16:23:40.883Z",
+    "lastSeen": "2026-12-03T17:39:47.074Z",
     "spec": {
       "name": "Survival",
-      "points": 33
+      "points": 35
     },
     "talentRanks": {
       "Deadly Aspects": 5,
@@ -146,48 +146,49 @@
       "Surefooted": 3,
       "Deterrence": 1,
       "Predator's Edge": 5,
-      "Expose Prey": 1
+      "Expose Prey": 2,
+      "Strider Kick": 1
     },
     "sheet": {
-      "strength": 78,
-      "agility": 127,
-      "stamina": 148,
-      "intellect": 64,
-      "spirit": 84,
+      "strength": 80,
+      "agility": 128,
+      "stamina": 169,
+      "intellect": 65,
+      "spirit": 80,
       "base": {
-        "strength": 41,
-        "agility": 83,
-        "stamina": 64,
-        "intellect": 46,
-        "spirit": 51
+        "strength": 43,
+        "agility": 87,
+        "stamina": 67,
+        "intellect": 47,
+        "spirit": 53
       },
-      "health": 2160,
-      "mana": 1860,
-      "meleeAp": 375,
+      "health": 3241,
+      "mana": 1935,
+      "meleeAp": 404,
       "mainHand": {
-        "min": 105,
-        "max": 145,
+        "min": 109,
+        "max": 149,
         "speed": 2.2
       },
       "offHand": {
-        "min": 85,
-        "max": 115,
+        "min": 89,
+        "max": 119,
         "speed": 2.5
       },
-      "meleeCrit": 10.06,
+      "meleeCrit": 9.94,
       "meleeHit": 3,
-      "rangedAp": 424,
+      "rangedAp": 452,
       "ranged": {
-        "min": 163,
-        "max": 200,
+        "min": 162,
+        "max": 203,
         "speed": null
       },
-      "rangedCrit": 9.9,
+      "rangedCrit": 9.7,
       "rangedHit": 3,
       "rangedHaste": 10,
-      "armor": 1854,
-      "dodge": 8.1,
-      "parry": 4.8
+      "armor": 1974,
+      "dodge": 6.87,
+      "parry": 4.92
     },
     "weapons": {
       "mainHand": {
@@ -205,11 +206,11 @@
         "speed": 2.5
       },
       "ranged": {
-        "id": 274604,
-        "name": "Frosty Blunderbuss",
-        "min": 41,
-        "max": 78,
-        "speed": 2.8
+        "id": 9412,
+        "name": "Galgann's Fireblaster",
+        "min": 44,
+        "max": 84,
+        "speed": 2.6
       }
     },
     "itemData": [
@@ -271,27 +272,88 @@
         "startsQuest": null
       },
       {
-        "id": 274604,
-        "name": "Frosty Blunderbuss",
+        "id": 274639,
+        "name": "Sacrificial Chain Vest",
         "quality": "rare",
-        "itemLevel": 40,
-        "req": 35,
-        "itemClass": "Weapon",
-        "subclass": "Gun",
-        "slot": "Ranged",
+        "itemLevel": 47,
+        "req": 42,
+        "itemClass": "Armor",
+        "subclass": "Mail",
+        "slot": "Chest",
         "classMask": 0,
         "bind": "BoP",
         "unique": false,
-        "speed": 2.8,
-        "minDmg": 41,
-        "maxDmg": 78,
-        "dps": 21.25,
+        "speed": null,
+        "minDmg": null,
+        "maxDmg": null,
+        "dps": null,
+        "armor": 284,
+        "stats": {
+          "intellect": 6,
+          "spirit": 16,
+          "attack_power": 34
+        },
+        "effects": "Equip: +34 Attack Power.",
+        "set": null,
+        "description": null,
+        "sellPrice": null,
+        "source": null,
+        "sourceTypes": [],
+        "rep": null,
+        "startsQuest": null
+      },
+      {
+        "id": 274959,
+        "name": "Farholde Horns",
+        "quality": "uncommon",
+        "itemLevel": 39,
+        "req": 39,
+        "itemClass": "Armor",
+        "subclass": "Mail",
+        "slot": "Head",
+        "classMask": 0,
+        "bind": "BoP",
+        "unique": false,
+        "speed": null,
+        "minDmg": null,
+        "maxDmg": null,
+        "dps": null,
+        "armor": 184,
+        "stats": {
+          "stamina": 13,
+          "attack_power": 12
+        },
+        "effects": "Equip: +12 Attack Power.",
+        "set": null,
+        "description": null,
+        "sellPrice": null,
+        "source": null,
+        "sourceTypes": [],
+        "rep": null,
+        "startsQuest": null
+      },
+      {
+        "id": 275004,
+        "name": "Chain of the Corruptor",
+        "quality": "rare",
+        "itemLevel": 46,
+        "req": 41,
+        "itemClass": "Armor",
+        "subclass": "",
+        "slot": "Neck",
+        "classMask": 0,
+        "bind": "BoP",
+        "unique": false,
+        "speed": null,
+        "minDmg": null,
+        "maxDmg": null,
+        "dps": null,
         "armor": null,
         "stats": {
-          "stamina": 4,
-          "attack_power": 10
+          "agility": 4,
+          "stamina": 12
         },
-        "effects": "Equip: + 10 Attack Power.",
+        "effects": "Equip: Increases damage and healing done by magical spells and effects by up to 5 .",
         "set": null,
         "description": null,
         "sellPrice": null,
@@ -322,38 +384,7 @@
           "stamina": 12,
           "defense": 4
         },
-        "effects": "Equip: Increased Defense + 4.",
-        "set": null,
-        "description": null,
-        "sellPrice": null,
-        "source": null,
-        "sourceTypes": [],
-        "rep": null,
-        "startsQuest": null
-      },
-      {
-        "id": 279881,
-        "name": "Intrepid Explorer's Chainmail",
-        "quality": "rare",
-        "itemLevel": 42,
-        "req": 42,
-        "itemClass": "Armor",
-        "subclass": "Mail",
-        "slot": "Chest",
-        "classMask": 0,
-        "bind": "BoP",
-        "unique": false,
-        "speed": null,
-        "minDmg": null,
-        "maxDmg": null,
-        "dps": null,
-        "armor": 262,
-        "stats": {
-          "agility": 12,
-          "stamina": 8,
-          "spirit": 16
-        },
-        "effects": null,
+        "effects": "Equip: Increased Defense +4.",
         "set": null,
         "description": null,
         "sellPrice": null,
@@ -383,7 +414,7 @@
           "intellect": 12,
           "attack_power": 14
         },
-        "effects": "Equip: + 14 Attack Power. Equip: + 17 Attack Power against Elementals.",
+        "effects": "Equip: +14 Attack Power. Equip: +17 Attack Power against Elementals.",
         "set": null,
         "description": null,
         "sellPrice": null,
@@ -393,7 +424,7 @@
         "startsQuest": null
       }
     ],
-    "gearFrom": "2026-11-29T16:23:40.883Z",
+    "gearFrom": "2026-12-03T17:39:47.074Z",
     "region": "EU",
     "professions": {},
     "professionMax": {},
@@ -408,7 +439,7 @@
         "url": "https://battlepost.net/en/eu/armory/kurt-barren"
       }
     ],
-    "syncedAt": "2026-11-30T12:23:40.883Z"
+    "syncedAt": "2026-12-04T03:39:47.074Z"
   },
   "history": [
     {
@@ -444,6 +475,16 @@
     {
       "date": "2026-11-30",
       "level": 42,
+      "professions": {}
+    },
+    {
+      "date": "2026-12-03",
+      "level": 43,
+      "professions": {}
+    },
+    {
+      "date": "2026-12-04",
+      "level": 44,
       "professions": {}
     }
   ]
