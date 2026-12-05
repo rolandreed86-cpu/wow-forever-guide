@@ -65,3 +65,14 @@ describe("factionOk", () => {
     expect(factionOk("Drop: Herod (lvl 40 elite, Scarlet Monastery, 25%)", "horde")).toBe(true);
   });
 });
+
+describe("full-melee hunter scoring (Roland plays melee with a pet)", () => {
+  it("values melee weapon damage and melee stats over ranged ones", () => {
+    const sword = item({ id: 10, itemClass: "Weapon", subclass: "One-Handed Sword", slot: "One-Hand", dps: 40 });
+    const gun = item({ id: 11, itemClass: "Weapon", subclass: "Gun", slot: "Ranged", dps: 40 });
+    expect(scoreItem(sword, hunter)).toBeGreaterThan(scoreItem(gun, hunter) * 3);
+    const str = item({ id: 12, stats: { strength: 10 } });
+    const rap = item({ id: 13, stats: { ranged_attack_power: 10 } });
+    expect(scoreItem(str, hunter)).toBeGreaterThan(scoreItem(rap, hunter));
+  });
+});

@@ -98,7 +98,8 @@ export function scoreItem(item: KbItem, cls: ClassInfo): number {
   for (const [k, v] of Object.entries(item.stats)) score += (cls.weights[k as StatKey] ?? 0) * (v ?? 0);
   if (item.itemClass === "Weapon" && item.dps) {
     const isRanged = item.slot === "Ranged" || item.slot === "Thrown";
-    if (cls.id === "hunter") score += item.dps * (isRanged ? 7 : 0.6);
+    // Hunters here fight in melee with two one-handers (each weapon's DPS counts, the off hand at half); the gun barely matters.
+    if (cls.id === "hunter") score += item.dps * (isRanged ? 1 : 6);
     else if (["warrior", "rogue", "paladin", "shaman", "druid"].includes(cls.id)) score += item.dps * (isRanged ? 0.5 : 6);
     else score += item.dps * 0.2;
   }

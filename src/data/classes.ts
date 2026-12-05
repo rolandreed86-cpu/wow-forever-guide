@@ -54,8 +54,9 @@ export const CLASSES: Record<ClassId, ClassInfo> = {
     armor: { Cloth: 1, Leather: 1, Mail: 40 },
     weapons: ["One-Handed Axe", "Two-Handed Axe", "One-Handed Sword", "Two-Handed Sword", "Polearm", "Staff", "Dagger", "Fist Weapon"],
     ranged: ["Bow", "Gun", "Crossbow"], canDualWield: 20,
-    // Agility gives ranged AP and crit; AP items feed both ranged and pet (pets scale from 10% of hunter AP in Forever).
-    weights: { agility: 2, ranged_attack_power: 1, attack_power: 1, hit: 1.5, crit: 1.6, stamina: 0.5, intellect: 0.4, mp5: 1, strength: 0.1 },
+    // Full-melee Survival with a pet (Roland, 5 Dec 2026): melee attack power = Strength + Agility, Agility adds crit,
+    // and attack power also feeds the pet (pets scale from 10% of hunter AP in Forever). Ranged attack power is nearly worthless.
+    weights: { agility: 2, strength: 1, attack_power: 1, ranged_attack_power: 0.1, hit: 1.5, crit: 1.6, stamina: 0.5, intellect: 0.2, mp5: 0.5 },
     detailedGuidance: true,
   },
   rogue: {

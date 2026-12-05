@@ -1,11 +1,13 @@
 /**
- * Hand-picked level-60 gear for a Survival hunter who dual wields and shoots a gun: the pre-raid set (dungeons and
+ * Hand-picked level-60 gear for a full-melee Survival hunter who dual wields, fights with a pet and carries a gun: the pre-raid set (dungeons and
  * quests you can farm at 58–60) and the raid-ready set (what to aim for once raids open on 9 December 2026).
  *
  * Every candidate says how to get it. The dressing room ranks the candidates for each slot on your own character
  * with the DPS model, so the order here doesn't matter. Item stats come from Wowhead's WoW Forever tooltips
  * (snapshot step "wowhead"), falling back to the item database.
  *
+ * Roland plays full melee with a pet (5 Dec 2026): melee weapons and melee stats (agility, strength, attack power,
+ * hit, crit) matter most; ranged attack power does nothing for him, so a gun is judged by its stats, not its damage.
  * Rules (Roland, Nov 2026): never two-handed weapons, ranged ideally a gun, never reputation rewards, dungeons and
  * quests first; crafted, vendor and open-world gear only when switched on.
  *
@@ -91,6 +93,7 @@ const PRE_RAID: SetCandidate[] = [
   { id: 13340, name: "Cape of the Black Baron", slot: "Back", kind: "dungeon", how: "Baron Rivendare, Stratholme (Undead side)" },
   { id: 22269, name: "Shadow Prowler's Cloak", slot: "Back", kind: "dungeon", how: "General Drakkisath, Upper Blackrock Spire" },
   // Chest
+  { id: 14637, name: "Cadaverous Armor", slot: "Chest", kind: "dungeon", how: "Random drop from the Barovs and Instructor Malicia, Scholomance (low chance)" },
   { id: 226886, name: "Beastmaster's Tunic", slot: "Chest", kind: "class-quest", how: "Hunter quest chain to \"Saving the Best for Last\", Ironforge (Dungeon Set 2)" },
   { id: 11726, name: "Savage Gladiator Chain", slot: "Chest", kind: "dungeon", how: "Gorosh the Dervish, Blackrock Depths (Ring of Law)" },
   { id: 252483, name: "Dawn Armor", slot: "Chest", kind: "crafted", how: "Leatherworking 320, bind on equip (Auction House)", craft: { profession: "Leatherworking", skill: 320 } },
@@ -105,6 +108,7 @@ const PRE_RAID: SetCandidate[] = [
   { id: 18368, name: "Gordok's Gloves", slot: "Hands", kind: "quest", how: "Quest: Unfinished Gordok Business, Dire Maul North (tribute run)" },
   { id: 15063, name: "Devilsaur Gauntlets", slot: "Hands", kind: "crafted", how: "Leatherworking 285, bind on equip (Auction House)", craft: { profession: "Leatherworking", skill: 285 } },
   // Waist
+  { id: 13252, name: "Cloudrunner Girdle", slot: "Waist", kind: "dungeon", how: "Quartermaster Zigris, Lower Blackrock Spire" },
   { id: 22232, name: "Marksman's Girdle", slot: "Waist", kind: "dungeon", how: "Urok Doomhowl, Lower Blackrock Spire (summoned)" },
   { id: 18393, name: "Warpwood Binding", slot: "Waist", kind: "dungeon", how: "Tendris Warpwood, Dire Maul East" },
   { id: 22325, name: "Belt of the Trickster", slot: "Waist", kind: "dungeon", how: "Mor Grayhoof, Upper Blackrock Spire (summoned)" },
@@ -115,6 +119,7 @@ const PRE_RAID: SetCandidate[] = [
   { id: 18524, name: "Leggings of Destruction", slot: "Legs", kind: "dungeon", how: "King Gordok, Dire Maul North" },
   { id: 18736, name: "Plaguehound Leggings", slot: "Legs", kind: "world", how: "Bind on equip from Stratholme's Crypt Beasts: usually bought on the Auction House" },
   // Feet
+  { id: 18379, name: "Odious Greaves", slot: "Feet", kind: "dungeon", how: "Immol'thar, Dire Maul West" },
   { id: 13967, name: "Windreaver Greaves", slot: "Feet", kind: "dungeon", how: "Kirtonos the Herald, Scholomance (summoned)" },
   { id: 226881, name: "Beastmaster's Treads", slot: "Feet", kind: "class-quest", how: "Hunter Dungeon Set 2 quest chain (Ironforge)" },
   { id: 13402, name: "Timmy's Galoshes", slot: "Feet", kind: "dungeon", how: "Timmy the Cruel, Stratholme (Live side)" },
@@ -127,6 +132,7 @@ const PRE_RAID: SetCandidate[] = [
   { id: 18314, name: "Ring of Demonic Guile", slot: "Finger", kind: "dungeon", how: "Alzzin the Wildshaper, Dire Maul East" },
   { id: 272408, name: "Cutthroat's Signet", slot: "Finger", kind: "vendor", how: "Pix Xizzix, Stranglethorn Vale (vendor)" },
   // Trinkets
+  { id: 11815, name: "Hand of Justice", slot: "Trinket", kind: "dungeon", how: "Emperor Dagran Thaurissan, Blackrock Depths", note: "Its extra-attack proc isn't in the estimate, so it's worth more for melee than its DPS number shows." },
   { id: 13965, name: "Blackhand's Breadth", slot: "Trinket", kind: "quest", how: "Quest: General Drakkisath's Demise, Marshal Maxwell in Burning Steppes" },
   { id: 280065, name: "Behemoth Bones", slot: "Trinket", kind: "dungeon", how: "Blackmaw Behemoth, Blackmaw Hold" },
   { id: 22321, name: "Heart of Wyrmthalak", slot: "Trinket", kind: "dungeon", how: "Overlord Wyrmthalak, Lower Blackrock Spire" },
@@ -134,7 +140,19 @@ const PRE_RAID: SetCandidate[] = [
   { id: 18473, name: "Royal Seal of Eldre'Thalas", slot: "Trinket", kind: "class-quest", how: "Quest: The Greatest Race of Hunters, Dire Maul (hunter only)" },
   { id: 260205, name: "Highborne Research Tablet", slot: "Trinket", kind: "quest", how: "Quest: Your Final Reward, Azshara" },
   { id: 13213, name: "Smolderweb's Eye", slot: "Trinket", kind: "dungeon", how: "Mother Smolderweb, Lower Blackrock Spire" },
-  // One-handed weapons (main or off hand)
+  // One-handed weapons (main or off hand): what a full-melee hunter fights with
+  { id: 22378, name: "Ravenholdt Slicer", slot: "Weapon", kind: "quest", how: "Quest: The Perfect Poison, Dirk Thunderwood in Silithus (pick the sword)" },
+  { id: 22377, name: "The Thunderwood Poker", slot: "Weapon", kind: "quest", how: "Quest: The Perfect Poison, Dirk Thunderwood in Silithus (pick the dagger)" },
+  { id: 12940, name: "Dal'Rend's Sacred Charge", slot: "Weapon", kind: "dungeon", how: "Warchief Rend Blackhand, Upper Blackrock Spire (main hand only)" },
+  { id: 18737, name: "Bone Slicing Hatchet", slot: "Weapon", kind: "dungeon", how: "Maleki the Pallid, Stratholme (Undead side)" },
+  { id: 13368, name: "Bonescraper", slot: "Weapon", kind: "dungeon", how: "Baron Rivendare, Stratholme (Undead side)" },
+  { id: 15806, name: "Mirah's Song", slot: "Weapon", kind: "quest", how: "Quest: Kirtonos the Herald, Eva Sarkhoff in Western Plaguelands (Scholomance)" },
+  { id: 18484, name: "Cho'Rush's Blade", slot: "Weapon", kind: "dungeon", how: "Cho'Rush the Observer, Dire Maul North" },
+  { id: 13246, name: "Argent Avenger", slot: "Weapon", kind: "quest", how: "Quest: The Argent Hold, Lord Maxwell Tyrosus in Eastern Plaguelands" },
+  { id: 22404, name: "Willey's Back Scratcher", slot: "Weapon", kind: "dungeon", how: "Cannon Master Willey, Stratholme (Live side, main hand only)" },
+  { id: 22322, name: "The Jaw Breaker", slot: "Weapon", kind: "dungeon", how: "Mor Grayhoof, Upper Blackrock Spire (summoned)" },
+  { id: 12590, name: "Felstriker", slot: "Weapon", kind: "dungeon", how: "Warchief Rend Blackhand, Upper Blackrock Spire (rare drop)", note: "Its proc (every attack hits and crits for 3 sec) isn't in the estimate." },
+  { id: 11684, name: "Ironfoe", slot: "Weapon", kind: "dungeon", how: "Emperor Dagran Thaurissan, Blackrock Depths (rare drop, main hand only)", note: "Its extra-attack proc isn't in the estimate." },
   { id: 280021, name: "Tooth of the Matriarch", slot: "Weapon", kind: "dungeon", how: "Direhorn Matriarch, The Shaper's Terrace" },
   { id: 286613, name: "King Mosh's Tooth", slot: "Weapon", kind: "rare", how: "King Mosh, Un'Goro Crater (rare elite)" },
   { id: 12783, name: "Heartseeker", slot: "Weapon", kind: "crafted", how: "Blacksmithing 320, bind on equip (Auction House)", craft: { profession: "Blacksmithing", skill: 320 } },
@@ -205,7 +223,7 @@ export const RAID_CHECKLIST = [
   "Hit: about 9% so specials and shots don't miss a raid boss (level 63). The dressing room adds up your hit from gear.",
   "Drakefire Amulet attunement for Onyxia's Lair (UBRS chain). Keep it in your bags.",
   "Fire resistance for Onyxia: Pendant of Celerity, Heart of Wyrmthalak and Flamebreak Talisman carry some.",
-  "Engineering 300 so you can craft the Hyper Deluxe Sniper Rifle as soon as you have Malleable Essence of Nature.",
+  "As full melee, your gun matters for its stats only: one with attack power (Deep Jungle Rifle) helps your melee, ranged attack power doesn't. Engineering 300 still lets you craft the raid-tier rifle for pulls.",
 ];
 
 export const GEAR_SETS: GearSet[] = [

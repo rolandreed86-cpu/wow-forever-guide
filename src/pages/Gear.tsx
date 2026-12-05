@@ -117,7 +117,7 @@ export default function Gear() {
     <section className="flex flex-col gap-5">
       <PageTitle eyebrow="Gear planner" title={`${levelling ? "Levelling gear" : "Best in slot"} for a level ${level} ${cls.name.toLowerCase()}`}>
         {levelling
-          ? "The strongest dungeon drops, quest rewards and hunter quest items you can get at this level, plus raid loot at 60. Reputation rewards are left out. Auction House world drops, crafted and vendor gear are off unless you add them."
+          ? `${cls.id === "hunter" ? "Ranked for a full-melee hunter with a pet: melee weapons and melee stats first. " : ""}The strongest dungeon drops, quest rewards and hunter quest items you can get at this level, plus raid loot at 60. Reputation rewards are left out. Auction House world drops, crafted and vendor gear are off unless you add them.`
           : `Every source except reputation rewards, including crafted and vendor gear, ranked with rough ${cls.name.toLowerCase()} stat weights.`}
       </PageTitle>
 
