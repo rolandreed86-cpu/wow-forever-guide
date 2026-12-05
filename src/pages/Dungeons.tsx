@@ -1,3 +1,4 @@
+import { raidOpening } from "@/lib/raids";
 import { useMemo, useState } from "react";
 import { Link } from "@/lib/router";
 import { CLASSES } from "@/data/classes";
@@ -27,7 +28,7 @@ export function DungeonList() {
   return (
     <section className="flex flex-col gap-5">
       <PageTitle eyebrow="Dungeons & Raids" title="Instances of Azeroth">
-        34 dungeons from level 13 to 60, nine of them new in Forever, and three raids opening on 9 December 2026.
+        34 dungeons from level 13 to 60, nine of them new in Forever, and three raids ({raidOpening()}).
       </PageTitle>
 
       <div className="flex gap-2 flex-wrap" role="group" aria-label="Filter dungeons">
@@ -53,7 +54,7 @@ export function DungeonList() {
                 <span className="font-bold text-gold-bright">{r.name}</span>
                 {r.isNew && <span className="pill new">New</span>}
               </div>
-              <span className="text-sm text-[#d9c79a]">{r.size}-player · {r.bosses} {r.bosses === 1 ? "boss" : "bosses"} · opens 9 Dec 2026</span>
+              <span className="text-sm text-[#d9c79a]">{r.size}-player · {r.bosses} {r.bosses === 1 ? "boss" : "bosses"} · {raidOpening()}</span>
               <span className="text-sm text-muted">{r.note}</span>
             </div>
           ))}

@@ -1,3 +1,4 @@
+import { raidsOpen } from "@/lib/raids";
 import { useMemo, useState } from "react";
 import { Link } from "@/lib/router";
 import { CLASSES } from "@/data/classes";
@@ -97,7 +98,7 @@ export default function Guidance() {
         <div className="parch px-6 py-6">
           <div className="lbl">Level 60</div>
           <div className="cinzel font-black text-3xl text-[#5a1a12]">You've reached the cap</div>
-          <p className="m-0 text-[#47331a]">Time for raids, epic mounts and best-in-slot gear. Raids open on 9 December 2026.</p>
+          <p className="m-0 text-[#47331a]">Time for raids, epic mounts and best-in-slot gear. Raids {raidsOpen() ? "are open" : "open on 9 December 2026"}.</p>
         </div>
       )}
 
