@@ -5,14 +5,14 @@
     "className": "Hunter",
     "classId": "hunter",
     "race": "Human",
-    "level": 44,
+    "level": 45,
     "faction": "alliance",
     "guild": null,
-    "itemLevel": 42,
+    "itemLevel": 43,
     "talents": {
       "Beast Mastery": 7,
       "Marksmanship": 5,
-      "Survival": 23
+      "Survival": 24
     },
     "equipment": [
       {
@@ -107,14 +107,14 @@
       },
       {
         "slot": "Main hand",
-        "id": 6829,
-        "name": "Sword of Serenity",
+        "id": 9478,
+        "name": "Ripsaw",
         "quality": "rare"
       },
       {
         "slot": "Off hand",
-        "id": 274598,
-        "name": "Bloodslash Axe",
+        "id": 6829,
+        "name": "Sword of Serenity",
         "quality": "rare"
       },
       {
@@ -130,10 +130,10 @@
         "quality": "common"
       }
     ],
-    "lastSeen": "2026-12-03T17:39:47.074Z",
+    "lastSeen": "2026-12-05T10:34:18.206Z",
     "spec": {
       "name": "Survival",
-      "points": 35
+      "points": 36
     },
     "talentRanks": {
       "Deadly Aspects": 5,
@@ -146,64 +146,65 @@
       "Surefooted": 3,
       "Deterrence": 1,
       "Predator's Edge": 5,
+      "Resourcefulness": 1,
       "Expose Prey": 2,
       "Strider Kick": 1
     },
     "sheet": {
-      "strength": 80,
-      "agility": 128,
-      "stamina": 169,
-      "intellect": 65,
-      "spirit": 80,
+      "strength": 75,
+      "agility": 130,
+      "stamina": 166,
+      "intellect": 66,
+      "spirit": 81,
       "base": {
         "strength": 43,
-        "agility": 87,
-        "stamina": 67,
-        "intellect": 47,
-        "spirit": 53
+        "agility": 89,
+        "stamina": 69,
+        "intellect": 48,
+        "spirit": 54
       },
-      "health": 3241,
-      "mana": 1935,
-      "meleeAp": 404,
+      "health": 3235,
+      "mana": 1980,
+      "meleeAp": 413,
       "mainHand": {
-        "min": 109,
-        "max": 149,
-        "speed": 2.2
+        "min": 143,
+        "max": 197,
+        "speed": 2.7
       },
       "offHand": {
-        "min": 89,
-        "max": 119,
-        "speed": 2.5
+        "min": 83,
+        "max": 113,
+        "speed": 2.2
       },
-      "meleeCrit": 9.94,
+      "meleeCrit": 9.87,
       "meleeHit": 3,
-      "rangedAp": 452,
+      "rangedAp": 468,
       "ranged": {
-        "min": 162,
-        "max": 203,
+        "min": 165,
+        "max": 206,
         "speed": null
       },
-      "rangedCrit": 9.7,
+      "rangedCrit": 9.55,
       "rangedHit": 3,
       "rangedHaste": 10,
-      "armor": 1974,
-      "dodge": 6.87,
-      "parry": 4.92
+      "armor": 1978,
+      "dodge": 6.68,
+      "parry": 4.8
     },
     "weapons": {
       "mainHand": {
+        "id": 9478,
+        "name": "Ripsaw",
+        "min": 63,
+        "max": 117,
+        "speed": 2.7
+      },
+      "offHand": {
         "id": 6829,
         "name": "Sword of Serenity",
         "min": 46,
         "max": 86,
         "speed": 2.2
-      },
-      "offHand": {
-        "id": 274598,
-        "name": "Bloodslash Axe",
-        "min": 46,
-        "max": 87,
-        "speed": 2.5
       },
       "ranged": {
         "id": 9412,
@@ -233,36 +234,6 @@
         "armor": null,
         "stats": {},
         "effects": "Equip: Spells and attacks deal 2 Shadow damage. Deals 4 times as much damage to Murlocs.",
-        "set": null,
-        "description": null,
-        "sellPrice": null,
-        "source": null,
-        "sourceTypes": [],
-        "rep": null,
-        "startsQuest": null
-      },
-      {
-        "id": 274598,
-        "name": "Bloodslash Axe",
-        "quality": "rare",
-        "itemLevel": 39,
-        "req": 34,
-        "itemClass": "Weapon",
-        "subclass": "Axe",
-        "slot": "One-Hand",
-        "classMask": 0,
-        "bind": "BoP",
-        "unique": false,
-        "speed": 2.5,
-        "minDmg": 46,
-        "maxDmg": 87,
-        "dps": 26.6,
-        "armor": null,
-        "stats": {
-          "strength": 5,
-          "stamina": 5
-        },
-        "effects": null,
         "set": null,
         "description": null,
         "sellPrice": null,
@@ -424,7 +395,7 @@
         "startsQuest": null
       }
     ],
-    "gearFrom": "2026-12-03T17:39:47.074Z",
+    "gearFrom": "2026-12-05T10:34:18.206Z",
     "region": "EU",
     "professions": {},
     "professionMax": {},
@@ -439,7 +410,7 @@
         "url": "https://battlepost.net/en/eu/armory/kurt-barren"
       }
     ],
-    "syncedAt": "2026-12-04T03:39:47.074Z"
+    "syncedAt": "2026-12-05T10:34:18.206Z"
   },
   "history": [
     {
@@ -485,6 +456,11 @@
     {
       "date": "2026-12-04",
       "level": 44,
+      "professions": {}
+    },
+    {
+      "date": "2026-12-05",
+      "level": 45,
       "professions": {}
     }
   ]
