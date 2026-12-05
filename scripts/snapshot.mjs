@@ -7,6 +7,7 @@
  *  - Forever Companion API (https://forevercompanion.io/developers): free, asks for a link back.
  *  - wow-forever-kb (https://github.com/gBlaku/wow-forever-kb): item stats and sources.
  *  - Talents Forever via WoW Forever Talent (https://wowforevertalent.com/sources/): CC BY 4.0.
+ *  - Wowhead WoW Forever item tooltips (https://www.wowhead.com/forever): gear-set and equipped items, credited and linked.
  */
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -145,9 +146,10 @@ async function talents() {
   await save("talents/index.json", index);
 }
 
-// npm run snapshot [-- fc|items|talents] [--keep-dungeons]
+// npm run snapshot [-- fc|items|talents|wowhead] [--keep-dungeons]
 const only = process.argv.slice(2).find((a) => !a.startsWith("--"));
 if (!only || only === "fc") await foreverCompanion(process.argv.includes("--keep-dungeons"));
 if (!only || only === "items") await itemDatabase();
 if (!only || only === "talents") await talents();
+if (!only || only === "wowhead") await (await import("./snapshot-wowhead.ts")).wowheadSnapshot();
 await save("meta.json", { snapshotAt: new Date().toISOString() });

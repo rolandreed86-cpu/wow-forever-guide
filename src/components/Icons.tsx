@@ -30,6 +30,7 @@ export const Book = (p: P) => <Svg {...p}><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 
 export const Bow = (p: P) => <Svg {...p}><path d="M6 3c9 4 9 14 0 18" /><path d="M6 3v18" strokeWidth={1} /><path d="M3 12h16M16 9l3 3-3 3" /></Svg>;
 export const Pick = (p: P) => <Svg {...p}><path d="M4 8c4-4 12-4 16 0M12 6v15" /></Svg>;
 export const Gear = (p: P) => <Svg {...p}><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" /></Svg>;
+export const Armor = (p: P) => <Svg {...p}><path d="M8 3h8l4 3-2 5h-2v10H8V11H6L4 6z" /><path d="M10 3c0 2 4 2 4 0M12 8v6" /></Svg>;
 export const Star = (p: P) => <Svg {...p}><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" /></Svg>;
 export const Chevron = (p: P) => <Svg {...p}><path d="m9 6 6 6-6 6" /></Svg>;
 export const External = (p: P) => <Svg {...p} size={p.size ?? 14}><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" /></Svg>;

@@ -12,9 +12,10 @@
  * and character ("Name Surname"). WOW_REGION, WOW_REALM and WOW_CHARACTER override it.
  * Writes the file only when something changed, and prints what changed, or "No changes".
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { crop, decodePng, encodePng, opaqueBox } from "./png.ts";
 import {
-  appendHistory, averageItemLevel, battlePostUrl, buildCharacter, parseBattlePost, describeChanges, fingerprint, foreverDbLinks, parseBattlePostGear,
+  appendHistory, armoryRenderUrl, averageItemLevel, battlePostUrl, buildCharacter, parseBattlePost, describeChanges, fingerprint, foreverDbLinks, parseBattlePostGear,
   parseForeverDbProfessions, parseItemTooltip, parseWeaponTooltip, pickForeverDbLink, raiderIoUrl, type CharacterFile, type SyncedCharacter, type TooltipItem,
 } from "../src/lib/characterSync.ts";
 
@@ -100,6 +101,33 @@ if (battlePost && kbRows) {
       console.warn(`Couldn't read ${item.name}'s tooltip (${(e as Error).message})`);
     }
     await sleep(300);
+  }
+}
+
+// The Armory's render of the character in its current gear, for the dressing room. Kept in the repo so the
+// hosted page can show it; written only when the picture changed.
+if (battlePost) {
+  const url = armoryRenderUrl(battlePost.html);
+  if (url) {
+    try {
+      const res = await fetch(url, { headers: UA });
+      if (!res.ok) throw new Error(String(res.status));
+      const img = decodePng(Buffer.from(await res.arrayBuffer()));
+      const box = opaqueBox(img);
+      if (box) {
+        const png = encodePng(crop(img, box));
+        const file = "public/character/render.png";
+        const old = existsSync(file) ? readFileSync(file) : null;
+        if (!old || !old.equals(png)) {
+          mkdirSync("public/character", { recursive: true });
+          writeFileSync(file, png);
+          writeFileSync("public/character/render.json", `${JSON.stringify({ source: url, fetchedAt: new Date().toISOString(), width: box.w, height: box.h }, null, 2)}\n`);
+          console.log(`Updated ${file} (${box.w}×${box.h})`);
+        }
+      }
+    } catch (e) {
+      console.warn(`Couldn't fetch the Armory render (${(e as Error).message}), keeping the last one.`);
+    }
   }
 }
 

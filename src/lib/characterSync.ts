@@ -333,6 +333,16 @@ export function parseBattlePostSheet(text: string[]): CharacterSheet | null {
   return Number.isFinite(sheet.agility) && Number.isFinite(sheet.rangedAp) ? sheet : null;
 }
 
+/**
+ * The Armory's full-body render of the character, from the avatar picture BattlePost shows: Blizzard's render
+ * server names it ".../<id>-avatar.jpg", and "<id>-main-raw.png" is the same character, standing, in its gear,
+ * on a transparent background. Null when the page has no avatar.
+ */
+export function armoryRenderUrl(html: string): string | null {
+  const m = html.match(/https:\/\/render\.worldofwarcraft\.com\/([a-z-]+)\/character\/([\w/-]+?)-avatar\.jpg/);
+  return m ? `https://render.worldofwarcraft.com/${m[1]}/character/${m[2]}-main-raw.png` : null;
+}
+
 /** A weapon's damage and speed from a Wowhead tooltip's text. */
 export function parseWeaponTooltip(id: number, name: string, tooltipHtml: string): WeaponInfo | null {
   const text = decode(tooltipHtml.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ");
@@ -341,12 +351,19 @@ export function parseWeaponTooltip(id: number, name: string, tooltipHtml: string
 }
 
 const TOOLTIP_QUALITY = ["poor", "common", "uncommon", "rare", "epic", "legendary", "artifact", "heirloom"] as const;
-const TOOLTIP_STATS: [RegExp, string][] = [
+/**
+ * Tooltip lines → item database stat keys. The item database keeps hit and crit as ratings (10 per 1% hit,
+ * 14 per 1% crit, as projectedGear reads them), so percentages from tooltips are scaled to match.
+ */
+const TOOLTIP_STATS: [RegExp, string, number?][] = [
   [/\+\s*(\d+) Agility/, "agility"], [/\+\s*(\d+) Strength/, "strength"], [/\+\s*(\d+) Stamina/, "stamina"],
   [/\+\s*(\d+) Intellect/, "intellect"], [/\+\s*(\d+) Spirit/, "spirit"],
-  [/Equip: \+\s*(\d+) ranged Attack Power/i, "ranged_attack_power"], [/Equip: \+\s*(\d+) Attack Power(?! in Cat)/, "attack_power"],
-  [/chance to hit by\s*(\d+)%/, "hit"], [/critical strike by\s*(\d+)%/, "crit"], [/Increased Defense \+\s*(\d+)/, "defense"],
-  [/Restores\s*(\d+) mana per 5 sec/, "mp5"],
+  [/Equip: \+\s*(\d+) ranged Attack Power/i, "ranged_attack_power"], [/(?:^|\n)\s*\+\s*(\d+) Ranged Attack Power/i, "ranged_attack_power"],
+  [/Equip: \+\s*(\d+) Attack Power(?! (?:in Cat|against))/, "attack_power"],
+  [/chance to hit by\s*([\d.]+)%/, "hit", 10], [/chance to get a critical strike[^.\n]*?by\s*([\d.]+)%/i, "crit", 14],
+  [/Increased Defense \+\s*(\d+)/, "defense"], [/Restores\s*\+?\s*(\d+) mana per 5 sec/, "mp5"],
+  [/\+\s*(\d+) Fire Resistance/, "fire_res"], [/\+\s*(\d+) Frost Resistance/, "frost_res"], [/\+\s*(\d+) Nature Resistance/, "nature_res"],
+  [/\+\s*(\d+) Shadow Resistance/, "shadow_res"], [/\+\s*(\d+) Arcane Resistance/, "arcane_res"],
 ];
 
 /**
@@ -357,32 +374,48 @@ export interface TooltipItem {
   id: number; name: string; quality: (typeof TOOLTIP_QUALITY)[number]; itemLevel: number; req: number;
   itemClass: "Armor" | "Weapon"; subclass: string; slot: string; classMask: number; bind: string; unique: boolean;
   speed: number | null; minDmg: number | null; maxDmg: number | null; dps: number | null; armor: number | null;
-  stats: Partial<Record<string, number>>; effects: string | null; set: null; description: null; sellPrice: null;
-  source: null; sourceTypes: string[]; rep: null; startsQuest: null;
+  stats: Partial<Record<string, number>>; effects: string | null; set: string | null; description: null; sellPrice: null;
+  /** "Drop: Thunderhoof (29.63%)" when the tooltip names who drops it. */
+  source: string | null; sourceTypes: string[]; rep: null; startsQuest: null;
+  /** Wowhead's icon name, e.g. "inv_weapon_rifle_04". */
+  icon?: string;
+  droppedBy?: string | null;
+  dropChance?: number | null;
 }
 
 /** Wowhead's Forever tooltip JSON ({ name, quality, tooltip }) → an item the planner can score. */
-export function parseItemTooltip(id: number, json: { name?: string; quality?: number; tooltip?: string }): TooltipItem | null {
+export function parseItemTooltip(id: number, json: { name?: string; quality?: number; tooltip?: string; icon?: string }): TooltipItem | null {
   const html = json.tooltip ?? "";
   const text = decode(html.replace(/<br\s*\/?>/g, "\n").replace(/<[^>]+>/g, " ")).replace(/[ \t]+/g, " ");
-  const slotM = html.match(/<td>([A-Za-z -]+)<\/td><th>(?:<!--[^>]*-->)?(?:<span[^>]*>)?([A-Za-z -]+)?/);
+  const slotM = html.match(/<td>([A-Za-z -]+)<\/td>(?:<th>(?:<!--[^>]*-->)?(?:<span[^>]*>)?([A-Za-z -]+)?|<\/tr>)/)
+    ?? html.match(/<br>(Neck|Finger|Trinket|Back)<br>()/);
   if (!json.name || !slotM) return null;
   const dmg = text.match(/(\d+)\s*-\s*(\d+)\s+Damage\s+Speed\s+([\d.]+)/);
   const stats: Record<string, number> = {};
-  for (const [re, key] of TOOLTIP_STATS) {
-    const m = text.match(re);
-    if (m) stats[key] = Number(m[1]);
+  // Set bonuses list "(2) Set : +8 All Resistances" and the like: only the item's own lines count.
+  const own = text.split(/\n\s*\(\d\) Set ?:/)[0];
+  for (const [re, key, scale] of TOOLTIP_STATS) {
+    if (stats[key] !== undefined) continue;
+    const m = own.match(re);
+    if (m) stats[key] = Math.round(Number(m[1]) * (scale ?? 1) * 10) / 10;
   }
   const num = (re: RegExp) => { const m = text.match(re); return m ? Number(m[1]) : null; };
   const effects = [...text.matchAll(/(?:Equip|Use|Chance on hit): [^\n]+/g)].map((m) => m[0].trim().replace(/\+ (\d)/g, "+$1")).join(" ") || null;
   const ilvl = num(/Item Level (\d+)/) ?? 0;
+  const droppedBy = text.match(/Dropped by: ([^\n]+?)\s*(?:Drop Chance|$|\n)/)?.[1]?.trim() ?? null;
+  const dropChance = num(/Drop Chance: ([\d.]+)%/);
+  const set = html.match(/<a href="[^"]*itemset=[^"]*"[^>]*>([^<]+)<\/a> \(0\/\d\)/)?.[1] ?? text.match(/\n\s*([A-Z][A-Za-z' ]+?) \(0\/\d\)/)?.[1] ?? null;
   return {
     id, name: decode(json.name), quality: TOOLTIP_QUALITY[json.quality ?? 1] ?? "common", itemLevel: ilvl,
-    req: num(/Requires Level (\d+)/) ?? ilvl, itemClass: dmg ? "Weapon" : "Armor", subclass: (slotM[2] ?? "").trim(),
+    // No "Requires Level" line (quest rewards, set pieces): usable once you can get it, which is never past 60.
+    req: num(/Requires Level (\d+)/) ?? Math.min(ilvl, 60), itemClass: dmg ? "Weapon" : "Armor", subclass: (slotM[2] ?? "").trim(),
     slot: slotM[1].trim(), classMask: 0, bind: /Binds when picked up/.test(text) ? "BoP" : /Binds when equipped/.test(text) ? "BoE" : "",
     unique: /\bUnique\b/.test(text), speed: dmg ? Number(dmg[3]) : null, minDmg: dmg ? Number(dmg[1]) : null, maxDmg: dmg ? Number(dmg[2]) : null,
     dps: num(/\(([\d.]+) damage per second\)/), armor: num(/(\d+) Armor/), stats, effects,
-    set: null, description: null, sellPrice: null, source: null, sourceTypes: [], rep: null, startsQuest: null,
+    set: set ? decode(set).trim() : null, description: null, sellPrice: null,
+    source: droppedBy ? `Drop: ${decode(droppedBy)}${dropChance !== null ? ` (${dropChance}%)` : ""}` : null,
+    sourceTypes: droppedBy ? ["drop"] : [], rep: null, startsQuest: null,
+    ...(json.icon ? { icon: json.icon } : {}), droppedBy: droppedBy ? decode(droppedBy) : null, dropChance,
   };
 }
 

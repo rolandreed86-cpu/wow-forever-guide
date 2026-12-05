@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { CLASSES } from "@/data/classes";
 import { SYNCED, useCharacter } from "@/lib/character";
 import { CharacterPanel } from "./CharacterPanel";
-import { Book, Bow, Castle, Compass, Crest, Hammer, Horse, Paw, Scroll, Star, Trend } from "./Icons";
+import { Armor, Book, Bow, Castle, Compass, Crest, Hammer, Horse, Paw, Scroll, Star, Trend } from "./Icons";
 
 const NAV = [
   { to: "guidance", label: "Guidance", icon: Compass, match: ["guidance"] },
@@ -11,6 +11,7 @@ const NAV = [
   { to: "talents", label: "Talents", icon: Star, match: ["talents"] },
   { to: "dungeons", label: "Dungeons & Raids", icon: Castle, match: ["dungeons", "dungeon"] },
   { to: "gear", label: "Gear", icon: Bow, match: ["gear"] },
+  { to: "dressing-room", label: "Dressing room", icon: Armor, match: ["dressing-room"] },
   { to: "quests", label: "Quests", icon: Scroll, match: ["quests"] },
   { to: "professions", label: "Professions", icon: Hammer, match: ["professions"] },
   { to: "pets", label: "Hunter pets", icon: Paw, match: ["pets"] },
@@ -71,7 +72,8 @@ export function Layout({ view, children }: { view: string; children: ReactNode }
         <footer className="frame px-5 py-4 text-sm text-[#bfa978] flex flex-col gap-1">
           <div>
             Dungeon, quest and class-quest data from <a href="https://forevercompanion.io" target="_blank" rel="noreferrer">Forever Companion</a>.
-            Item stats and sources from <a href="https://github.com/gBlaku/wow-forever-kb" target="_blank" rel="noreferrer">wow-forever-kb</a>.
+            Item stats and sources from <a href="https://github.com/gBlaku/wow-forever-kb" target="_blank" rel="noreferrer">wow-forever-kb</a> and <a href="https://www.wowhead.com/forever" target="_blank" rel="noreferrer">Wowhead's WoW Forever database</a> (stats, drop chances).
+            Character render from the WoW Forever Armory.
             Hunter pet data from <a href="https://foreverchanges.pro/hunter-pets" target="_blank" rel="noreferrer">ForeverChanges</a>, <a href="https://wofwforever.com/en/guides/wow-forever-best-hunter-pets/" target="_blank" rel="noreferrer">wofwforever</a> and other community guides.
             Talent trees from <a href="https://wowforevertalent.com/sources/" target="_blank" rel="noreferrer">Talents Forever via WoW Forever Talent</a> (CC BY 4.0).
             Character tracking from <a href="https://forever.raider.io" target="_blank" rel="noreferrer">Raider.IO</a>, <a href="https://battlepost.net" target="_blank" rel="noreferrer">BattlePost</a> and <a href="https://foreverdb.net" target="_blank" rel="noreferrer">ForeverDB</a>.

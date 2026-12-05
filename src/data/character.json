@@ -130,7 +130,7 @@
         "quality": "common"
       }
     ],
-    "lastSeen": "2026-12-05T10:34:18.206Z",
+    "lastSeen": "2026-12-05T10:34:21.103Z",
     "spec": {
       "name": "Survival",
       "points": 36
@@ -237,10 +237,51 @@
         "set": null,
         "description": null,
         "sellPrice": null,
-        "source": null,
-        "sourceTypes": [],
+        "source": "Drop: Gelihast (31.25%)",
+        "sourceTypes": [
+          "drop"
+        ],
         "rep": null,
-        "startsQuest": null
+        "startsQuest": null,
+        "icon": "spell_shadow_evileye",
+        "droppedBy": "Gelihast",
+        "dropChance": 31.25
+      },
+      {
+        "id": 274612,
+        "name": "Waterlogged Burial Shroud",
+        "quality": "rare",
+        "itemLevel": 40,
+        "req": 35,
+        "itemClass": "Armor",
+        "subclass": "",
+        "slot": "Back",
+        "classMask": 0,
+        "bind": "BoP",
+        "unique": false,
+        "speed": null,
+        "minDmg": null,
+        "maxDmg": null,
+        "dps": null,
+        "armor": 29,
+        "stats": {
+          "stamina": 7,
+          "attack_power": 12,
+          "crit": 7
+        },
+        "effects": "Equip: Improves your chance to get a critical strike by 0.5%. Equip: +12 Attack Power.",
+        "set": null,
+        "description": null,
+        "sellPrice": null,
+        "source": "Drop: Primeval Elemental (32.79%)",
+        "sourceTypes": [
+          "drop"
+        ],
+        "rep": null,
+        "startsQuest": null,
+        "icon": "inv_misc_cape_15",
+        "droppedBy": "Primeval Elemental",
+        "dropChance": 32.79
       },
       {
         "id": 274639,
@@ -268,10 +309,15 @@
         "set": null,
         "description": null,
         "sellPrice": null,
-        "source": null,
-        "sourceTypes": [],
+        "source": "Drop: Theka the Martyr (29.68%)",
+        "sourceTypes": [
+          "drop"
+        ],
         "rep": null,
-        "startsQuest": null
+        "startsQuest": null,
+        "icon": "inv_chest_plate12",
+        "droppedBy": "Theka the Martyr",
+        "dropChance": 29.68
       },
       {
         "id": 274959,
@@ -301,7 +347,10 @@
         "source": null,
         "sourceTypes": [],
         "rep": null,
-        "startsQuest": null
+        "startsQuest": null,
+        "icon": "inv_helmet_25",
+        "droppedBy": null,
+        "dropChance": null
       },
       {
         "id": 275004,
@@ -328,10 +377,15 @@
         "set": null,
         "description": null,
         "sellPrice": null,
-        "source": null,
-        "sourceTypes": [],
+        "source": "Drop: Nar'gurk (34.51%)",
+        "sourceTypes": [
+          "drop"
+        ],
         "rep": null,
-        "startsQuest": null
+        "startsQuest": null,
+        "icon": "inv_jewelry_necklace_19",
+        "droppedBy": "Nar'gurk",
+        "dropChance": 34.51
       },
       {
         "id": 279879,
@@ -362,7 +416,10 @@
         "source": null,
         "sourceTypes": [],
         "rep": null,
-        "startsQuest": null
+        "startsQuest": null,
+        "icon": "inv_shoulder_25",
+        "droppedBy": null,
+        "dropChance": null
       },
       {
         "id": 286658,
@@ -389,13 +446,18 @@
         "set": null,
         "description": null,
         "sellPrice": null,
-        "source": null,
-        "sourceTypes": [],
+        "source": "Drop: Umbra (46.68%)",
+        "sourceTypes": [
+          "drop"
+        ],
         "rep": null,
-        "startsQuest": null
+        "startsQuest": null,
+        "icon": "inv_belt_30",
+        "droppedBy": "Umbra",
+        "dropChance": 46.68
       }
     ],
-    "gearFrom": "2026-12-05T10:34:18.206Z",
+    "gearFrom": "2026-12-05T10:34:21.103Z",
     "region": "EU",
     "professions": {},
     "professionMax": {},
@@ -410,7 +472,7 @@
         "url": "https://battlepost.net/en/eu/armory/kurt-barren"
       }
     ],
-    "syncedAt": "2026-12-05T10:34:18.206Z"
+    "syncedAt": "2026-12-05T10:51:21.103Z"
   },
   "history": [
     {
