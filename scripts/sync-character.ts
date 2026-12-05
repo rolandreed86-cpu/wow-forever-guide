@@ -106,6 +106,7 @@ if (battlePost && kbRows) {
 
 // The Armory's render of the character in its current gear, for the dressing room. Kept in the repo so the
 // hosted page can show it; written only when the picture changed.
+let renderUpdated = false;
 if (battlePost) {
   const url = armoryRenderUrl(battlePost.html);
   if (url) {
@@ -119,6 +120,7 @@ if (battlePost) {
         const file = "public/character/render.png";
         const old = existsSync(file) ? readFileSync(file) : null;
         if (!old || !old.equals(png)) {
+          renderUpdated = true;
           mkdirSync("public/character", { recursive: true });
           writeFileSync(file, png);
           writeFileSync("public/character/render.json", `${JSON.stringify({ source: url, fetchedAt: new Date().toISOString(), width: box.w, height: box.h }, null, 2)}\n`);
@@ -166,11 +168,14 @@ if (bpLive && bpLive.level >= next.level && bpLive.itemLevel === null && parseBa
 }
 
 if (fingerprint(file.character) === fingerprint(next)) {
-  console.log(`No changes: ${next.name} is still level ${next.level}.`);
+  // A new picture on its own (a transmog, or the Armory re-rendering) is still worth publishing.
+  if (renderUpdated) console.log("- New Armory picture (character data unchanged)");
+  else console.log(`No changes: ${next.name} is still level ${next.level}.`);
 } else {
   const changes = describeChanges(file.character, next);
   const out: CharacterFile = { character: next, history: appendHistory(file.history, next) };
   writeFileSync(OUT, `${JSON.stringify(out, null, 2)}\n`);
   console.log(`Updated ${OUT}`);
   for (const line of changes) console.log(`- ${line}`);
+  if (renderUpdated) console.log("- New Armory picture");
 }
