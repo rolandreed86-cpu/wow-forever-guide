@@ -5,14 +5,14 @@
     "className": "Hunter",
     "classId": "hunter",
     "race": "Human",
-    "level": 45,
+    "level": 46,
     "faction": "alliance",
     "guild": null,
     "itemLevel": 43,
     "talents": {
       "Beast Mastery": 7,
       "Marksmanship": 5,
-      "Survival": 24
+      "Survival": 25
     },
     "equipment": [
       {
@@ -53,8 +53,8 @@
       },
       {
         "slot": "Wrist",
-        "id": 9409,
-        "name": "Ironaya's Bracers of the Tiger",
+        "id": 272186,
+        "name": "Overgrown Cuffs",
         "quality": "rare"
       },
       {
@@ -113,8 +113,8 @@
       },
       {
         "slot": "Off hand",
-        "id": 6829,
-        "name": "Sword of Serenity",
+        "id": 17705,
+        "name": "Thrash Blade",
         "quality": "rare"
       },
       {
@@ -130,10 +130,10 @@
         "quality": "common"
       }
     ],
-    "lastSeen": "2026-12-05T10:34:21.103Z",
+    "lastSeen": "2026-12-05T17:40:00.090Z",
     "spec": {
       "name": "Survival",
-      "points": 36
+      "points": 37
     },
     "talentRanks": {
       "Deadly Aspects": 5,
@@ -146,49 +146,49 @@
       "Surefooted": 3,
       "Deterrence": 1,
       "Predator's Edge": 5,
-      "Resourcefulness": 1,
+      "Resourcefulness": 2,
       "Expose Prey": 2,
       "Strider Kick": 1
     },
     "sheet": {
-      "strength": 75,
-      "agility": 130,
-      "stamina": 166,
-      "intellect": 66,
-      "spirit": 81,
+      "strength": 69,
+      "agility": 132,
+      "stamina": 165,
+      "intellect": 67,
+      "spirit": 78,
       "base": {
-        "strength": 43,
-        "agility": 89,
-        "stamina": 69,
-        "intellect": 48,
-        "spirit": 54
+        "strength": 44,
+        "agility": 91,
+        "stamina": 70,
+        "intellect": 49,
+        "spirit": 55
       },
-      "health": 3235,
-      "mana": 1980,
-      "meleeAp": 413,
+      "health": 3251,
+      "mana": 2025,
+      "meleeAp": 425,
       "mainHand": {
-        "min": 143,
-        "max": 197,
+        "min": 145,
+        "max": 199,
         "speed": 2.7
       },
       "offHand": {
-        "min": 83,
-        "max": 113,
-        "speed": 2.2
+        "min": 111,
+        "max": 154,
+        "speed": 2.7
       },
-      "meleeCrit": 9.87,
+      "meleeCrit": 9.76,
       "meleeHit": 3,
-      "rangedAp": 468,
+      "rangedAp": 488,
       "ranged": {
-        "min": 165,
-        "max": 206,
+        "min": 169,
+        "max": 210,
         "speed": null
       },
-      "rangedCrit": 9.55,
+      "rangedCrit": 9.4,
       "rangedHit": 3,
       "rangedHaste": 10,
-      "armor": 1978,
-      "dodge": 6.68,
+      "armor": 1873,
+      "dodge": 6.64,
       "parry": 4.8
     },
     "weapons": {
@@ -200,11 +200,11 @@
         "speed": 2.7
       },
       "offHand": {
-        "id": 6829,
-        "name": "Sword of Serenity",
-        "min": 46,
-        "max": 86,
-        "speed": 2.2
+        "id": 17705,
+        "name": "Thrash Blade",
+        "min": 66,
+        "max": 124,
+        "speed": 2.7
       },
       "ranged": {
         "id": 9412,
@@ -457,7 +457,7 @@
         "dropChance": 46.68
       }
     ],
-    "gearFrom": "2026-12-05T10:34:21.103Z",
+    "gearFrom": "2026-12-05T17:40:00.090Z",
     "region": "EU",
     "professions": {},
     "professionMax": {},
@@ -472,7 +472,7 @@
         "url": "https://battlepost.net/en/eu/armory/kurt-barren"
       }
     ],
-    "syncedAt": "2026-12-05T10:51:21.103Z"
+    "syncedAt": "2026-12-06T03:40:00.090Z"
   },
   "history": [
     {
@@ -523,6 +523,11 @@
     {
       "date": "2026-12-05",
       "level": 45,
+      "professions": {}
+    },
+    {
+      "date": "2026-12-06",
+      "level": 46,
       "professions": {}
     }
   ]
