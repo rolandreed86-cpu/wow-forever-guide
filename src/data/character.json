@@ -5,14 +5,14 @@
     "className": "Hunter",
     "classId": "hunter",
     "race": "Human",
-    "level": 45,
+    "level": 47,
     "faction": "alliance",
     "guild": null,
     "itemLevel": 43,
     "talents": {
       "Beast Mastery": 7,
       "Marksmanship": 5,
-      "Survival": 24
+      "Survival": 26
     },
     "equipment": [
       {
@@ -53,8 +53,8 @@
       },
       {
         "slot": "Wrist",
-        "id": 9409,
-        "name": "Ironaya's Bracers of the Tiger",
+        "id": 272186,
+        "name": "Overgrown Cuffs",
         "quality": "rare"
       },
       {
@@ -107,14 +107,14 @@
       },
       {
         "slot": "Main hand",
-        "id": 9478,
-        "name": "Ripsaw",
+        "id": 17705,
+        "name": "Thrash Blade",
         "quality": "rare"
       },
       {
         "slot": "Off hand",
-        "id": 6829,
-        "name": "Sword of Serenity",
+        "id": 17738,
+        "name": "Claw of Celebras",
         "quality": "rare"
       },
       {
@@ -130,10 +130,10 @@
         "quality": "common"
       }
     ],
-    "lastSeen": "2026-12-05T10:34:21.103Z",
+    "lastSeen": "2026-12-08T17:39:41.473Z",
     "spec": {
       "name": "Survival",
-      "points": 36
+      "points": 38
     },
     "talentRanks": {
       "Deadly Aspects": 5,
@@ -146,65 +146,66 @@
       "Surefooted": 3,
       "Deterrence": 1,
       "Predator's Edge": 5,
-      "Resourcefulness": 1,
+      "Resourcefulness": 2,
       "Expose Prey": 2,
-      "Strider Kick": 1
+      "Strider Kick": 1,
+      "Lightning Reflexes": 1
     },
     "sheet": {
-      "strength": 75,
-      "agility": 130,
+      "strength": 70,
+      "agility": 138,
       "stamina": 166,
-      "intellect": 66,
-      "spirit": 81,
+      "intellect": 68,
+      "spirit": 79,
       "base": {
-        "strength": 43,
-        "agility": 89,
-        "stamina": 69,
-        "intellect": 48,
-        "spirit": 54
+        "strength": 45,
+        "agility": 93,
+        "stamina": 71,
+        "intellect": 50,
+        "spirit": 56
       },
-      "health": 3235,
-      "mana": 1980,
-      "meleeAp": 413,
+      "health": 3310,
+      "mana": 2070,
+      "meleeAp": 424,
       "mainHand": {
-        "min": 143,
-        "max": 197,
+        "min": 148,
+        "max": 206,
         "speed": 2.7
       },
       "offHand": {
-        "min": 83,
-        "max": 113,
-        "speed": 2.2
+        "min": 73,
+        "max": 102,
+        "speed": 1.8
       },
-      "meleeCrit": 9.87,
+      "meleeCrit": 9.83,
       "meleeHit": 3,
-      "rangedAp": 468,
+      "rangedAp": 492,
       "ranged": {
-        "min": 165,
-        "max": 206,
+        "min": 169,
+        "max": 210,
         "speed": null
       },
-      "rangedCrit": 9.55,
+      "rangedCrit": 9.51,
       "rangedHit": 3,
       "rangedHaste": 10,
-      "armor": 1978,
-      "dodge": 6.68,
+      "armor": 1885,
+      "dodge": 6.77,
       "parry": 4.8
     },
     "weapons": {
       "mainHand": {
-        "id": 9478,
-        "name": "Ripsaw",
-        "min": 63,
-        "max": 117,
+        "id": 17705,
+        "name": "Thrash Blade",
+        "min": 66,
+        "max": 124,
         "speed": 2.7
       },
       "offHand": {
-        "id": 6829,
-        "name": "Sword of Serenity",
-        "min": 46,
-        "max": 86,
-        "speed": 2.2
+        "id": 17738,
+        "name": "Claw of Celebras",
+        "min": 43,
+        "max": 81,
+        "speed": 1.8
       },
       "ranged": {
         "id": 9412,
@@ -377,7 +378,7 @@
         "set": null,
         "description": null,
         "sellPrice": null,
-        "source": "Drop: Nar'gurk (34.51%)",
+        "source": "Drop: Nar'gurk (34.58%)",
         "sourceTypes": [
           "drop"
         ],
@@ -385,7 +386,7 @@
         "startsQuest": null,
         "icon": "inv_jewelry_necklace_19",
         "droppedBy": "Nar'gurk",
-        "dropChance": 34.51
+        "dropChance": 34.58
       },
       {
         "id": 279879,
@@ -457,7 +458,7 @@
         "dropChance": 46.68
       }
     ],
-    "gearFrom": "2026-12-05T10:34:21.103Z",
+    "gearFrom": "2026-12-08T17:39:41.473Z",
     "region": "EU",
     "professions": {},
     "professionMax": {},
@@ -472,7 +473,7 @@
         "url": "https://battlepost.net/en/eu/armory/kurt-barren"
       }
     ],
-    "syncedAt": "2026-12-05T10:51:21.103Z"
+    "syncedAt": "2026-12-09T03:39:41.473Z"
   },
   "history": [
     {
@@ -523,6 +524,16 @@
     {
       "date": "2026-12-05",
       "level": 45,
+      "professions": {}
+    },
+    {
+      "date": "2026-12-06",
+      "level": 46,
+      "professions": {}
+    },
+    {
+      "date": "2026-12-09",
+      "level": 47,
       "professions": {}
     }
   ]
