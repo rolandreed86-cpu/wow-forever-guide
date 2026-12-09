@@ -54,7 +54,7 @@ describe.skipIf(!hunter)("DPS estimate on Kurt's gear", () => {
     expect(r.stats.rangedCrit).toBeCloseTo(11.06 - 5, 5); // no Lethal Attacks
   });
 
-  it("drops the pet with Lone Wolf and adds 20%", () => {
+  it("drops the pet with Lone Wolf and adds 15%", () => {
     const lw = named({ "Lethal Attacks": 5, "Careful Aim": 5, "Lone Wolf": 1 });
     const r = run(lw, cat, "ranged");
     expect(r.pet).toBe(0);
