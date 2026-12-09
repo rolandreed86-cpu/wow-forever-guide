@@ -5,14 +5,14 @@
     "className": "Hunter",
     "classId": "hunter",
     "race": "Human",
-    "level": 46,
+    "level": 47,
     "faction": "alliance",
     "guild": null,
     "itemLevel": 43,
     "talents": {
       "Beast Mastery": 7,
       "Marksmanship": 5,
-      "Survival": 25
+      "Survival": 26
     },
     "equipment": [
       {
@@ -107,14 +107,14 @@
       },
       {
         "slot": "Main hand",
-        "id": 9478,
-        "name": "Ripsaw",
+        "id": 17705,
+        "name": "Thrash Blade",
         "quality": "rare"
       },
       {
         "slot": "Off hand",
-        "id": 17705,
-        "name": "Thrash Blade",
+        "id": 17738,
+        "name": "Claw of Celebras",
         "quality": "rare"
       },
       {
@@ -130,10 +130,10 @@
         "quality": "common"
       }
     ],
-    "lastSeen": "2026-12-05T17:40:00.090Z",
+    "lastSeen": "2026-12-08T17:39:41.473Z",
     "spec": {
       "name": "Survival",
-      "points": 37
+      "points": 38
     },
     "talentRanks": {
       "Deadly Aspects": 5,
@@ -148,63 +148,64 @@
       "Predator's Edge": 5,
       "Resourcefulness": 2,
       "Expose Prey": 2,
-      "Strider Kick": 1
+      "Strider Kick": 1,
+      "Lightning Reflexes": 1
     },
     "sheet": {
-      "strength": 69,
-      "agility": 132,
-      "stamina": 165,
-      "intellect": 67,
-      "spirit": 78,
+      "strength": 70,
+      "agility": 138,
+      "stamina": 166,
+      "intellect": 68,
+      "spirit": 79,
       "base": {
-        "strength": 44,
-        "agility": 91,
-        "stamina": 70,
-        "intellect": 49,
-        "spirit": 55
+        "strength": 45,
+        "agility": 93,
+        "stamina": 71,
+        "intellect": 50,
+        "spirit": 56
       },
-      "health": 3251,
-      "mana": 2025,
-      "meleeAp": 425,
+      "health": 3310,
+      "mana": 2070,
+      "meleeAp": 424,
       "mainHand": {
-        "min": 145,
-        "max": 199,
+        "min": 148,
+        "max": 206,
         "speed": 2.7
       },
       "offHand": {
-        "min": 111,
-        "max": 154,
-        "speed": 2.7
+        "min": 73,
+        "max": 102,
+        "speed": 1.8
       },
-      "meleeCrit": 9.76,
+      "meleeCrit": 9.83,
       "meleeHit": 3,
-      "rangedAp": 488,
+      "rangedAp": 492,
       "ranged": {
         "min": 169,
         "max": 210,
         "speed": null
       },
-      "rangedCrit": 9.4,
+      "rangedCrit": 9.51,
       "rangedHit": 3,
       "rangedHaste": 10,
-      "armor": 1873,
-      "dodge": 6.64,
+      "armor": 1885,
+      "dodge": 6.77,
       "parry": 4.8
     },
     "weapons": {
       "mainHand": {
-        "id": 9478,
-        "name": "Ripsaw",
-        "min": 63,
-        "max": 117,
-        "speed": 2.7
-      },
-      "offHand": {
         "id": 17705,
         "name": "Thrash Blade",
         "min": 66,
         "max": 124,
         "speed": 2.7
+      },
+      "offHand": {
+        "id": 17738,
+        "name": "Claw of Celebras",
+        "min": 43,
+        "max": 81,
+        "speed": 1.8
       },
       "ranged": {
         "id": 9412,
@@ -377,7 +378,7 @@
         "set": null,
         "description": null,
         "sellPrice": null,
-        "source": "Drop: Nar'gurk (34.51%)",
+        "source": "Drop: Nar'gurk (34.58%)",
         "sourceTypes": [
           "drop"
         ],
@@ -385,7 +386,7 @@
         "startsQuest": null,
         "icon": "inv_jewelry_necklace_19",
         "droppedBy": "Nar'gurk",
-        "dropChance": 34.51
+        "dropChance": 34.58
       },
       {
         "id": 279879,
@@ -457,7 +458,7 @@
         "dropChance": 46.68
       }
     ],
-    "gearFrom": "2026-12-05T17:40:00.090Z",
+    "gearFrom": "2026-12-08T17:39:41.473Z",
     "region": "EU",
     "professions": {},
     "professionMax": {},
@@ -472,7 +473,7 @@
         "url": "https://battlepost.net/en/eu/armory/kurt-barren"
       }
     ],
-    "syncedAt": "2026-12-06T03:40:00.090Z"
+    "syncedAt": "2026-12-09T03:39:41.473Z"
   },
   "history": [
     {
@@ -528,6 +529,11 @@
     {
       "date": "2026-12-06",
       "level": 46,
+      "professions": {}
+    },
+    {
+      "date": "2026-12-09",
+      "level": 47,
       "professions": {}
     }
   ]
