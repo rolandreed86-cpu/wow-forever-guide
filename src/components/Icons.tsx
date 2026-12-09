@@ -41,3 +41,10 @@ export const KIND_ICON = {
   spell: Star, armor: Shield, weapon: Bow, talent: Book, pet: Paw, mount: Horse,
   profession: Hammer, system: Compass, quest: Scroll, dungeon: Castle, raid: Castle,
 } as const;
+
+export const Scales = (p: P) => (
+  <Svg {...p}>
+    <path d="M12 3v18M7 21h10M4 7h16M12 4.5 4 7M12 4.5 20 7" />
+    <path d="M4 7 1.5 13a3 3 0 0 0 5 0Z M20 7l-2.5 6a3 3 0 0 0 5 0Z" />
+  </Svg>
+);

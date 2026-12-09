@@ -63,6 +63,7 @@ export const DPS_ASSUMPTIONS = [
   "Agility: 1 melee attack power, 2 ranged attack power, and 1% crit per (53 × level ÷ 60) Agility, as in Classic.",
   "Pets deal about (0.9 × level − 3) damage per second before family and talents, take your ranged crit (Method) and miss 10% of the time. Swing speed only changes how often Frenzy procs.",
   "Summon Hawk keeps up to two hawks; each hawk adds a quarter of a pet's base damage for its 18 seconds, and uses an Arcane Shot cooldown.",
+  "Blizzard's December 2026 hunter changes (Arcane Shot −30%, pet auto attacks −20%, hawks −25% then partly restored) aren't applied to these numbers, because the base values above are Classic's, not Forever's pre-nerf ones. Lone Wolf uses its new 15%. See the Class changes tab.",
   "Improved Tracking assumes you track the right creature type; Bestial Wrath and Rapid Fire are averaged over their cooldowns.",
   "Not counted: Multi-Shot, Volley, traps, Counterattack, trinkets, consumables and on-kill effects such as Rapid Killing's bonus.",
 ];
@@ -158,7 +159,7 @@ export function estimateDps(inp: DpsInputs): DpsResult {
   const rBase = sheet.ranged ? avg(sheet.ranged) - (sheet.rangedAp / 14) * rSpeed : 0;
 
   // ── Damage multipliers and hit tables.
-  const allDmg = (1 + 0.01 * rank("Improved Tracking")) * (pet ? 1 + 0.01 * rank("Focused Fire") : 1) * (loneWolf ? 1.2 : 1);
+  const allDmg = (1 + 0.01 * rank("Improved Tracking")) * (pet ? 1 + 0.01 * rank("Focused Fire") : 1) * (loneWolf ? 1.15 : 1); // 15% since the 4 Dec 2026 hotfix (was 20%)
   const rangedDmg = allDmg * (1 + 0.01 * rank("Ranged Weapon Specialization"));
   const rangedCritMult = 2 + 0.06 * rank("Mortal Shots");
   const meleeAbilityCritMult = 2 + 0.06 * rank("Predator's Edge");

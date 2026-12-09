@@ -44,9 +44,20 @@ The Progress page and the header follow your real character. No API keys are nee
 1. Put your character in `sync.config.json`: `"character": "Name Surname"`, `"region": "eu"` or `"us"`, and `"realm"` as the ruleset (`normal`, `pvp`, `rp` or `pvp-rp`).
 2. Run `npm run sync:character`. It rewrites `src/data/character.json` only when something changed and prints what changed.
 
-A daily scheduled job runs the sync. When it reports changes, it commits them on a `sync/character-YYYY-MM-DD` branch,
+A daily scheduled job runs both syncs (`npm run sync`). When it reports changes, it commits them on a `sync/YYYY-MM-DD` branch,
 opens a pull request with the change list, then rebuilds and republishes the hosted page.
 A character appears from level 10, after a logout and Raider.IO's next crawl. Edits you make by hand in the app stay until the next sync.
+
+## Class changes (buffs, nerfs, fixes)
+
+`npm run sync:balance` reads Blizzard's own posts into `src/data/balance.json`, which the **Class changes** tab shows:
+
+- **[WoW: Forever Hotfixes](https://us.forums.blizzard.com/en/wow/t/2403040)**: the living blue post Blizzard updates with every hotfix. Read as forum JSON (`/t/2403040.json`), split by date, section, class and spec.
+- **Blue tuning posts** ("Class Tuning Incoming", "Balance Druid Adjustments"): found by scanning the latest pages of the WoW Forever forums for topics opened by Blizzard staff (forum search is disallowed by robots.txt). Their lines show as *Announced* until they appear in the hotfix post.
+
+Buff or nerf is read from the wording (`src/lib/balance.ts`, `classify`). `src/lib/balanceImpact.ts` checks hunter changes against the recommended builds,
+your synced talents, your pet and gear: hand-written notes for the big ones (full-melee Survival with a pet), name matching for everything else.
+Talents, Pets, Gear and Dressing room show a callout when a recent change touches them.
 
 ## Develop
 
