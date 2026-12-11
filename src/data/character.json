@@ -5,14 +5,14 @@
     "className": "Hunter",
     "classId": "hunter",
     "race": "Human",
-    "level": 47,
+    "level": 48,
     "faction": "alliance",
     "guild": null,
-    "itemLevel": 43,
+    "itemLevel": 44,
     "talents": {
       "Beast Mastery": 7,
       "Marksmanship": 5,
-      "Survival": 26
+      "Survival": 27
     },
     "equipment": [
       {
@@ -29,8 +29,8 @@
       },
       {
         "slot": "Shoulder",
-        "id": 279879,
-        "name": "Rune-Etched Epaulets",
+        "id": 276741,
+        "name": "Defias Enforcer's Shoulderpads",
         "quality": "rare"
       },
       {
@@ -49,6 +49,12 @@
         "slot": "Shirt",
         "id": 3426,
         "name": "Bold Yellow Shirt",
+        "quality": "common"
+      },
+      {
+        "slot": "Tabard",
+        "id": 5976,
+        "name": "Guild Tabard",
         "quality": "common"
       },
       {
@@ -130,10 +136,10 @@
         "quality": "common"
       }
     ],
-    "lastSeen": "2026-12-09T15:39:53.445Z",
+    "lastSeen": "2026-12-10T20:39:47.539Z",
     "spec": {
       "name": "Survival",
-      "points": 38
+      "points": 39
     },
     "talentRanks": {
       "Deadly Aspects": 5,
@@ -149,48 +155,48 @@
       "Resourcefulness": 2,
       "Expose Prey": 2,
       "Strider Kick": 1,
-      "Lightning Reflexes": 1
+      "Lightning Reflexes": 2
     },
     "sheet": {
-      "strength": 70,
-      "agility": 138,
-      "stamina": 166,
-      "intellect": 68,
-      "spirit": 79,
+      "strength": 71,
+      "agility": 132,
+      "stamina": 169,
+      "intellect": 69,
+      "spirit": 80,
       "base": {
-        "strength": 45,
-        "agility": 93,
-        "stamina": 71,
-        "intellect": 50,
-        "spirit": 56
+        "strength": 46,
+        "agility": 95,
+        "stamina": 73,
+        "intellect": 51,
+        "spirit": 57
       },
-      "health": 3310,
-      "mana": 2070,
-      "meleeAp": 424,
+      "health": 3403,
+      "mana": 2115,
+      "meleeAp": 449,
       "mainHand": {
-        "min": 148,
-        "max": 206,
+        "min": 153,
+        "max": 211,
         "speed": 2.7
       },
       "offHand": {
-        "min": 73,
-        "max": 102,
+        "min": 76,
+        "max": 104,
         "speed": 1.8
       },
-      "meleeCrit": 9.87,
+      "meleeCrit": 10.15,
       "meleeHit": 3,
-      "rangedAp": 492,
+      "rangedAp": 510,
       "ranged": {
-        "min": 169,
-        "max": 210,
+        "min": 173,
+        "max": 214,
         "speed": null
       },
-      "rangedCrit": 9.55,
+      "rangedCrit": 9.79,
       "rangedHit": 3,
       "rangedHaste": 10,
-      "armor": 1885,
-      "dodge": 6.81,
-      "parry": 4.84
+      "armor": 1895,
+      "dodge": 6.11,
+      "parry": 4.64
     },
     "weapons": {
       "mainHand": {
@@ -238,7 +244,7 @@
         "set": null,
         "description": null,
         "sellPrice": null,
-        "source": "Drop: Gelihast (31.32%)",
+        "source": "Drop: Gelihast (31.28%)",
         "sourceTypes": [
           "drop"
         ],
@@ -246,7 +252,7 @@
         "startsQuest": null,
         "icon": "spell_shadow_evileye",
         "droppedBy": "Gelihast",
-        "dropChance": 31.32
+        "dropChance": 31.28
       },
       {
         "id": 274612,
@@ -310,7 +316,7 @@
         "set": null,
         "description": null,
         "sellPrice": null,
-        "source": "Drop: Theka the Martyr (29.39%)",
+        "source": "Drop: Theka the Martyr (29.43%)",
         "sourceTypes": [
           "drop"
         ],
@@ -318,7 +324,7 @@
         "startsQuest": null,
         "icon": "inv_chest_plate12",
         "droppedBy": "Theka the Martyr",
-        "dropChance": 29.39
+        "dropChance": 29.43
       },
       {
         "id": 274959,
@@ -378,7 +384,7 @@
         "set": null,
         "description": null,
         "sellPrice": null,
-        "source": "Drop: Nar'gurk (34.58%)",
+        "source": "Drop: Nar'gurk (34.63%)",
         "sourceTypes": [
           "drop"
         ],
@@ -386,14 +392,14 @@
         "startsQuest": null,
         "icon": "inv_jewelry_necklace_19",
         "droppedBy": "Nar'gurk",
-        "dropChance": 34.58
+        "dropChance": 34.63
       },
       {
-        "id": 279879,
-        "name": "Rune-Etched Epaulets",
+        "id": 276741,
+        "name": "Defias Enforcer's Shoulderpads",
         "quality": "rare",
-        "itemLevel": 41,
-        "req": 41,
+        "itemLevel": 53,
+        "req": 48,
         "itemClass": "Armor",
         "subclass": "Leather",
         "slot": "Shoulder",
@@ -404,23 +410,25 @@
         "minDmg": null,
         "maxDmg": null,
         "dps": null,
-        "armor": 93,
+        "armor": 115,
         "stats": {
-          "agility": 11,
-          "stamina": 12,
-          "defense": 4
+          "stamina": 13,
+          "attack_power": 28,
+          "crit": 7
         },
-        "effects": "Equip: Increased Defense +4.",
-        "set": null,
+        "effects": "Equip: Improves your chance to get a critical strike by 0.5%. Equip: +28 Attack Power.",
+        "set": "Defias Enforcer's Garb",
         "description": null,
         "sellPrice": null,
-        "source": null,
-        "sourceTypes": [],
+        "source": "Drop: The Questioner (31.39%)",
+        "sourceTypes": [
+          "drop"
+        ],
         "rep": null,
         "startsQuest": null,
-        "icon": "inv_shoulder_25",
-        "droppedBy": null,
-        "dropChance": null
+        "icon": "inv_shoulder_08",
+        "droppedBy": "The Questioner",
+        "dropChance": 31.39
       },
       {
         "id": 286658,
@@ -447,7 +455,7 @@
         "set": null,
         "description": null,
         "sellPrice": null,
-        "source": "Drop: Umbra (46.48%)",
+        "source": "Drop: Umbra (46.52%)",
         "sourceTypes": [
           "drop"
         ],
@@ -455,10 +463,10 @@
         "startsQuest": null,
         "icon": "inv_belt_30",
         "droppedBy": "Umbra",
-        "dropChance": 46.48
+        "dropChance": 46.52
       }
     ],
-    "gearFrom": "2026-12-09T15:39:53.445Z",
+    "gearFrom": "2026-12-10T20:39:47.539Z",
     "region": "EU",
     "professions": {},
     "professionMax": {},
@@ -473,7 +481,7 @@
         "url": "https://battlepost.net/en/eu/armory/kurt-barren"
       }
     ],
-    "syncedAt": "2026-12-10T03:39:53.445Z"
+    "syncedAt": "2026-12-11T03:39:47.539Z"
   },
   "history": [
     {
@@ -534,6 +542,11 @@
     {
       "date": "2026-12-09",
       "level": 47,
+      "professions": {}
+    },
+    {
+      "date": "2026-12-11",
+      "level": 48,
       "professions": {}
     }
   ]
