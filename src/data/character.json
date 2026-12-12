@@ -136,7 +136,7 @@
         "quality": "common"
       }
     ],
-    "lastSeen": "2026-12-10T20:39:47.539Z",
+    "lastSeen": "2026-12-11T18:39:39.093Z",
     "spec": {
       "name": "Survival",
       "points": 39
@@ -183,7 +183,7 @@
         "max": 104,
         "speed": 1.8
       },
-      "meleeCrit": 10.15,
+      "meleeCrit": 10.19,
       "meleeHit": 3,
       "rangedAp": 510,
       "ranged": {
@@ -191,12 +191,12 @@
         "max": 214,
         "speed": null
       },
-      "rangedCrit": 9.79,
+      "rangedCrit": 9.83,
       "rangedHit": 3,
       "rangedHaste": 10,
       "armor": 1895,
-      "dodge": 6.11,
-      "parry": 4.64
+      "dodge": 6.15,
+      "parry": 4.68
     },
     "weapons": {
       "mainHand": {
@@ -244,7 +244,7 @@
         "set": null,
         "description": null,
         "sellPrice": null,
-        "source": "Drop: Gelihast (31.28%)",
+        "source": "Drop: Gelihast (31.4%)",
         "sourceTypes": [
           "drop"
         ],
@@ -252,7 +252,7 @@
         "startsQuest": null,
         "icon": "spell_shadow_evileye",
         "droppedBy": "Gelihast",
-        "dropChance": 31.28
+        "dropChance": 31.4
       },
       {
         "id": 274612,
@@ -280,7 +280,7 @@
         "set": null,
         "description": null,
         "sellPrice": null,
-        "source": "Drop: Primeval Elemental (32.77%)",
+        "source": "Drop: Primeval Elemental (32.96%)",
         "sourceTypes": [
           "drop"
         ],
@@ -288,7 +288,7 @@
         "startsQuest": null,
         "icon": "inv_misc_cape_15",
         "droppedBy": "Primeval Elemental",
-        "dropChance": 32.77
+        "dropChance": 32.96
       },
       {
         "id": 274639,
@@ -316,7 +316,7 @@
         "set": null,
         "description": null,
         "sellPrice": null,
-        "source": "Drop: Theka the Martyr (29.43%)",
+        "source": "Drop: Theka the Martyr (29.47%)",
         "sourceTypes": [
           "drop"
         ],
@@ -324,7 +324,7 @@
         "startsQuest": null,
         "icon": "inv_chest_plate12",
         "droppedBy": "Theka the Martyr",
-        "dropChance": 29.43
+        "dropChance": 29.47
       },
       {
         "id": 274959,
@@ -420,7 +420,7 @@
         "set": "Defias Enforcer's Garb",
         "description": null,
         "sellPrice": null,
-        "source": "Drop: The Questioner (31.39%)",
+        "source": "Drop: The Questioner (31.33%)",
         "sourceTypes": [
           "drop"
         ],
@@ -428,7 +428,7 @@
         "startsQuest": null,
         "icon": "inv_shoulder_08",
         "droppedBy": "The Questioner",
-        "dropChance": 31.39
+        "dropChance": 31.33
       },
       {
         "id": 286658,
@@ -455,7 +455,7 @@
         "set": null,
         "description": null,
         "sellPrice": null,
-        "source": "Drop: Umbra (46.52%)",
+        "source": "Drop: Umbra (46.68%)",
         "sourceTypes": [
           "drop"
         ],
@@ -463,10 +463,10 @@
         "startsQuest": null,
         "icon": "inv_belt_30",
         "droppedBy": "Umbra",
-        "dropChance": 46.52
+        "dropChance": 46.68
       }
     ],
-    "gearFrom": "2026-12-10T20:39:47.539Z",
+    "gearFrom": "2026-12-11T18:39:39.093Z",
     "region": "EU",
     "professions": {},
     "professionMax": {},
@@ -481,7 +481,7 @@
         "url": "https://battlepost.net/en/eu/armory/kurt-barren"
       }
     ],
-    "syncedAt": "2026-12-11T03:39:47.539Z"
+    "syncedAt": "2026-12-12T03:39:39.093Z"
   },
   "history": [
     {
