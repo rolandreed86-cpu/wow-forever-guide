@@ -1,3 +1,4 @@
+import { BalanceCallout } from "@/components/BalanceCallout";
 import { raidsOpen } from "@/lib/raids";
 import { useMemo, useState } from "react";
 import { Link } from "@/lib/router";
@@ -74,6 +75,8 @@ export default function Guidance() {
   return (
     <section className="flex flex-col gap-5" aria-labelledby="guidance-title">
       <h1 id="guidance-title" className="sr-only">Guidance</h1>
+
+      <BalanceCallout />
 
       {next ? (
         <div className="parch px-6 py-6 sm:px-7 flex flex-col gap-4">

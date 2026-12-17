@@ -1,3 +1,4 @@
+import { BalanceCallout } from "@/components/BalanceCallout";
 /**
  * Dressing room: your character as the Armory renders it, a paper doll of what you wear, and any recommended item
  * to try on, with what it does to your stats and estimated DPS. Presets put on a whole set at once.
@@ -134,6 +135,8 @@ export default function DressingRoom() {
         Your character as the Armory renders it, in the gear you wear now. Put on a recommended set or any single piece and see what it does to your stats and estimated DPS.
         Everything is ranked for a full-melee hunter with a pet: two one-handers, melee stats first. Two-handers are never offered, the gun is judged by its stats, and reputation rewards are left out.
       </PageTitle>
+
+      <BalanceCallout area="gear" />
 
       <div className="frame p-5 flex flex-col gap-4">
         <div className="flex gap-2 flex-wrap" role="group" aria-label="Outfit">

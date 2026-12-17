@@ -1,3 +1,4 @@
+import { BalanceCallout } from "@/components/BalanceCallout";
 import { useMemo, useState } from "react";
 import { useCharacter } from "@/lib/character";
 import { conColor } from "@/lib/level";
@@ -52,6 +53,8 @@ export default function Pets() {
         Every pet family, what its ability does at your level, and the single best beast to tame for how you play. Pets
         scale from your gear in Forever, so the family and its ability matter more than the beast's own stats.
       </PageTitle>
+
+      <BalanceCallout area="pet" />
 
       {!isHunter && (
         <div className="frame p-4 text-[15px] text-[#d9c79a]">Only hunters can tame pets. This page assumes a hunter; switch your class in the header to plan one.</div>

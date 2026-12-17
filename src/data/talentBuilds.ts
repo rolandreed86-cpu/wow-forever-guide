@@ -5,6 +5,9 @@
  * and the build at any level on the way: at level L you have spent the first L − 9 points.
  * Trees, ranks and text come from Talents Forever (src/lib/talents.ts); this file only adds advice.
  *
+ * Balance changes since (Blizzard hotfixes, 4 and 8 Dec 2026) are tracked in src/data/balance.json and shown per build on
+ * the Class changes page; talent notes below mention the ones that change how a talent plays.
+ *
  * Sources (read 23 Nov 2026):
  *  - Wowhead DPS tier list (updated 21 Nov 2026, "very early prediction"):
  *    https://www.wowhead.com/forever/guide/classes/tier-lists/dps-pve-rankings
@@ -47,7 +50,7 @@ export const TALENT_NOTES: Record<string, Record<string, TalentNote>> = {
     "Unleashed Fury": { category: "damage", overview: "15% more pet and hawk damage. The core of Beast Mastery damage, and worth it for Summon Hawk in melee builds." },
     "Improved Mend Pet": { category: "pet", overview: "Mend Pet also cleanses. Useful against poison and disease dungeons, otherwise skippable." },
     "Ferocity": { category: "damage", overview: "10% crit for your pet and hawks. Needed for Frenzy and a big chunk of pet damage." },
-    "Summon Hawk": { category: "damage", overview: "New 16-point talent: a hawk that keeps attacking for 18 seconds, sharing Arcane Shot's cooldown. Its damage scales with ranged attack power and with Unleashed Fury and Ferocity." },
+    "Summon Hawk": { category: "damage", overview: "New 16-point talent: a hawk that keeps attacking for 18 seconds, sharing Arcane Shot's cooldown. Its damage scales with ranged attack power and with Unleashed Fury and Ferocity. Cut about 25% on 4 Dec 2026, partly restored on 8 Dec." },
     "Spirit Bond": { category: "defence", overview: "Slow health regeneration for you and the pet. Saves eating between pulls when solo." },
     "Intimidation": { category: "control", overview: "A 3-second stun from your pet. Required to reach Bestial Wrath; also a strong PvP and interrupt tool." },
     "Bestial Discipline": { category: "mana", overview: "Pet gets more Focus and you keep half your mana regeneration while casting. Good in long fights." },
@@ -62,8 +65,8 @@ export const TALENT_NOTES: Record<string, Record<string, TalentNote>> = {
     "Careful Aim": { category: "damage", overview: "New in Forever: Intellect becomes attack power, 1 for 1 at 5/5. Makes Intellect as good as Agility on gear, so it is a top pick for every build." },
     "Rapid Killing": { category: "damage", overview: "Rapid Fire every 3 minutes, plus a 20% stronger next shot after a kill. Great for levelling and trash." },
     "Improved Arcane Shot": { category: "damage", overview: "Arcane Shot every 4.5 seconds. Strong in weaving builds that fire Arcane Shot between melee hits." },
-    "Lone Wolf": { category: "damage", overview: "20% more damage with no pet out. Only for the pet-less turret Marksmanship build." },
-    "Trueshot Aura": { category: "damage", overview: "Party-wide ranged attack power. Your raid only needs one hunter to have it." },
+    "Lone Wolf": { category: "damage", overview: "15% more damage with no pet out (20% until the 4 Dec 2026 hotfix). Only for the pet-less turret Marksmanship build." },
+    "Trueshot Aura": { category: "damage", overview: "Party-wide ranged attack power (90 at max rank since 4 Dec 2026, was 100). Your raid only needs one hunter to have it." },
     "Mortal Shots": { category: "damage", overview: "30% more crit damage on ranged abilities. Pairs with Lethal Attacks; needs Careful Aim maxed." },
     "Rapid Recuperation": { category: "mana", overview: "Serpent Sting keeps your mana regeneration going. Mana sustain for ranged-heavy builds." },
     "Barrage": { category: "damage", overview: "More Multi-Shot and Volley damage. Best for AoE and deep Marksmanship." },
@@ -86,7 +89,7 @@ export const TALENT_NOTES: Record<string, Record<string, TalentNote>> = {
     "Resourcefulness": { category: "mana", overview: "60% cheaper melee and traps, and crits keep mana regeneration going. This is what lets Survival weave melee without going out of mana." },
     "Expose Prey": { category: "damage", overview: "Attacks on a target with Hunter's Mark can light up Mongoose Bite. Keep Hunter's Mark on your target. Needed for Lacerating Strikes." },
     "Survivalist's Discipline": { category: "utility", overview: "Traps and Deterrence come back 40% sooner. PvP pick." },
-    "Strider Kick": { category: "damage", overview: "A full-weapon-damage kick on an 8-second cooldown. Use it on cooldown in melee range." },
+    "Strider Kick": { category: "damage", overview: "A full-weapon-damage kick on an 8-second cooldown. Since 4 Dec 2026 it shares that cooldown with Aimed Shot and Multi-Shot, so in melee use Strider Kick and save Multi-Shot for packs." },
     "Lightning Reflexes": { category: "damage", overview: "15% more Agility. Big damage for every Survival build." },
     "Lacerating Strikes": { category: "damage", overview: "31-point talent: Mongoose Bite adds a bleed for 40% of its damage. Guides disagree, because Mongoose Bite depends on random Expose Prey procs. Take it when you have the point." },
   },
