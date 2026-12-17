@@ -174,7 +174,7 @@ export function classify(text: string): BalanceKind {
     const now = lastNumber(was[1]);
     const old = lastNumber(was[2]);
     if (now !== null && old !== null && now !== old) {
-      const lowerBetter = LOWER_IS_BETTER.test(before) && !/damage taken|reduces damage/i.test(before);
+      const lowerBetter = LOWER_IS_BETTER.test(before) && !/damage taken|reduces damage|refund|restor|return/i.test(before);
       return (now > old) !== lowerBetter ? "buff" : "nerf";
     }
   }
@@ -350,6 +350,16 @@ export function mergeBalance(hotfix: BalanceEntry[], announced: BalanceEntry[]):
     out.push(a);
   }
   return sortEntries(out);
+}
+
+/**
+ * The hotfix post plus live changes from earlier syncs that Blizzard has since trimmed off the post (it drops its
+ * oldest dates as it grows). Only dates older than the post's oldest are kept, so a line Blizzard reworded stays single.
+ */
+export function keepTrimmed(previous: BalanceEntry[], hotfix: BalanceEntry[]): BalanceEntry[] {
+  if (!hotfix.length) return previous.filter((e) => e.status === "live");
+  const oldest = hotfix.reduce((m, e) => (e.date < m ? e.date : m), hotfix[0].date);
+  return [...hotfix, ...previous.filter((e) => e.status === "live" && e.source.kind === "hotfix" && e.date < oldest)];
 }
 
 const CLASS_ORDER = (c: BalanceClass | null) => (c ? BALANCE_CLASSES.indexOf(c) + 1 : 0);

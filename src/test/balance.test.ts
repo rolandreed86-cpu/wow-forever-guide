@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  classify, describeBalanceChanges, isTuningTitle, mergeBalance, parseBalancePost, parseDate, type BalanceSource,
+  classify, describeBalanceChanges, isTuningTitle, keepTrimmed, mergeBalance, parseBalancePost, parseDate, type BalanceSource,
 } from "@/lib/balance";
 import { hunterImpact, yourRecentChanges, YOUR_BUILD_ID } from "@/lib/balanceImpact";
 
@@ -157,6 +157,7 @@ describe("buff or nerf", () => {
     expect(classify("Improved Righteous Fury now reduces damage taken while Righteous Fury is active by 4/8/12% (was 3/6/9%).")).toBe("buff");
     expect(classify("Fixed an issue where Volley was activating procs.")).toBe("fix");
     expect(find(/Stormstrike/).kind).toBe("nerf");
+    expect(classify("Illumination: Percentage of base mana cost refunded by this talent increased to 70% (was 50%).")).toBe("buff");
   });
 });
 
@@ -171,6 +172,14 @@ describe("announcements", () => {
     expect(merged.find((e) => /Arcane Shot reduced/.test(e.text))!.status).toBe("live");
     expect(merged.find((e) => /Raptor Strike/.test(e.text))).toMatchObject({ status: "announced", date: "2026-12-10" });
     expect(merged[0].date).toBe("2026-12-10");
+  });
+
+  it("keeps changes Blizzard trimmed off the hotfix post, but not reworded lines still in range", () => {
+    const old = parseBalancePost(`<p><strong>November 5, 2026</strong></p><p><strong>Classes</strong></p><ul><li><strong>Mage</strong><ul><li>Frostbolt damage increased by 5%.</li></ul></li></ul>`, HOTFIX_SRC, "2026-11-05");
+    const reworded = { ...find(/Mend Pet/), id: "x", text: "Mend Pet heals more." };
+    const kept = keepTrimmed([...old, reworded], entries);
+    expect(kept).toHaveLength(entries.length + 1);
+    expect(kept.some((e) => /Frostbolt/.test(e.text))).toBe(true);
   });
 
   it("recognises blue tuning post titles", () => {

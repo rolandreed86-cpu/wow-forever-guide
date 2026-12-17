@@ -12,14 +12,14 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import {
-  balanceFingerprint, describeBalanceChanges, FORUM, HOTFIX_TOPIC_ID, isTuningTitle, mergeBalance, parseBalancePost, topicJsonUrl, topicUrl,
+  balanceFingerprint, describeBalanceChanges, FORUM, HOTFIX_TOPIC_ID, isTuningTitle, keepTrimmed, mergeBalance, parseBalancePost, topicJsonUrl, topicUrl,
   type BalanceEntry, type BalanceFile,
 } from "../src/lib/balance.ts";
 
 const OUT = "src/data/balance.json";
 const UA = { "User-Agent": "wayfarers-almanac-sync/1.0 (personal game guide)", Accept: "application/json" };
-/** WoW Forever forums: General Discussion, Bug Report, and the beta forum Blizzard used for development notes. */
-const FOREVER_CATEGORIES = [347, 352, 349];
+/** WoW Forever forums: General Discussion and Bug Report. */
+const FOREVER_CATEGORIES = [347, 352];
 /** How many "latest" pages of each forum to scan for new blue tuning posts (30 topics a page). */
 const PAGES = 4;
 /** Blizzard staff group id on the forums (posters' primary_group_id). */
@@ -102,7 +102,8 @@ for (const a of known.values()) {
   await sleep(800);
 }
 
-const entries = mergeBalance(hotfix, announced);
+// Blizzard trims the oldest dates off the hotfix post as it grows, so keep live changes we already have.
+const entries = mergeBalance(keepTrimmed(previous.entries, hotfix), announced);
 const next: BalanceFile = { fetchedAt: new Date().toISOString(), announcements: announcements.sort((x, y) => y.date.localeCompare(x.date)), entries };
 
 if (balanceFingerprint(previous) === balanceFingerprint(next)) {

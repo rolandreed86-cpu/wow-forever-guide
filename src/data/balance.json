@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-09T11:58:07.932Z",
+  "fetchedAt": "2026-12-17T21:37:00.907Z",
   "announcements": [
     {
       "id": 2438971,
@@ -22,6 +22,558 @@
   ],
   "entries": [
     {
+      "id": "2026-12-16-warrior-1h5ryci",
+      "date": "2026-12-16",
+      "status": "live",
+      "cls": "Warrior",
+      "spec": null,
+      "section": "Classes",
+      "kind": "fix",
+      "text": "Fixed an issue with the Fury Warrior Enrage talent not granting the correct damage increase from the Warrior being hit with a critical strike.",
+      "notes": [],
+      "source": {
+        "kind": "hotfix",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
+      }
+    },
+    {
+      "id": "2026-12-15-paladin-1nhy8y9",
+      "date": "2026-12-15",
+      "status": "live",
+      "cls": "Paladin",
+      "spec": null,
+      "section": "Classes",
+      "kind": "buff",
+      "text": "Holy Shock base healing before spell power increased by 100%.",
+      "notes": [],
+      "source": {
+        "kind": "hotfix",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
+      }
+    },
+    {
+      "id": "2026-12-15-paladin-r2gdhd",
+      "date": "2026-12-15",
+      "status": "live",
+      "cls": "Paladin",
+      "spec": null,
+      "section": "Classes",
+      "kind": "buff",
+      "text": "Oath of Light bonus to Holy Shock increased by 74%.",
+      "notes": [
+        "This makes the bonus at max level 600 (was 345)."
+      ],
+      "source": {
+        "kind": "hotfix",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
+      }
+    },
+    {
+      "id": "2026-12-15-paladin-11c5i2x",
+      "date": "2026-12-15",
+      "status": "live",
+      "cls": "Paladin",
+      "spec": null,
+      "section": "Classes",
+      "kind": "buff",
+      "text": "Bonus to Flash of Light increased by 100%.",
+      "notes": [
+        "This makes the bonus at max level 350 (was 175)."
+      ],
+      "source": {
+        "kind": "hotfix",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
+      }
+    },
+    {
+      "id": "2026-12-15-paladin-rkzx89",
+      "date": "2026-12-15",
+      "status": "live",
+      "cls": "Paladin",
+      "spec": null,
+      "section": "Classes",
+      "kind": "change",
+      "text": "Oath of Light no longer has a Mana cost.",
+      "notes": [],
+      "source": {
+        "kind": "hotfix",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
+      }
+    },
+    {
+      "id": "2026-12-15-paladin-no6z9w",
+      "date": "2026-12-15",
+      "status": "live",
+      "cls": "Paladin",
+      "spec": null,
+      "section": "Classes",
+      "kind": "buff",
+      "text": "Infusion of Light no longer has charges and now decreases the cast time of Holy Light by 1 second for the full 15 seconds.",
+      "notes": [],
+      "source": {
+        "kind": "hotfix",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
+      }
+    },
+    {
+      "id": "2026-12-15-paladin-sbe6my",
+      "date": "2026-12-15",
+      "status": "live",
+      "cls": "Paladin",
+      "spec": null,
+      "section": "Classes",
+      "kind": "buff",
+      "text": "Illumination: Percentage of base mana cost refunded by this talent increased to 70% (was 50%).",
+      "notes": [],
+      "source": {
+        "kind": "hotfix",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
+      }
+    },
+    {
+      "id": "2026-12-15-paladin-t8ctt9",
+      "date": "2026-12-15",
+      "status": "live",
+      "cls": "Paladin",
+      "spec": null,
+      "section": "Classes",
+      "kind": "buff",
+      "text": "Light's Vigil (all ranks) mana cost reduced by 20%.",
+      "notes": [],
+      "source": {
+        "kind": "hotfix",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
+      }
+    },
+    {
+      "id": "2026-12-15-priest-1oqam40",
+      "date": "2026-12-15",
+      "status": "live",
+      "cls": "Priest",
+      "spec": null,
+      "section": "Classes",
+      "kind": "buff",
+      "text": "Soul Warding: The Mana discount to Power Word: Shield from this talent has been increased to 60% (was 15%).",
+      "notes": [],
+      "source": {
+        "kind": "hotfix",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
+      }
+    },
+    {
+      "id": "2026-12-15-priest-12p9u5l",
+      "date": "2026-12-15",
+      "status": "live",
+      "cls": "Priest",
+      "spec": null,
+      "section": "Classes",
+      "kind": "buff",
+      "text": "Penance: Base points of healing from this spell have been increased by 100%.",
+      "notes": [],
+      "source": {
+        "kind": "hotfix",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
+      }
+    },
+    {
+      "id": "2026-12-15-priest-1gbgczl",
+      "date": "2026-12-15",
+      "status": "live",
+      "cls": "Priest",
+      "spec": null,
+      "section": "Classes",
+      "kind": "buff",
+      "text": "Power Infusion: This talent now also always applies its effect to the Priest as well as the Priest s target.",
+      "notes": [],
+      "source": {
+        "kind": "hotfix",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
+      }
+    },
+    {
+      "id": "2026-12-15-priest-eu47p1",
+      "date": "2026-12-15",
+      "status": "live",
+      "cls": "Priest",
+      "spec": null,
+      "section": "Classes",
+      "kind": "change",
+      "text": "Power Word: Shield: This ability now benefits from Power Infusion.",
+      "notes": [],
+      "source": {
+        "kind": "hotfix",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
+      }
+    },
+    {
+      "id": "2026-12-15-shaman-3rtp42",
+      "date": "2026-12-15",
+      "status": "live",
+      "cls": "Shaman",
+      "spec": null,
+      "section": "Classes",
+      "kind": "buff",
+      "text": "Riptide cooldown reduced to 8 seconds (was 12). Benefit from spell power increased to 20% per tick (was 10%).",
+      "notes": [],
+      "source": {
+        "kind": "hotfix",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
+      }
+    },
+    {
+      "id": "2026-12-15-shaman-1me4ptr",
+      "date": "2026-12-15",
+      "status": "live",
+      "cls": "Shaman",
+      "spec": null,
+      "section": "Classes",
+      "kind": "change",
+      "text": "Riptide now has an initial tick on application.",
+      "notes": [],
+      "source": {
+        "kind": "hotfix",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
+      }
+    },
+    {
+      "id": "2026-12-15-shaman-3wup2y",
+      "date": "2026-12-15",
+      "status": "live",
+      "cls": "Shaman",
+      "spec": null,
+      "section": "Classes",
+      "kind": "buff",
+      "text": "Riptide's bonus to Chain Heal is increased to 50% (was 25%).",
+      "notes": [],
+      "source": {
+        "kind": "hotfix",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
+      }
+    },
+    {
+      "id": "2026-12-15-shaman-4a38j6",
+      "date": "2026-12-15",
+      "status": "live",
+      "cls": "Shaman",
+      "spec": null,
+      "section": "Classes",
+      "kind": "buff",
+      "text": "Purification now also reduces the cast time of Healing Wave and Chain Heal by 0.1/0.2/0.3/0.4/0.5 seconds.",
+      "notes": [],
+      "source": {
+        "kind": "hotfix",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
+      }
+    },
+    {
+      "id": "2026-12-15-shaman-11voqid",
+      "date": "2026-12-15",
+      "status": "live",
+      "cls": "Shaman",
+      "spec": null,
+      "section": "Classes",
+      "kind": "nerf",
+      "text": "Tidal Focus now reduces the mana cost of healing spells by 2/4/6/8/10% (was 1/2/3/4/5%).",
+      "notes": [],
+      "source": {
+        "kind": "hotfix",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
+      }
+    },
+    {
+      "id": "2026-12-15-shaman-lp0ohx",
+      "date": "2026-12-15",
+      "status": "live",
+      "cls": "Shaman",
+      "spec": null,
+      "section": "Classes",
+      "kind": "buff",
+      "text": "Mana Tide Totem (all ranks) now grants 25% increased Mana.",
+      "notes": [],
+      "source": {
+        "kind": "hotfix",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
+      }
+    },
+    {
+      "id": "2026-12-15-warrior-3k5x9y",
+      "date": "2026-12-15",
+      "status": "live",
+      "cls": "Warrior",
+      "spec": "Arms",
+      "section": "Classes",
+      "kind": "change",
+      "text": "Spearing Strike now generates 15 Rage (was a cost of 15 Rage).",
+      "notes": [],
+      "source": {
+        "kind": "hotfix",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
+      }
+    },
+    {
+      "id": "2026-12-15-warrior-ncxol0",
+      "date": "2026-12-15",
+      "status": "live",
+      "cls": "Warrior",
+      "spec": "Arms",
+      "section": "Classes",
+      "kind": "buff",
+      "text": "Spearing Strike now has a 15 second cooldown (was 20 seconds).",
+      "notes": [],
+      "source": {
+        "kind": "hotfix",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
+      }
+    },
+    {
+      "id": "2026-12-15-warrior-1gboxd0",
+      "date": "2026-12-15",
+      "status": "live",
+      "cls": "Warrior",
+      "spec": "Arms",
+      "section": "Classes",
+      "kind": "buff",
+      "text": "Spearing Strike now also deals its increased damage against targets that have an active Physical damage Absorb (e.g. Ice Barrier, Mana Shield, Power Word: Shield, and Templar's Bulwark).",
+      "notes": [],
+      "source": {
+        "kind": "hotfix",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
+      }
+    },
+    {
+      "id": "2026-12-15-warrior-1ju53d8",
+      "date": "2026-12-15",
+      "status": "live",
+      "cls": "Warrior",
+      "spec": "Arms",
+      "section": "Classes",
+      "kind": "buff",
+      "text": "Mortal Strike now deals 150% Weapon damage (Was 100%).",
+      "notes": [],
+      "source": {
+        "kind": "hotfix",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
+      }
+    },
+    {
+      "id": "2026-12-15-warrior-10yj6hi",
+      "date": "2026-12-15",
+      "status": "live",
+      "cls": "Warrior",
+      "spec": "Fury",
+      "section": "Classes",
+      "kind": "buff",
+      "text": "Enrage now gives you a 30% chance to deal 2/4/6/8/10% increased Physical damage after being the victim of any damaging attack and a 100% chance to deal 5/10/15/20/25% increased Physical damage after being the victim of a Critical Strike. Lasts 12 seconds.",
+      "notes": [
+        "Enrage from being critically struck is only overwritten by the weaker Enrage if the remaining duration is less than 3 seconds. This is to prevent a situation where a Warrior gets a 25% increase and then immediately overwrites it with a 10% increase."
+      ],
+      "source": {
+        "kind": "hotfix",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
+      }
+    },
+    {
+      "id": "2026-12-15-warrior-m4m85w",
+      "date": "2026-12-15",
+      "status": "live",
+      "cls": "Warrior",
+      "spec": "Protection",
+      "section": "Classes",
+      "kind": "change",
+      "text": "Iron Will changed to a 3-point talent granting 5/10/15% duration reduction to Fear and Stun effects (was a 5-point talent granting 3/6/9/12/15% duration reduction).",
+      "notes": [],
+      "source": {
+        "kind": "hotfix",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
+      }
+    },
+    {
+      "id": "2026-12-14-mage-18c65w9",
+      "date": "2026-12-14",
+      "status": "live",
+      "cls": "Mage",
+      "spec": null,
+      "section": "Classes",
+      "kind": "change",
+      "text": "Winter's Chill's chance to apply with Frostbolt is based on the cast time of the Frostbolt spell compared to the maximum cast time of Frostbolt.",
+      "notes": [
+        "This means that a 1-second cast Frostbolt has a 40% chance to apply Winter's Chill if talented into Improved Frostbolt, and a 1.5-second cast Frostbolt has a 50% chance to apply Winter's Chill if not talented into Improved Frostbolt. This should cause the average time to 5 stacks of Winter's Chill to be the same as casting 5 maximum rank Frostbolts, regardless of which rank of Frostbolt is being cast."
+      ],
+      "source": {
+        "kind": "hotfix",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
+      }
+    },
+    {
+      "id": "2026-12-11-mage-1vwxbu1",
+      "date": "2026-12-11",
+      "status": "live",
+      "cls": "Mage",
+      "spec": null,
+      "section": "Classes",
+      "kind": "buff",
+      "text": "Ice Barrier base points of Ranks 1 and 2 increased by 20% and Rank 3 by 10%. Rank 4 unchanged.",
+      "notes": [],
+      "source": {
+        "kind": "hotfix",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
+      }
+    },
+    {
+      "id": "2026-12-11-mage-121wbgx",
+      "date": "2026-12-11",
+      "status": "live",
+      "cls": "Mage",
+      "spec": null,
+      "section": "Classes",
+      "kind": "buff",
+      "text": "Mana Shield base points of Ranks 1-4 increased by 20% and Rank 5 by 8%. Rank 6 unchanged.",
+      "notes": [],
+      "source": {
+        "kind": "hotfix",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
+      }
+    },
+    {
+      "id": "2026-12-11-mage-1vufz1s",
+      "date": "2026-12-11",
+      "status": "live",
+      "cls": "Mage",
+      "spec": null,
+      "section": "Classes",
+      "kind": "buff",
+      "text": "Fire Ward and Frost Ward base points of Ranks 1-3 increased by 30% and Rank 4 by 15%. Rank 5 unchanged.",
+      "notes": [],
+      "source": {
+        "kind": "hotfix",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
+      }
+    },
+    {
+      "id": "2026-12-11-priest-w8ahue",
+      "date": "2026-12-11",
+      "status": "live",
+      "cls": "Priest",
+      "spec": null,
+      "section": "Classes",
+      "kind": "buff",
+      "text": "Power Word: Shield base points of Ranks 1-6 increased by 30%, Rank 7 increased 20%, Rank 8 by 15%, and Rank 9 by 7%. Rank 10 unchanged.",
+      "notes": [],
+      "source": {
+        "kind": "hotfix",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
+      }
+    },
+    {
+      "id": "2026-12-11-warlock-1ty4a3s",
+      "date": "2026-12-11",
+      "status": "live",
+      "cls": "Warlock",
+      "spec": null,
+      "section": "Classes",
+      "kind": "buff",
+      "text": "Drain Life base points of Ranks 1-4 increased by 20% and Rank 5 by 9%. Rank 6 unchanged.",
+      "notes": [],
+      "source": {
+        "kind": "hotfix",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
+      }
+    },
+    {
+      "id": "2026-12-10-hunter-16pkglt",
+      "date": "2026-12-10",
+      "status": "live",
+      "cls": "Hunter",
+      "spec": null,
+      "section": "Classes",
+      "kind": "fix",
+      "text": "Fixed an issue where Explosive Trap was not hitting consistently on targets.",
+      "notes": [],
+      "source": {
+        "kind": "hotfix",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
+      }
+    },
+    {
+      "id": "2026-12-10-hunter-11le897",
+      "date": "2026-12-10",
+      "status": "live",
+      "cls": "Hunter",
+      "spec": null,
+      "section": "Classes",
+      "kind": "fix",
+      "text": "Fixed an issue where Explosive Trap was not able to be present on targets by multiple Hunters at the same time.",
+      "notes": [],
+      "source": {
+        "kind": "hotfix",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
+      }
+    },
+    {
+      "id": "2026-12-10-hunter-1qhi9mm",
+      "date": "2026-12-10",
+      "status": "live",
+      "cls": "Hunter",
+      "spec": null,
+      "section": "Classes",
+      "kind": "fix",
+      "text": "Fixed an issue where Explosive Trap was not activating Entrapment.",
+      "notes": [],
+      "source": {
+        "kind": "hotfix",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
+      }
+    },
+    {
+      "id": "2026-12-10-hunter-1i45z5c",
+      "date": "2026-12-10",
+      "status": "live",
+      "cls": "Hunter",
+      "spec": null,
+      "section": "Classes",
+      "kind": "fix",
+      "text": "Fixed an issue where Frost Trap was not able to be present on targets by multiple Hunters at the same time.",
+      "notes": [],
+      "source": {
+        "kind": "hotfix",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
+        "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
+      }
+    },
+    {
       "id": "2026-12-08-hunter-53bs2h",
       "date": "2026-12-08",
       "status": "live",
@@ -33,7 +585,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -49,7 +601,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -67,7 +619,7 @@
       ],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -83,7 +635,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -99,7 +651,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -115,7 +667,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -131,7 +683,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -147,7 +699,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -165,7 +717,7 @@
       ],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -181,7 +733,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -197,7 +749,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -213,7 +765,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -229,7 +781,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -245,7 +797,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -261,7 +813,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -277,7 +829,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -293,7 +845,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -309,7 +861,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -325,7 +877,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -341,7 +893,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -359,7 +911,7 @@
       ],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -375,7 +927,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -391,7 +943,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -407,7 +959,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -423,7 +975,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -439,7 +991,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -455,7 +1007,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -473,7 +1025,7 @@
       ],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -489,7 +1041,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -505,7 +1057,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -521,7 +1073,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -537,7 +1089,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -553,7 +1105,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -569,7 +1121,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -585,7 +1137,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -601,7 +1153,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -617,7 +1169,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -633,7 +1185,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -649,7 +1201,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -665,7 +1217,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -681,7 +1233,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -697,7 +1249,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -713,7 +1265,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -731,7 +1283,7 @@
       ],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -747,7 +1299,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -763,7 +1315,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -779,7 +1331,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -795,7 +1347,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -811,7 +1363,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -829,7 +1381,7 @@
       ],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -845,7 +1397,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -861,7 +1413,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -877,7 +1429,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -893,7 +1445,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -909,7 +1461,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -925,7 +1477,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -941,7 +1493,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -957,7 +1509,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -973,7 +1525,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -989,7 +1541,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1005,7 +1557,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1021,7 +1573,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1037,7 +1589,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1053,7 +1605,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1069,7 +1621,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1087,7 +1639,7 @@
       ],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1103,7 +1655,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1119,7 +1671,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1135,7 +1687,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1151,7 +1703,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1169,7 +1721,7 @@
       ],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1185,7 +1737,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1201,7 +1753,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1217,7 +1769,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1233,7 +1785,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1249,7 +1801,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1265,7 +1817,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1281,7 +1833,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1297,7 +1849,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1313,7 +1865,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1329,7 +1881,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1345,7 +1897,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1361,7 +1913,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1377,7 +1929,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1393,7 +1945,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1409,7 +1961,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1425,7 +1977,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1441,7 +1993,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1457,7 +2009,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1473,7 +2025,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1489,7 +2041,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1505,7 +2057,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1521,7 +2073,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1537,7 +2089,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1553,7 +2105,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1569,7 +2121,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1585,7 +2137,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1601,7 +2153,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1617,7 +2169,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1633,7 +2185,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1649,7 +2201,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1665,7 +2217,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1681,7 +2233,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1697,7 +2249,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1713,7 +2265,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1729,7 +2281,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1745,7 +2297,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1761,7 +2313,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1777,7 +2329,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1793,7 +2345,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1809,7 +2361,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1825,7 +2377,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1841,7 +2393,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1859,7 +2411,7 @@
       ],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1875,7 +2427,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1891,7 +2443,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1907,7 +2459,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1923,7 +2475,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1939,7 +2491,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1957,7 +2509,7 @@
       ],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1973,7 +2525,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -1989,7 +2541,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2005,7 +2557,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2021,7 +2573,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2037,7 +2589,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2053,7 +2605,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2069,7 +2621,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2085,7 +2637,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2101,7 +2653,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2117,7 +2669,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2133,7 +2685,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2149,7 +2701,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2165,7 +2717,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2181,7 +2733,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2197,7 +2749,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2213,7 +2765,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2229,7 +2781,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2245,7 +2797,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2263,7 +2815,7 @@
       ],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2279,7 +2831,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2297,7 +2849,7 @@
       ],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2313,7 +2865,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2329,7 +2881,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2345,7 +2897,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2361,7 +2913,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2377,7 +2929,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2393,7 +2945,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2409,7 +2961,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2425,7 +2977,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2441,7 +2993,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2457,7 +3009,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2473,7 +3025,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2489,7 +3041,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2505,7 +3057,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2523,7 +3075,7 @@
       ],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2539,7 +3091,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2555,7 +3107,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2571,7 +3123,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2587,7 +3139,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2603,7 +3155,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2619,7 +3171,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2637,7 +3189,7 @@
       ],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2655,7 +3207,7 @@
       ],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2673,7 +3225,7 @@
       ],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2691,7 +3243,7 @@
       ],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2709,7 +3261,7 @@
       ],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2725,7 +3277,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2741,7 +3293,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2757,7 +3309,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2773,7 +3325,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2789,7 +3341,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2805,7 +3357,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2823,7 +3375,7 @@
       ],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2841,7 +3393,7 @@
       ],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2859,7 +3411,7 @@
       ],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2877,7 +3429,7 @@
       ],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2893,7 +3445,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
@@ -2909,7 +3461,7 @@
       "notes": [],
       "source": {
         "kind": "hotfix",
-        "title": "WoW: Forever Hotfixes - December 8, 2026",
+        "title": "WoW: Forever Hotfixes - December 16, 2026",
         "url": "https://us.forums.blizzard.com/en/wow/t/2403040"
       }
     },
