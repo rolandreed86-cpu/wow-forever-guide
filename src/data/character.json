@@ -5,14 +5,14 @@
     "className": "Hunter",
     "classId": "hunter",
     "race": "Human",
-    "level": 48,
+    "level": 50,
     "faction": "alliance",
     "guild": null,
-    "itemLevel": 44,
+    "itemLevel": 49,
     "talents": {
       "Beast Mastery": 7,
       "Marksmanship": 5,
-      "Survival": 27
+      "Survival": 29
     },
     "equipment": [
       {
@@ -41,9 +41,15 @@
       },
       {
         "slot": "Chest",
-        "id": 274639,
-        "name": "Sacrificial Chain Vest",
+        "id": 276739,
+        "name": "Cutthroat Chestguard",
         "quality": "rare"
+      },
+      {
+        "slot": "Waist",
+        "id": 21312,
+        "name": "Belt of the Den Watcher",
+        "quality": "uncommon"
       },
       {
         "slot": "Shirt",
@@ -52,15 +58,9 @@
         "quality": "common"
       },
       {
-        "slot": "Tabard",
-        "id": 5976,
-        "name": "Guild Tabard",
-        "quality": "common"
-      },
-      {
         "slot": "Wrist",
-        "id": 272186,
-        "name": "Overgrown Cuffs",
+        "id": 17714,
+        "name": "Bracers of the Stone Princess",
         "quality": "rare"
       },
       {
@@ -70,21 +70,15 @@
         "quality": "rare"
       },
       {
-        "slot": "Waist",
-        "id": 286658,
-        "name": "Umbral Scaled Belt",
-        "quality": "rare"
-      },
-      {
         "slot": "Legs",
-        "id": 10330,
-        "name": "Scarlet Leggings",
+        "id": 276746,
+        "name": "Defias Enforcer's Legguards",
         "quality": "rare"
       },
       {
         "slot": "Feet",
-        "id": 19509,
-        "name": "Dusty Mail Boots",
+        "id": 287021,
+        "name": "Defias Enforcer's Prowlers",
         "quality": "rare"
       },
       {
@@ -95,8 +89,8 @@
       },
       {
         "slot": "Finger",
-        "id": 11118,
-        "name": "Archaedic Stone of the Beast",
+        "id": 276734,
+        "name": "Wrex's Pinky Ring",
         "quality": "rare"
       },
       {
@@ -107,120 +101,37 @@
       },
       {
         "slot": "Trinket",
-        "id": 280766,
-        "name": "Satchel of Potions",
+        "id": 10455,
+        "name": "Chained Essence of Eranikus",
         "quality": "uncommon"
       },
       {
         "slot": "Main hand",
-        "id": 17705,
-        "name": "Thrash Blade",
-        "quality": "rare"
-      },
-      {
-        "slot": "Off hand",
-        "id": 17738,
-        "name": "Claw of Celebras",
+        "id": 279474,
+        "name": "Dustwallow Dirk",
         "quality": "rare"
       },
       {
         "slot": "Ranged",
-        "id": 9412,
-        "name": "Galgann's Fireblaster",
+        "id": 17717,
+        "name": "Megashot Rifle",
         "quality": "rare"
       },
       {
-        "slot": "Ammo",
-        "id": 11284,
-        "name": "Accurate Slugs",
-        "quality": "common"
+        "slot": "Off hand",
+        "id": 276738,
+        "name": "Katerina's Shanker",
+        "quality": "rare"
       }
     ],
-    "lastSeen": "2026-12-11T18:39:39.093Z",
+    "lastSeen": "2026-12-22T10:32:40.784Z",
     "spec": {
       "name": "Survival",
-      "points": 39
+      "points": 41
     },
-    "talentRanks": {
-      "Deadly Aspects": 5,
-      "Focused Fire": 2,
-      "Lethal Attacks": 5,
-      "Improved Tracking": 5,
-      "Savage Strikes": 2,
-      "Survivalist": 3,
-      "Clever Traps": 1,
-      "Surefooted": 3,
-      "Deterrence": 1,
-      "Predator's Edge": 5,
-      "Resourcefulness": 2,
-      "Expose Prey": 2,
-      "Strider Kick": 1,
-      "Lightning Reflexes": 2
-    },
-    "sheet": {
-      "strength": 71,
-      "agility": 132,
-      "stamina": 169,
-      "intellect": 69,
-      "spirit": 80,
-      "base": {
-        "strength": 46,
-        "agility": 95,
-        "stamina": 73,
-        "intellect": 51,
-        "spirit": 57
-      },
-      "health": 3403,
-      "mana": 2115,
-      "meleeAp": 449,
-      "mainHand": {
-        "min": 153,
-        "max": 211,
-        "speed": 2.7
-      },
-      "offHand": {
-        "min": 76,
-        "max": 104,
-        "speed": 1.8
-      },
-      "meleeCrit": 10.19,
-      "meleeHit": 3,
-      "rangedAp": 510,
-      "ranged": {
-        "min": 173,
-        "max": 214,
-        "speed": null
-      },
-      "rangedCrit": 9.83,
-      "rangedHit": 3,
-      "rangedHaste": 10,
-      "armor": 1895,
-      "dodge": 6.15,
-      "parry": 4.68
-    },
-    "weapons": {
-      "mainHand": {
-        "id": 17705,
-        "name": "Thrash Blade",
-        "min": 66,
-        "max": 124,
-        "speed": 2.7
-      },
-      "offHand": {
-        "id": 17738,
-        "name": "Claw of Celebras",
-        "min": 43,
-        "max": 81,
-        "speed": 1.8
-      },
-      "ranged": {
-        "id": 9412,
-        "name": "Galgann's Fireblaster",
-        "min": 44,
-        "max": 84,
-        "speed": 2.6
-      }
-    },
+    "talentRanks": null,
+    "sheet": null,
+    "weapons": null,
     "itemData": [
       {
         "id": 273840,
@@ -289,42 +200,6 @@
         "icon": "inv_misc_cape_15",
         "droppedBy": "Primeval Elemental",
         "dropChance": 32.96
-      },
-      {
-        "id": 274639,
-        "name": "Sacrificial Chain Vest",
-        "quality": "rare",
-        "itemLevel": 47,
-        "req": 42,
-        "itemClass": "Armor",
-        "subclass": "Mail",
-        "slot": "Chest",
-        "classMask": 0,
-        "bind": "BoP",
-        "unique": false,
-        "speed": null,
-        "minDmg": null,
-        "maxDmg": null,
-        "dps": null,
-        "armor": 284,
-        "stats": {
-          "intellect": 6,
-          "spirit": 16,
-          "attack_power": 34
-        },
-        "effects": "Equip: +34 Attack Power.",
-        "set": null,
-        "description": null,
-        "sellPrice": null,
-        "source": "Drop: Theka the Martyr (29.47%)",
-        "sourceTypes": [
-          "drop"
-        ],
-        "rep": null,
-        "startsQuest": null,
-        "icon": "inv_chest_plate12",
-        "droppedBy": "Theka the Martyr",
-        "dropChance": 29.47
       },
       {
         "id": 274959,
@@ -429,44 +304,9 @@
         "icon": "inv_shoulder_08",
         "droppedBy": "The Questioner",
         "dropChance": 31.33
-      },
-      {
-        "id": 286658,
-        "name": "Umbral Scaled Belt",
-        "quality": "rare",
-        "itemLevel": 40,
-        "req": 35,
-        "itemClass": "Armor",
-        "subclass": "Mail",
-        "slot": "Waist",
-        "classMask": 0,
-        "bind": "BoP",
-        "unique": false,
-        "speed": null,
-        "minDmg": null,
-        "maxDmg": null,
-        "dps": null,
-        "armor": 143,
-        "stats": {
-          "intellect": 12,
-          "attack_power": 14
-        },
-        "effects": "Equip: +14 Attack Power. Equip: +17 Attack Power against Elementals.",
-        "set": null,
-        "description": null,
-        "sellPrice": null,
-        "source": "Drop: Umbra (46.68%)",
-        "sourceTypes": [
-          "drop"
-        ],
-        "rep": null,
-        "startsQuest": null,
-        "icon": "inv_belt_30",
-        "droppedBy": "Umbra",
-        "dropChance": 46.68
       }
     ],
-    "gearFrom": "2026-12-11T18:39:39.093Z",
+    "gearFrom": "2026-12-22T10:32:40.784Z",
     "region": "EU",
     "professions": {},
     "professionMax": {},
@@ -481,7 +321,7 @@
         "url": "https://battlepost.net/en/eu/armory/kurt-barren"
       }
     ],
-    "syncedAt": "2026-12-12T03:39:39.093Z"
+    "syncedAt": "2026-12-23T03:39:44.118Z"
   },
   "history": [
     {
@@ -547,6 +387,11 @@
     {
       "date": "2026-12-11",
       "level": 48,
+      "professions": {}
+    },
+    {
+      "date": "2026-12-23",
+      "level": 50,
       "professions": {}
     }
   ]
