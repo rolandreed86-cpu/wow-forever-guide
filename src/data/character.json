@@ -5,7 +5,7 @@
     "className": "Hunter",
     "classId": "hunter",
     "race": "Human",
-    "level": 50,
+    "level": 52,
     "faction": "alliance",
     "guild": null,
     "itemLevel": 49,
@@ -321,7 +321,7 @@
         "url": "https://battlepost.net/en/eu/armory/kurt-barren"
       }
     ],
-    "syncedAt": "2026-12-23T03:39:44.118Z"
+    "syncedAt": "2026-12-25T03:39:38.322Z"
   },
   "history": [
     {
@@ -392,6 +392,11 @@
     {
       "date": "2026-12-23",
       "level": 50,
+      "professions": {}
+    },
+    {
+      "date": "2026-12-25",
+      "level": 52,
       "professions": {}
     }
   ]
