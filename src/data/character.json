@@ -8,24 +8,24 @@
     "level": 52,
     "faction": "alliance",
     "guild": null,
-    "itemLevel": 49,
+    "itemLevel": 51,
     "talents": {
       "Beast Mastery": 7,
       "Marksmanship": 5,
-      "Survival": 29
+      "Survival": 31
     },
     "equipment": [
       {
         "slot": "Head",
-        "id": 274959,
-        "name": "Farholde Horns",
-        "quality": "uncommon"
+        "id": 9479,
+        "name": "Embrace of the Lycan",
+        "quality": "rare"
       },
       {
         "slot": "Neck",
-        "id": 275004,
-        "name": "Chain of the Corruptor",
-        "quality": "rare"
+        "id": 12034,
+        "name": "Marble Necklace",
+        "quality": "uncommon"
       },
       {
         "slot": "Shoulder",
@@ -95,8 +95,8 @@
       },
       {
         "slot": "Trinket",
-        "id": 273840,
-        "name": "Cursed Murloc Eye",
+        "id": 19991,
+        "name": "Devilsaur Eye",
         "quality": "rare"
       },
       {
@@ -107,9 +107,9 @@
       },
       {
         "slot": "Main hand",
-        "id": 279474,
-        "name": "Dustwallow Dirk",
-        "quality": "rare"
+        "id": 809,
+        "name": "Bloodrazor",
+        "quality": "epic"
       },
       {
         "slot": "Ranged",
@@ -119,52 +119,20 @@
       },
       {
         "slot": "Off hand",
-        "id": 276738,
-        "name": "Katerina's Shanker",
+        "id": 279474,
+        "name": "Dustwallow Dirk",
         "quality": "rare"
       }
     ],
-    "lastSeen": "2026-12-22T10:32:40.784Z",
+    "lastSeen": "2026-12-25T11:34:42.357Z",
     "spec": {
       "name": "Survival",
-      "points": 41
+      "points": 43
     },
     "talentRanks": null,
     "sheet": null,
     "weapons": null,
     "itemData": [
-      {
-        "id": 273840,
-        "name": "Cursed Murloc Eye",
-        "quality": "rare",
-        "itemLevel": 29,
-        "req": 24,
-        "itemClass": "Armor",
-        "subclass": "",
-        "slot": "Trinket",
-        "classMask": 0,
-        "bind": "BoP",
-        "unique": true,
-        "speed": null,
-        "minDmg": null,
-        "maxDmg": null,
-        "dps": null,
-        "armor": null,
-        "stats": {},
-        "effects": "Equip: Spells and attacks deal 2 Shadow damage. Deals 4 times as much damage to Murlocs.",
-        "set": null,
-        "description": null,
-        "sellPrice": null,
-        "source": "Drop: Gelihast (31.4%)",
-        "sourceTypes": [
-          "drop"
-        ],
-        "rep": null,
-        "startsQuest": null,
-        "icon": "spell_shadow_evileye",
-        "droppedBy": "Gelihast",
-        "dropChance": 31.4
-      },
       {
         "id": 274612,
         "name": "Waterlogged Burial Shroud",
@@ -200,74 +168,6 @@
         "icon": "inv_misc_cape_15",
         "droppedBy": "Primeval Elemental",
         "dropChance": 32.96
-      },
-      {
-        "id": 274959,
-        "name": "Farholde Horns",
-        "quality": "uncommon",
-        "itemLevel": 39,
-        "req": 39,
-        "itemClass": "Armor",
-        "subclass": "Mail",
-        "slot": "Head",
-        "classMask": 0,
-        "bind": "BoP",
-        "unique": false,
-        "speed": null,
-        "minDmg": null,
-        "maxDmg": null,
-        "dps": null,
-        "armor": 184,
-        "stats": {
-          "stamina": 13,
-          "attack_power": 12
-        },
-        "effects": "Equip: +12 Attack Power.",
-        "set": null,
-        "description": null,
-        "sellPrice": null,
-        "source": null,
-        "sourceTypes": [],
-        "rep": null,
-        "startsQuest": null,
-        "icon": "inv_helmet_25",
-        "droppedBy": null,
-        "dropChance": null
-      },
-      {
-        "id": 275004,
-        "name": "Chain of the Corruptor",
-        "quality": "rare",
-        "itemLevel": 46,
-        "req": 41,
-        "itemClass": "Armor",
-        "subclass": "",
-        "slot": "Neck",
-        "classMask": 0,
-        "bind": "BoP",
-        "unique": false,
-        "speed": null,
-        "minDmg": null,
-        "maxDmg": null,
-        "dps": null,
-        "armor": null,
-        "stats": {
-          "agility": 4,
-          "stamina": 12
-        },
-        "effects": "Equip: Increases damage and healing done by magical spells and effects by up to 5 .",
-        "set": null,
-        "description": null,
-        "sellPrice": null,
-        "source": "Drop: Nar'gurk (34.63%)",
-        "sourceTypes": [
-          "drop"
-        ],
-        "rep": null,
-        "startsQuest": null,
-        "icon": "inv_jewelry_necklace_19",
-        "droppedBy": "Nar'gurk",
-        "dropChance": 34.63
       },
       {
         "id": 276741,
@@ -306,7 +206,7 @@
         "dropChance": 31.33
       }
     ],
-    "gearFrom": "2026-12-22T10:32:40.784Z",
+    "gearFrom": "2026-12-25T11:34:42.357Z",
     "region": "EU",
     "professions": {},
     "professionMax": {},
@@ -321,7 +221,7 @@
         "url": "https://battlepost.net/en/eu/armory/kurt-barren"
       }
     ],
-    "syncedAt": "2026-12-25T03:39:38.322Z"
+    "syncedAt": "2026-12-26T03:39:52.816Z"
   },
   "history": [
     {
