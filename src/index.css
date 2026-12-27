@@ -102,6 +102,8 @@ a:hover { color: #ffe29a; }
   .pill.good { border-color: #3f7a2a; color: #b9f09a; background: #13210d; }
   .pill.warn { border-color: #8a4a1a; color: #ffc48a; background: #2a160a; }
   .pill.new { border-color: #6a4aa8; color: #dcc6ff; background: #1c1330; }
+  .pill.bad { border-color: #8a2a1a; color: #ffb0a0; background: #2a0f0a; }
+  .pill.muted { border-color: #4a3a22; color: #b8a77e; background: #171109; }
   .bar { height: 10px; border-radius: 5px; background: #0a0806; border: 1px solid #4f3814; overflow: hidden; }
   .bar > div { height: 100%; background: #c99a3a; box-shadow: inset 0 1px 0 #ffe29a; }
   .bar.xp > div { background: #8a4fd8; box-shadow: inset 0 1px 0 #c9a3ff; }

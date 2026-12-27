@@ -1,3 +1,4 @@
+import { BalanceCallout } from "@/components/BalanceCallout";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { CLASS_LIST, CLASSES, type ClassId } from "@/data/classes";
 import { useCharacter, SYNCED } from "@/lib/character";
@@ -53,6 +54,8 @@ export default function Talents({ shared }: { shared?: string | null }) {
         Build with the Forever trees, including the new 16-point milestone talents. Hover a talent (or tap it on a phone) for every rank,
         what it means in play and which recommended builds take it. Click to add a point, right-click or use minus to take one back.
       </PageTitle>
+
+      <BalanceCallout area="talents" />
 
       <div className="frame p-5 flex flex-col gap-4">
         <div className="grid gap-4 sm:grid-cols-3">

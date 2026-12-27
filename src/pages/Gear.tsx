@@ -1,3 +1,4 @@
+import { BalanceCallout } from "@/components/BalanceCallout";
 import { useMemo, useState } from "react";
 import { CLASSES } from "@/data/classes";
 import { SYNCED, useCharacter } from "@/lib/character";
@@ -120,6 +121,8 @@ export default function Gear() {
           ? `${cls.id === "hunter" ? "Ranked for a full-melee hunter with a pet: melee weapons and melee stats first. " : ""}The strongest dungeon drops, quest rewards and hunter quest items you can get at this level, plus raid loot at 60. Reputation rewards are left out. Auction House world drops, crafted and vendor gear are off unless you add them.`
           : `Every source except reputation rewards, including crafted and vendor gear, ranked with rough ${cls.name.toLowerCase()} stat weights.`}
       </PageTitle>
+
+      <BalanceCallout area="gear" />
 
       {synced && worn.length > 0 && (
         <WornGear worn={worn} ups={nowUps} sure={nowSure} level={character.level} syncedAt={synced.gearFrom ?? synced.syncedAt}

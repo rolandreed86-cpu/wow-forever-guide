@@ -3,12 +3,13 @@ import type { ReactNode } from "react";
 import { CLASSES } from "@/data/classes";
 import { SYNCED, useCharacter } from "@/lib/character";
 import { CharacterPanel } from "./CharacterPanel";
-import { Armor, Book, Bow, Castle, Compass, Crest, Hammer, Horse, Paw, Scroll, Star, Trend } from "./Icons";
+import { Armor, Book, Bow, Castle, Compass, Crest, Hammer, Horse, Paw, Scales, Scroll, Star, Trend } from "./Icons";
 
 const NAV = [
   { to: "guidance", label: "Guidance", icon: Compass, match: ["guidance"] },
   { to: "progress", label: "Progress", icon: Trend, match: ["progress"] },
   { to: "talents", label: "Talents", icon: Star, match: ["talents"] },
+  { to: "changes", label: "Class changes", icon: Scales, match: ["changes"] },
   { to: "dungeons", label: "Dungeons & Raids", icon: Castle, match: ["dungeons", "dungeon"] },
   { to: "gear", label: "Gear", icon: Bow, match: ["gear"] },
   { to: "dressing-room", label: "Dressing room", icon: Armor, match: ["dressing-room"] },
@@ -76,6 +77,7 @@ export function Layout({ view, children }: { view: string; children: ReactNode }
             Character render from the WoW Forever Armory.
             Hunter pet data from <a href="https://foreverchanges.pro/hunter-pets" target="_blank" rel="noreferrer">ForeverChanges</a>, <a href="https://wofwforever.com/en/guides/wow-forever-best-hunter-pets/" target="_blank" rel="noreferrer">wofwforever</a> and other community guides.
             Talent trees from <a href="https://wowforevertalent.com/sources/" target="_blank" rel="noreferrer">Talents Forever via WoW Forever Talent</a> (CC BY 4.0).
+            Class buffs, nerfs and fixes from Blizzard's <a href="https://us.forums.blizzard.com/en/wow/t/2403040" target="_blank" rel="noreferrer">WoW Forever hotfix notes</a> and class tuning posts.
             Character tracking from <a href="https://forever.raider.io" target="_blank" rel="noreferrer">Raider.IO</a>, <a href="https://battlepost.net" target="_blank" rel="noreferrer">BattlePost</a> and <a href="https://foreverdb.net" target="_blank" rel="noreferrer">ForeverDB</a>.
             Level milestones hand-curated from <a href="https://warcraft.wiki.gg/wiki/World_of_Warcraft:_Forever" target="_blank" rel="noreferrer">warcraft.wiki.gg</a> and community guides.
           </div>

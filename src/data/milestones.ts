@@ -52,7 +52,7 @@ export const HUNTER_MILESTONES: Milestone[] = [
   { level: 34, kind: "spell", title: "Explosive Trap", detail: "Your area-of-effect trap.", confidence: "confirmed", source: WIKI_HUNTER },
   { level: 36, kind: "spell", title: "Viper Sting", detail: "Drains mana from casters.", confidence: "confirmed", source: WIKI_HUNTER },
   { level: 40, kind: "armor", major: true, title: "Mail armour", detail: "Learn Mail from your hunter trainer. Expect a big armour jump across every slot, so keep any mail you loot from level 37 onwards.", confidence: "confirmed", source: WIKI_HUNTER },
-  { level: 40, kind: "spell", title: "Volley, Aspect of the Pack, Track Giants", detail: "Volley is your channelled area attack.", confidence: "confirmed", source: WIKI_HUNTER },
+  { level: 40, kind: "spell", title: "Volley, Aspect of the Pack, Track Giants", detail: "Volley is your channelled area attack. Since 4 Dec 2026 it has a 30-second cooldown.", confidence: "confirmed", source: WIKI_HUNTER },
   { level: 40, kind: "talent", major: true, title: "31-point capstone talents", detail: "Bestial Wrath (BM), Sniper Shot (MM) or Lacerating Strikes (SV).", foreverChange: true, confidence: "confirmed", source: TAVERN_HUNTER },
   { level: 46, kind: "spell", title: "Aspect of the Wild", detail: "Nature resistance for your group, useful in Zul'Farrak and Maraudon.", confidence: "confirmed", source: WIKI_HUNTER },
   { level: 50, kind: "spell", title: "Track Dragonkin", detail: "Tracking for Blackrock Spire and the dragon zones.", confidence: "confirmed", source: WIKI_HUNTER },
