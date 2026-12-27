@@ -5,32 +5,32 @@
     "className": "Hunter",
     "classId": "hunter",
     "race": "Human",
-    "level": 47,
+    "level": 52,
     "faction": "alliance",
     "guild": null,
-    "itemLevel": 43,
+    "itemLevel": 51,
     "talents": {
       "Beast Mastery": 7,
       "Marksmanship": 5,
-      "Survival": 26
+      "Survival": 31
     },
     "equipment": [
       {
         "slot": "Head",
-        "id": 274959,
-        "name": "Farholde Horns",
-        "quality": "uncommon"
-      },
-      {
-        "slot": "Neck",
-        "id": 275004,
-        "name": "Chain of the Corruptor",
+        "id": 9479,
+        "name": "Embrace of the Lycan",
         "quality": "rare"
       },
       {
+        "slot": "Neck",
+        "id": 12034,
+        "name": "Marble Necklace",
+        "quality": "uncommon"
+      },
+      {
         "slot": "Shoulder",
-        "id": 279879,
-        "name": "Rune-Etched Epaulets",
+        "id": 276741,
+        "name": "Defias Enforcer's Shoulderpads",
         "quality": "rare"
       },
       {
@@ -41,9 +41,15 @@
       },
       {
         "slot": "Chest",
-        "id": 274639,
-        "name": "Sacrificial Chain Vest",
+        "id": 276739,
+        "name": "Cutthroat Chestguard",
         "quality": "rare"
+      },
+      {
+        "slot": "Waist",
+        "id": 21312,
+        "name": "Belt of the Den Watcher",
+        "quality": "uncommon"
       },
       {
         "slot": "Shirt",
@@ -53,8 +59,8 @@
       },
       {
         "slot": "Wrist",
-        "id": 272186,
-        "name": "Overgrown Cuffs",
+        "id": 17714,
+        "name": "Bracers of the Stone Princess",
         "quality": "rare"
       },
       {
@@ -64,21 +70,15 @@
         "quality": "rare"
       },
       {
-        "slot": "Waist",
-        "id": 286658,
-        "name": "Umbral Scaled Belt",
-        "quality": "rare"
-      },
-      {
         "slot": "Legs",
-        "id": 10330,
-        "name": "Scarlet Leggings",
+        "id": 276746,
+        "name": "Defias Enforcer's Legguards",
         "quality": "rare"
       },
       {
         "slot": "Feet",
-        "id": 19509,
-        "name": "Dusty Mail Boots",
+        "id": 287021,
+        "name": "Defias Enforcer's Prowlers",
         "quality": "rare"
       },
       {
@@ -89,165 +89,50 @@
       },
       {
         "slot": "Finger",
-        "id": 11118,
-        "name": "Archaedic Stone of the Beast",
+        "id": 276734,
+        "name": "Wrex's Pinky Ring",
         "quality": "rare"
       },
       {
         "slot": "Trinket",
-        "id": 273840,
-        "name": "Cursed Murloc Eye",
+        "id": 19991,
+        "name": "Devilsaur Eye",
         "quality": "rare"
       },
       {
         "slot": "Trinket",
-        "id": 280766,
-        "name": "Satchel of Potions",
+        "id": 10455,
+        "name": "Chained Essence of Eranikus",
         "quality": "uncommon"
       },
       {
         "slot": "Main hand",
-        "id": 17705,
-        "name": "Thrash Blade",
+        "id": 809,
+        "name": "Bloodrazor",
+        "quality": "epic"
+      },
+      {
+        "slot": "Ranged",
+        "id": 17717,
+        "name": "Megashot Rifle",
         "quality": "rare"
       },
       {
         "slot": "Off hand",
-        "id": 17738,
-        "name": "Claw of Celebras",
+        "id": 279474,
+        "name": "Dustwallow Dirk",
         "quality": "rare"
-      },
-      {
-        "slot": "Ranged",
-        "id": 9412,
-        "name": "Galgann's Fireblaster",
-        "quality": "rare"
-      },
-      {
-        "slot": "Ammo",
-        "id": 11284,
-        "name": "Accurate Slugs",
-        "quality": "common"
       }
     ],
-    "lastSeen": "2026-12-08T17:39:41.473Z",
+    "lastSeen": "2026-12-25T11:34:42.357Z",
     "spec": {
       "name": "Survival",
-      "points": 38
+      "points": 43
     },
-    "talentRanks": {
-      "Deadly Aspects": 5,
-      "Focused Fire": 2,
-      "Lethal Attacks": 5,
-      "Improved Tracking": 5,
-      "Savage Strikes": 2,
-      "Survivalist": 3,
-      "Clever Traps": 1,
-      "Surefooted": 3,
-      "Deterrence": 1,
-      "Predator's Edge": 5,
-      "Resourcefulness": 2,
-      "Expose Prey": 2,
-      "Strider Kick": 1,
-      "Lightning Reflexes": 1
-    },
-    "sheet": {
-      "strength": 70,
-      "agility": 138,
-      "stamina": 166,
-      "intellect": 68,
-      "spirit": 79,
-      "base": {
-        "strength": 45,
-        "agility": 93,
-        "stamina": 71,
-        "intellect": 50,
-        "spirit": 56
-      },
-      "health": 3310,
-      "mana": 2070,
-      "meleeAp": 424,
-      "mainHand": {
-        "min": 148,
-        "max": 206,
-        "speed": 2.7
-      },
-      "offHand": {
-        "min": 73,
-        "max": 102,
-        "speed": 1.8
-      },
-      "meleeCrit": 9.83,
-      "meleeHit": 3,
-      "rangedAp": 492,
-      "ranged": {
-        "min": 169,
-        "max": 210,
-        "speed": null
-      },
-      "rangedCrit": 9.51,
-      "rangedHit": 3,
-      "rangedHaste": 10,
-      "armor": 1885,
-      "dodge": 6.77,
-      "parry": 4.8
-    },
-    "weapons": {
-      "mainHand": {
-        "id": 17705,
-        "name": "Thrash Blade",
-        "min": 66,
-        "max": 124,
-        "speed": 2.7
-      },
-      "offHand": {
-        "id": 17738,
-        "name": "Claw of Celebras",
-        "min": 43,
-        "max": 81,
-        "speed": 1.8
-      },
-      "ranged": {
-        "id": 9412,
-        "name": "Galgann's Fireblaster",
-        "min": 44,
-        "max": 84,
-        "speed": 2.6
-      }
-    },
+    "talentRanks": null,
+    "sheet": null,
+    "weapons": null,
     "itemData": [
-      {
-        "id": 273840,
-        "name": "Cursed Murloc Eye",
-        "quality": "rare",
-        "itemLevel": 29,
-        "req": 24,
-        "itemClass": "Armor",
-        "subclass": "",
-        "slot": "Trinket",
-        "classMask": 0,
-        "bind": "BoP",
-        "unique": true,
-        "speed": null,
-        "minDmg": null,
-        "maxDmg": null,
-        "dps": null,
-        "armor": null,
-        "stats": {},
-        "effects": "Equip: Spells and attacks deal 2 Shadow damage. Deals 4 times as much damage to Murlocs.",
-        "set": null,
-        "description": null,
-        "sellPrice": null,
-        "source": "Drop: Gelihast (31.25%)",
-        "sourceTypes": [
-          "drop"
-        ],
-        "rep": null,
-        "startsQuest": null,
-        "icon": "spell_shadow_evileye",
-        "droppedBy": "Gelihast",
-        "dropChance": 31.25
-      },
       {
         "id": 274612,
         "name": "Waterlogged Burial Shroud",
@@ -274,7 +159,7 @@
         "set": null,
         "description": null,
         "sellPrice": null,
-        "source": "Drop: Primeval Elemental (32.79%)",
+        "source": "Drop: Primeval Elemental (32.96%)",
         "sourceTypes": [
           "drop"
         ],
@@ -282,118 +167,14 @@
         "startsQuest": null,
         "icon": "inv_misc_cape_15",
         "droppedBy": "Primeval Elemental",
-        "dropChance": 32.79
+        "dropChance": 32.96
       },
       {
-        "id": 274639,
-        "name": "Sacrificial Chain Vest",
+        "id": 276741,
+        "name": "Defias Enforcer's Shoulderpads",
         "quality": "rare",
-        "itemLevel": 47,
-        "req": 42,
-        "itemClass": "Armor",
-        "subclass": "Mail",
-        "slot": "Chest",
-        "classMask": 0,
-        "bind": "BoP",
-        "unique": false,
-        "speed": null,
-        "minDmg": null,
-        "maxDmg": null,
-        "dps": null,
-        "armor": 284,
-        "stats": {
-          "intellect": 6,
-          "spirit": 16,
-          "attack_power": 34
-        },
-        "effects": "Equip: +34 Attack Power.",
-        "set": null,
-        "description": null,
-        "sellPrice": null,
-        "source": "Drop: Theka the Martyr (29.68%)",
-        "sourceTypes": [
-          "drop"
-        ],
-        "rep": null,
-        "startsQuest": null,
-        "icon": "inv_chest_plate12",
-        "droppedBy": "Theka the Martyr",
-        "dropChance": 29.68
-      },
-      {
-        "id": 274959,
-        "name": "Farholde Horns",
-        "quality": "uncommon",
-        "itemLevel": 39,
-        "req": 39,
-        "itemClass": "Armor",
-        "subclass": "Mail",
-        "slot": "Head",
-        "classMask": 0,
-        "bind": "BoP",
-        "unique": false,
-        "speed": null,
-        "minDmg": null,
-        "maxDmg": null,
-        "dps": null,
-        "armor": 184,
-        "stats": {
-          "stamina": 13,
-          "attack_power": 12
-        },
-        "effects": "Equip: +12 Attack Power.",
-        "set": null,
-        "description": null,
-        "sellPrice": null,
-        "source": null,
-        "sourceTypes": [],
-        "rep": null,
-        "startsQuest": null,
-        "icon": "inv_helmet_25",
-        "droppedBy": null,
-        "dropChance": null
-      },
-      {
-        "id": 275004,
-        "name": "Chain of the Corruptor",
-        "quality": "rare",
-        "itemLevel": 46,
-        "req": 41,
-        "itemClass": "Armor",
-        "subclass": "",
-        "slot": "Neck",
-        "classMask": 0,
-        "bind": "BoP",
-        "unique": false,
-        "speed": null,
-        "minDmg": null,
-        "maxDmg": null,
-        "dps": null,
-        "armor": null,
-        "stats": {
-          "agility": 4,
-          "stamina": 12
-        },
-        "effects": "Equip: Increases damage and healing done by magical spells and effects by up to 5 .",
-        "set": null,
-        "description": null,
-        "sellPrice": null,
-        "source": "Drop: Nar'gurk (34.58%)",
-        "sourceTypes": [
-          "drop"
-        ],
-        "rep": null,
-        "startsQuest": null,
-        "icon": "inv_jewelry_necklace_19",
-        "droppedBy": "Nar'gurk",
-        "dropChance": 34.58
-      },
-      {
-        "id": 279879,
-        "name": "Rune-Etched Epaulets",
-        "quality": "rare",
-        "itemLevel": 41,
-        "req": 41,
+        "itemLevel": 53,
+        "req": 48,
         "itemClass": "Armor",
         "subclass": "Leather",
         "slot": "Shoulder",
@@ -404,61 +185,28 @@
         "minDmg": null,
         "maxDmg": null,
         "dps": null,
-        "armor": 93,
+        "armor": 115,
         "stats": {
-          "agility": 11,
-          "stamina": 12,
-          "defense": 4
+          "stamina": 13,
+          "attack_power": 28,
+          "crit": 7
         },
-        "effects": "Equip: Increased Defense +4.",
-        "set": null,
+        "effects": "Equip: Improves your chance to get a critical strike by 0.5%. Equip: +28 Attack Power.",
+        "set": "Defias Enforcer's Garb",
         "description": null,
         "sellPrice": null,
-        "source": null,
-        "sourceTypes": [],
-        "rep": null,
-        "startsQuest": null,
-        "icon": "inv_shoulder_25",
-        "droppedBy": null,
-        "dropChance": null
-      },
-      {
-        "id": 286658,
-        "name": "Umbral Scaled Belt",
-        "quality": "rare",
-        "itemLevel": 40,
-        "req": 35,
-        "itemClass": "Armor",
-        "subclass": "Mail",
-        "slot": "Waist",
-        "classMask": 0,
-        "bind": "BoP",
-        "unique": false,
-        "speed": null,
-        "minDmg": null,
-        "maxDmg": null,
-        "dps": null,
-        "armor": 143,
-        "stats": {
-          "intellect": 12,
-          "attack_power": 14
-        },
-        "effects": "Equip: +14 Attack Power. Equip: +17 Attack Power against Elementals.",
-        "set": null,
-        "description": null,
-        "sellPrice": null,
-        "source": "Drop: Umbra (46.68%)",
+        "source": "Drop: The Questioner (31.33%)",
         "sourceTypes": [
           "drop"
         ],
         "rep": null,
         "startsQuest": null,
-        "icon": "inv_belt_30",
-        "droppedBy": "Umbra",
-        "dropChance": 46.68
+        "icon": "inv_shoulder_08",
+        "droppedBy": "The Questioner",
+        "dropChance": 31.33
       }
     ],
-    "gearFrom": "2026-12-08T17:39:41.473Z",
+    "gearFrom": "2026-12-25T11:34:42.357Z",
     "region": "EU",
     "professions": {},
     "professionMax": {},
@@ -473,7 +221,7 @@
         "url": "https://battlepost.net/en/eu/armory/kurt-barren"
       }
     ],
-    "syncedAt": "2026-12-09T03:39:41.473Z"
+    "syncedAt": "2026-12-26T03:39:52.816Z"
   },
   "history": [
     {
@@ -534,6 +282,21 @@
     {
       "date": "2026-12-09",
       "level": 47,
+      "professions": {}
+    },
+    {
+      "date": "2026-12-11",
+      "level": 48,
+      "professions": {}
+    },
+    {
+      "date": "2026-12-23",
+      "level": 50,
+      "professions": {}
+    },
+    {
+      "date": "2026-12-25",
+      "level": 52,
       "professions": {}
     }
   ]
