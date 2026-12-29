@@ -8,17 +8,17 @@
     "level": 54,
     "faction": "alliance",
     "guild": null,
-    "itemLevel": 51,
+    "itemLevel": 53,
     "talents": {
       "Beast Mastery": 7,
-      "Marksmanship": 5,
+      "Marksmanship": 7,
       "Survival": 31
     },
     "equipment": [
       {
         "slot": "Head",
-        "id": 9479,
-        "name": "Embrace of the Lycan",
+        "id": 11925,
+        "name": "Ghostshroud",
         "quality": "rare"
       },
       {
@@ -47,8 +47,8 @@
       },
       {
         "slot": "Waist",
-        "id": 21312,
-        "name": "Belt of the Den Watcher",
+        "id": 10122,
+        "name": "Ornate Girdle",
         "quality": "uncommon"
       },
       {
@@ -65,8 +65,8 @@
       },
       {
         "slot": "Hands",
-        "id": 7724,
-        "name": "Gauntlets of Divinity",
+        "id": 11814,
+        "name": "Molten Fists",
         "quality": "rare"
       },
       {
@@ -89,8 +89,8 @@
       },
       {
         "slot": "Finger",
-        "id": 276734,
-        "name": "Wrex's Pinky Ring",
+        "id": 22255,
+        "name": "Magma Forged Band",
         "quality": "rare"
       },
       {
@@ -113,21 +113,21 @@
       },
       {
         "slot": "Ranged",
-        "id": 17717,
-        "name": "Megashot Rifle",
+        "id": 11629,
+        "name": "Houndmaster's Rifle",
         "quality": "rare"
       },
       {
         "slot": "Off hand",
-        "id": 279474,
-        "name": "Dustwallow Dirk",
-        "quality": "rare"
+        "id": 12061,
+        "name": "Blade of Reckoning",
+        "quality": "uncommon"
       }
     ],
-    "lastSeen": "2026-12-25T11:34:42.357Z",
+    "lastSeen": "2026-12-28T10:32:08.364Z",
     "spec": {
       "name": "Survival",
-      "points": 43
+      "points": 45
     },
     "talentRanks": null,
     "sheet": null,
@@ -206,7 +206,7 @@
         "dropChance": 31.33
       }
     ],
-    "gearFrom": "2026-12-25T11:34:42.357Z",
+    "gearFrom": "2026-12-28T10:32:08.364Z",
     "region": "EU",
     "professions": {},
     "professionMax": {},
@@ -221,7 +221,7 @@
         "url": "https://battlepost.net/en/eu/armory/kurt-barren"
       }
     ],
-    "syncedAt": "2026-12-28T03:39:46.339Z"
+    "syncedAt": "2026-12-29T03:39:46.259Z"
   },
   "history": [
     {
