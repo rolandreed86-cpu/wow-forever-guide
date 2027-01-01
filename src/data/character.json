@@ -8,18 +8,18 @@
     "level": 55,
     "faction": "alliance",
     "guild": null,
-    "itemLevel": 53,
+    "itemLevel": 55,
     "talents": {
-      "Beast Mastery": 7,
-      "Marksmanship": 7,
+      "Beast Mastery": 5,
+      "Marksmanship": 10,
       "Survival": 31
     },
     "equipment": [
       {
         "slot": "Head",
-        "id": 11925,
-        "name": "Ghostshroud",
-        "quality": "rare"
+        "id": 2245,
+        "name": "Helm of Narv",
+        "quality": "epic"
       },
       {
         "slot": "Neck",
@@ -29,27 +29,27 @@
       },
       {
         "slot": "Shoulder",
-        "id": 276741,
-        "name": "Defias Enforcer's Shoulderpads",
+        "id": 22241,
+        "name": "Dark Warder's Pauldrons",
         "quality": "rare"
       },
       {
         "slot": "Back",
-        "id": 274612,
-        "name": "Waterlogged Burial Shroud",
+        "id": 12552,
+        "name": "Blisterbane Wrap",
         "quality": "rare"
       },
       {
         "slot": "Chest",
-        "id": 276739,
-        "name": "Cutthroat Chestguard",
-        "quality": "rare"
+        "id": 11726,
+        "name": "Savage Gladiator Chain",
+        "quality": "epic"
       },
       {
         "slot": "Waist",
-        "id": 10122,
-        "name": "Ornate Girdle",
-        "quality": "uncommon"
+        "id": 22207,
+        "name": "Sash of the Grand Hunt",
+        "quality": "rare"
       },
       {
         "slot": "Shirt",
@@ -65,8 +65,8 @@
       },
       {
         "slot": "Hands",
-        "id": 11814,
-        "name": "Molten Fists",
+        "id": 16676,
+        "name": "Beaststalker's Gloves",
         "quality": "rare"
       },
       {
@@ -77,8 +77,8 @@
       },
       {
         "slot": "Feet",
-        "id": 287021,
-        "name": "Defias Enforcer's Prowlers",
+        "id": 11627,
+        "name": "Fleetfoot Greaves",
         "quality": "rare"
       },
       {
@@ -101,9 +101,9 @@
       },
       {
         "slot": "Trinket",
-        "id": 10455,
-        "name": "Chained Essence of Eranikus",
-        "quality": "uncommon"
+        "id": 11815,
+        "name": "Hand of Justice",
+        "quality": "rare"
       },
       {
         "slot": "Main hand",
@@ -113,100 +113,27 @@
       },
       {
         "slot": "Ranged",
-        "id": 11629,
-        "name": "Houndmaster's Rifle",
+        "id": 13040,
+        "name": "Heartseeking Crossbow",
         "quality": "rare"
       },
       {
         "slot": "Off hand",
-        "id": 12061,
-        "name": "Blade of Reckoning",
+        "id": 15219,
+        "name": "Dimensional Blade",
         "quality": "uncommon"
       }
     ],
-    "lastSeen": "2026-12-28T10:32:08.364Z",
+    "lastSeen": "2026-12-31T10:16:26.796Z",
     "spec": {
       "name": "Survival",
-      "points": 45
+      "points": 46
     },
     "talentRanks": null,
     "sheet": null,
     "weapons": null,
-    "itemData": [
-      {
-        "id": 274612,
-        "name": "Waterlogged Burial Shroud",
-        "quality": "rare",
-        "itemLevel": 40,
-        "req": 35,
-        "itemClass": "Armor",
-        "subclass": "",
-        "slot": "Back",
-        "classMask": 0,
-        "bind": "BoP",
-        "unique": false,
-        "speed": null,
-        "minDmg": null,
-        "maxDmg": null,
-        "dps": null,
-        "armor": 29,
-        "stats": {
-          "stamina": 7,
-          "attack_power": 12,
-          "crit": 7
-        },
-        "effects": "Equip: Improves your chance to get a critical strike by 0.5%. Equip: +12 Attack Power.",
-        "set": null,
-        "description": null,
-        "sellPrice": null,
-        "source": "Drop: Primeval Elemental (32.96%)",
-        "sourceTypes": [
-          "drop"
-        ],
-        "rep": null,
-        "startsQuest": null,
-        "icon": "inv_misc_cape_15",
-        "droppedBy": "Primeval Elemental",
-        "dropChance": 32.96
-      },
-      {
-        "id": 276741,
-        "name": "Defias Enforcer's Shoulderpads",
-        "quality": "rare",
-        "itemLevel": 53,
-        "req": 48,
-        "itemClass": "Armor",
-        "subclass": "Leather",
-        "slot": "Shoulder",
-        "classMask": 0,
-        "bind": "BoP",
-        "unique": false,
-        "speed": null,
-        "minDmg": null,
-        "maxDmg": null,
-        "dps": null,
-        "armor": 115,
-        "stats": {
-          "stamina": 13,
-          "attack_power": 28,
-          "crit": 7
-        },
-        "effects": "Equip: Improves your chance to get a critical strike by 0.5%. Equip: +28 Attack Power.",
-        "set": "Defias Enforcer's Garb",
-        "description": null,
-        "sellPrice": null,
-        "source": "Drop: The Questioner (31.33%)",
-        "sourceTypes": [
-          "drop"
-        ],
-        "rep": null,
-        "startsQuest": null,
-        "icon": "inv_shoulder_08",
-        "droppedBy": "The Questioner",
-        "dropChance": 31.33
-      }
-    ],
-    "gearFrom": "2026-12-28T10:32:08.364Z",
+    "itemData": null,
+    "gearFrom": "2026-12-31T10:16:26.796Z",
     "region": "EU",
     "professions": {},
     "professionMax": {},
@@ -221,7 +148,7 @@
         "url": "https://battlepost.net/en/eu/armory/kurt-barren"
       }
     ],
-    "syncedAt": "2026-12-31T03:39:57.516Z"
+    "syncedAt": "2027-01-01T03:39:44.071Z"
   },
   "history": [
     {
